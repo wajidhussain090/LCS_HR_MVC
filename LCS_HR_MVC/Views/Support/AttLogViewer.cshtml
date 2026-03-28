@@ -1,0 +1,77 @@
+@model LCS_HR_MVC.Models.Support.AttendanceLogViewerViewModel
+@{
+    ViewData["Title"] = "Attendance Log Viewer (For Karachi)";
+    ViewData["PageTitle"] = "Attendance Log Viewer";
+}
+
+<div class="app-page">
+    <div class="tw-mx-auto tw-max-w-4xl tw-space-y-6">
+        <section class="app-panel" id="attendance-log-viewer"
+                 data-search-url="@Url.Action("SearchAttendanceLogEmployees", "Support")"
+                 data-working-year="@Model.WorkingYear"
+                 data-working-month="@Model.WorkingMonth">
+            <div class="tw-border-b tw-border-slate-200 tw-p-6 sm:tw-p-8">
+                <span class="app-chip">Support Utility</span>
+                <h2 class="tw-mt-4 tw-text-2xl tw-font-semibold tw-text-slate-900">Attendance log export</h2>
+                <p class="tw-mt-2 tw-text-sm tw-leading-7 tw-text-slate-600">
+                    This page follows the legacy ERP flow: employee citywise lookup, working-date year/month rules, and <code>CHECKINOUT.CHECKTIME</code> export from <code>att2000.mdb</code>.
+                </p>
+            </div>
+
+            <div class="tw-p-6 sm:tw-p-8">
+                @if (!Model.SourceFileExists)
+                {
+                    <div class="app-info tw-border-amber-200 tw-bg-amber-50 tw-text-amber-800">
+                        The legacy source file <code>att2000.mdb</code> is not present yet. Place it at <code>@Model.SourceFilePath</code> to enable export.
+                    </div>
+                }
+
+                <div asp-validation-summary="ModelOnly" class="app-error tw-mt-6"></div>
+
+                <form asp-action="AttLogViewer" method="post" id="attendanceLogForm" class="tw-mt-6">
+                    @Html.AntiForgeryToken()
+
+                    <div class="tw-grid tw-gap-5">
+                        <div class="tw-grid tw-gap-4 md:tw-grid-cols-[1fr_auto]">
+                            <div>
+                                <label class="app-label">Employee</label>
+                                <input asp-for="EmployeeDescription" id="txtEmployeeDescription" class="app-input" placeholder="Use wildcard '%'" autocomplete="off" />
+                                <span asp-validation-for="EmployeeDescription" class="tw-mt-2 tw-block tw-text-sm tw-font-medium tw-text-red-600"></span>
+                            </div>
+                            <div>
+                                <label class="app-label">Emp No</label>
+                                <input asp-for="EmpNo" id="txtEmployeeCode" class="app-input tw-w-32 tw-bg-slate-100" readonly="readonly" />
+                                <span asp-validation-for="EmpNo" class="tw-mt-2 tw-block tw-text-sm tw-font-medium tw-text-red-600"></span>
+                            </div>
+                        </div>
+
+                        <div class="tw-grid tw-gap-4 sm:tw-grid-cols-2">
+                            <div>
+                                <label class="app-label">Year</label>
+                                <select asp-for="Year" asp-items="Model.Years" id="ddlYear" class="app-select"></select>
+                                <span asp-validation-for="Year" class="tw-mt-2 tw-block tw-text-sm tw-font-medium tw-text-red-600"></span>
+                            </div>
+                            <div>
+                                <label class="app-label">Month</label>
+                                <select asp-for="Month" asp-items="Model.Months" id="ddlMonth" class="app-select"></select>
+                                <span asp-validation-for="Month" class="tw-mt-2 tw-block tw-text-sm tw-font-medium tw-text-red-600"></span>
+                                <p class="tw-mt-2 tw-text-sm tw-text-slate-500">Working date: @Model.WorkingMonthName @Model.WorkingYear</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="tw-mt-8 tw-flex tw-flex-col tw-gap-3 sm:tw-flex-row sm:tw-justify-end">
+                        <button type="submit" name="action" value="Export" class="app-button-primary">Export Report</button>
+                        <button type="submit" name="action" value="Reset" class="app-button-secondary" formnovalidate>Reset</button>
+                    </div>
+                </form>
+            </div>
+        </section>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/lib/jquery-ui/jquery-ui.min.js"></script>
+    <script src="~/js/support/attendance-log-viewer.js"></script>
+}

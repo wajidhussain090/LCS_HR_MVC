@@ -1,0 +1,355 @@
+@model LCS_HR_MVC.Models.CommissionEligibilityModel
+@{
+    ViewData["PageTitle"] = "Commission Eligibility";
+    var dataList = ViewBag.CommissionEligibilityList as IEnumerable<LCS_HR_MVC.Models.CommissionEligibilityListModel> ?? new List<LCS_HR_MVC.Models.CommissionEligibilityListModel>();
+}
+
+@section Styles {
+    <link href="~/lib/jquery-ui/jquery-ui.min.css" rel="stylesheet" />
+    <style>
+        /* Modern Fade Animation */
+        @@keyframes slideUp { 
+            from { opacity: 0; transform: translateY(15px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+        .animate-main { animation: slideUp 0.4s ease-out; }
+
+        /* DataTable Overrides - Modern & Balanced */
+        .dataTables_wrapper .dataTables_filter {
+            @@apply tw-relative tw-mb-5;
+        }
+        .dataTables_wrapper .dataTables_filter label {
+            @@apply tw-w-full sm:tw-w-auto;
+        }
+        .dataTables_wrapper .dataTables_filter input {
+            @@apply tw-w-full sm:tw-w-[300px] tw-border-2 tw-border-slate-100 tw-rounded-2xl tw-px-5 tw-py-2.5 tw-text-sm tw-outline-none tw-transition-all tw-bg-slate-50 focus:tw-bg-white tw-text-slate-700 tw-shadow-inner tw-font-medium;
+        }
+        .dataTables_wrapper .dataTables_filter input:focus { 
+            @@apply tw-border-amber-400 tw-ring-4 tw-ring-amber-400/20 tw-shadow-lg; 
+        }
+        
+        table.dataTable {
+            @@apply tw-border-collapse;
+        }
+        table.dataTable thead th {
+            @@apply tw-bg-slate-50 tw-text-slate-400 tw-font-black tw-uppercase tw-text-[10px] tw-tracking-[0.15em] tw-py-4 tw-px-5 tw-border-b-2 tw-border-slate-100 !important;
+        }
+        
+        table.dataTable tbody tr {
+            @@apply tw-border-b tw-border-slate-50 tw-transition-colors hover:tw-bg-amber-50/30;
+        }
+        table.dataTable tbody td {
+            @@apply tw-py-4 tw-px-5 tw-align-middle;
+        }
+        
+        .dataTables_info {
+            @@apply tw-text-xs tw-font-semibold tw-text-slate-500 tw-mt-5;
+        }
+        
+        /* Modern Pagination */
+        .dataTables_wrapper .dataTables_paginate {
+            @@apply tw-flex tw-items-center tw-gap-1 tw-mt-5;
+        }
+        .dataTables_wrapper .dataTables_paginate .paginate_button {
+            @@apply tw-min-w-[32px] tw-h-8 tw-flex tw-items-center tw-justify-center tw-rounded-lg tw-text-xs tw-font-bold tw-text-slate-500 tw-border tw-border-slate-200 tw-bg-white tw-cursor-pointer tw-transition-all !important;
+            padding: 0 0.5rem !important;
+            margin: 0 !important;
+        }
+        .dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+            @@apply tw-bg-slate-100 tw-text-slate-800 tw-border-slate-300 !important;
+            background: none !important;
+        }
+        .dataTables_wrapper .dataTables_paginate .paginate_button.current,
+        .dataTables_wrapper .dataTables_paginate .paginate_button.current:hover {
+            @@apply tw-bg-gradient-to-r tw-from-amber-400 tw-to-orange-500 tw-text-slate-900 tw-border-transparent tw-shadow-md tw-cursor-default !important;
+            background: none !important;
+        }
+        .dataTables_wrapper .dataTables_paginate .paginate_button.disabled {
+            @@apply tw-opacity-50 tw-cursor-not-allowed hover:tw-bg-white hover:tw-text-slate-500 hover:tw-border-slate-200 !important;
+        }
+        
+        /* Modern UI Autocomplete Override */
+        .ui-autocomplete {
+            @@apply tw-max-h-60 tw-overflow-y-auto tw-rounded-xl tw-border-slate-200 tw-shadow-xl tw-text-sm tw-font-medium tw-font-sans !important;
+            z-index: 1000 !important;
+        }
+        .ui-menu-item-wrapper {
+            @@apply tw-py-2 tw-px-3 tw-transition-colors !important;
+        }
+        .ui-menu-item-wrapper.ui-state-active {
+            @@apply tw-bg-amber-500 tw-text-white tw-border-transparent tw-rounded-md !important;
+            margin: 0 !important;
+        }
+    </style>
+}
+
+<div class="tw-p-4 sm:tw-p-6 tw-bg-transparent tw-min-h-screen animate-main">
+
+    <!-- Messages -->
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="tw-mb-4 tw-flex tw-items-start tw-gap-3 tw-p-4 tw-bg-red-50 tw-border tw-border-red-100 tw-rounded-xl tw-text-red-600 tw-text-sm tw-font-bold tw-shadow-[0_2px_10px_rgba(239,68,68,0.1)]">
+            <div class="tw-w-6 tw-h-6 tw-bg-red-100 tw-text-red-500 tw-rounded-full tw-flex tw-items-center tw-justify-center tw-shrink-0">
+                <i class="fas fa-exclamation-triangle tw-text-[10px]"></i>
+            </div>
+            <span class="tw-pt-0.5">@TempData["ErrorMessage"]</span>
+        </div>
+    }
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="tw-mb-4 tw-flex tw-items-start tw-gap-3 tw-p-4 tw-bg-emerald-50 tw-border tw-border-emerald-100 tw-rounded-xl tw-text-emerald-700 tw-text-sm tw-font-bold tw-shadow-[0_2px_10px_rgba(16,185,129,0.1)]">
+            <div class="tw-w-6 tw-h-6 tw-bg-emerald-100 tw-text-emerald-600 tw-rounded-full tw-flex tw-items-center tw-justify-center tw-shrink-0">
+                <i class="fas fa-check tw-text-[10px]"></i>
+            </div>
+            <span class="tw-pt-0.5">@TempData["SuccessMessage"]</span>
+        </div>
+    }
+
+    <div class="tw-flex tw-flex-col sm:tw-flex-row sm:tw-items-end tw-justify-between tw-gap-4 tw-mb-8">
+        <div>
+            <nav class="tw-flex tw-items-center tw-gap-2.5 tw-text-[11px] tw-font-bold tw-text-slate-400 tw-mb-2 tw-uppercase tw-tracking-widest">
+                <div class="tw-flex tw-items-center tw-gap-1.5 hover:tw-text-[#eab308] tw-transition-colors tw-cursor-pointer">
+                    <i class="fas fa-cogs tw-text-[10px] tw-text-slate-300"></i>
+                    <span>Setup</span>
+                </div>
+                <i class="fas fa-chevron-right tw-text-[8px] tw-text-slate-300"></i> 
+                <span class="tw-text-slate-600 tw-bg-white tw-px-2 tw-py-0.5 tw-rounded-md tw-border tw-border-slate-200 tw-shadow-sm">Payroll Settings</span>
+            </nav>
+            <div class="tw-flex tw-flex-col">
+                <h1 class="tw-text-3xl tw-font-black tw-text-slate-900 tw-leading-tight tw-tracking-tight">Commission Eligibility</h1>
+                <div class="tw-h-1.5 tw-w-10 tw-bg-gradient-to-r tw-from-[#f5c518] tw-to-transparent tw-rounded-full tw-mt-1"></div>
+            </div>
+            <p class="tw-text-slate-500 tw-text-sm tw-font-medium tw-mt-3 tw-leading-relaxed">Manage specific OLE commission assignments for employees.</p>
+        </div>
+    </div>
+
+    <div class="tw-grid lg:tw-grid-cols-12 tw-gap-6 xl:tw-gap-8">
+        
+        <!-- Left Side: Data Table -->
+        <div class="lg:tw-col-span-8">
+            <div class="tw-bg-white tw-rounded-3xl tw-shadow-[0_8px_30px_rgb(0,0,0,0.04)] tw-border tw-border-slate-200/80 tw-overflow-hidden tw-relative tw-h-full">
+                <div class="tw-absolute tw-top-0 tw-right-0 tw-w-64 tw-h-64 tw-bg-gradient-to-bl tw-from-amber-50/50 tw-to-transparent tw-rounded-bl-full tw-pointer-events-none z-0"></div>
+
+                <div class="tw-relative tw-z-10 tw-px-6 tw-py-5 tw-border-b tw-border-slate-100 tw-flex tw-items-center tw-gap-4 tw-bg-white/50 tw-backdrop-blur-sm">
+                    <div class="tw-w-10 tw-h-10 tw-rounded-xl tw-bg-gradient-to-br tw-from-slate-900 tw-to-slate-800 tw-flex tw-items-center tw-justify-center tw-shadow-[0_4px_10px_rgba(15,23,42,0.2)]">
+                        <i class="fas fa-hand-holding-usd tw-text-amber-400 tw-text-sm"></i>
+                    </div>
+                    <div>
+                        <h2 class="tw-font-black tw-text-base tw-text-slate-800 tw-tracking-tight">Eligible Roster</h2>
+                        <p class="tw-text-[10px] tw-font-bold tw-text-slate-400 tw-uppercase tw-tracking-widest">Active Commissions</p>
+                    </div>
+                </div>
+
+                <div class="tw-relative tw-z-10 tw-p-6">
+                    <table id="dg1" class="tw-w-full dataTable tw-text-xs">
+                        <thead>
+                            <tr>
+                                <th class="tw-w-20 tw-text-center">Staff ID</th>
+                                <th>Staff Name</th>
+                                <th>Eligibility Type</th>
+                                <th>Status</th>
+                                <th class="tw-text-right tw-pr-4">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="tw-divide-y tw-divide-slate-100">
+                            @foreach (var item in dataList)
+                            {
+                                <tr class="hover:tw-bg-slate-50 tw-transition-colors group tw-text-sm">
+                                    <td class="tw-py-4 tw-text-center">
+                                        <span class="tw-px-2.5 tw-py-1 tw-bg-slate-100 group-hover:tw-bg-white tw-border tw-border-slate-200 tw-rounded-lg tw-font-mono tw-font-black tw-text-slate-600 tw-shadow-sm tw-transition-colors">@item.EmpNo</span>
+                                    </td>
+                                    <td class="tw-py-4">
+                                        <div class="tw-font-bold tw-text-slate-800 group-hover:tw-text-amber-500 tw-transition-colors">@item.EmpName</div>
+                                    </td>
+                                    <td class="tw-py-4">
+                                        <span class="tw-text-[10px] tw-font-bold tw-text-slate-500 tw-bg-slate-100 tw-px-2 tw-py-0.5 tw-rounded-md uppercase">@item.Type</span>
+                                    </td>
+                                    <td class="tw-py-4">
+                                        @if(item.IsEligible == "Y" || item.IsEligible == "Yes" || item.IsEligible == "True" || item.IsEligible == "1")
+                                        {
+                                            <span class="tw-text-[10px] tw-font-black tw-text-emerald-600 tw-bg-emerald-50 tw-border tw-border-emerald-100 tw-px-2 tw-py-1 tw-rounded-full tw-uppercase"><i class="fas fa-check-circle tw-mr-1"></i>Eligible</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="tw-text-[10px] tw-font-black tw-text-slate-500 tw-bg-slate-100 tw-border tw-border-slate-200 tw-px-2 tw-py-1 tw-rounded-full tw-uppercase">@item.IsEligible</span>
+                                        }
+                                    </td>
+                                    <td class="tw-py-4 tw-text-right tw-pr-4">
+                                        <a href="@Url.Action("CommissionEligibility", "Setup", new { empNo = item.EmpNo })" 
+                                           class="tw-inline-flex tw-items-center tw-justify-center tw-w-8 tw-h-8 tw-rounded-lg tw-bg-slate-50 tw-border tw-border-slate-200 tw-text-slate-400 hover:tw-bg-amber-400 hover:tw-border-amber-400 hover:tw-text-slate-900 tw-shadow-sm hover:tw-shadow-md hover:tw--translate-y-0.5 tw-transition-all" title="Manage Config">
+                                            <i class="fas fa-edit tw-text-[11px]"></i>
+                                        </a>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side: Form -->
+        <div class="lg:tw-col-span-4">
+            <div class="tw-bg-white tw-rounded-3xl tw-shadow-[0_8px_30px_rgb(0,0,0,0.04)] tw-border tw-border-slate-200/80 tw-overflow-hidden tw-sticky tw-top-24 tw-relative">
+                <div class="tw-absolute tw-top-[-50px] tw-right-[-50px] tw-w-40 tw-h-40 tw-bg-amber-100/40 tw-blur-2xl tw-rounded-full tw-pointer-events-none"></div>
+
+                <div class="tw-p-6 tw-bg-gradient-to-r tw-from-slate-900 tw-to-slate-800 tw-relative tw-z-10">
+                    <h3 class="tw-text-amber-400 tw-font-black tw-text-xs tw-uppercase tw-tracking-[0.2em] tw-flex tw-items-center tw-gap-2">
+                        <div class="tw-w-6 tw-h-6 tw-bg-white/10 tw-rounded-md tw-flex tw-items-center tw-justify-center">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        Config Maker
+                    </h3>
+                </div>
+
+                <form asp-controller="Setup" asp-action="CommissionEligibility" method="post" id="commElForm" class="tw-p-7 tw-space-y-5 tw-relative tw-z-10">
+                    
+                    <div>
+                        <label asp-for="EmployeeDescription" class="tw-block tw-text-[11px] tw-font-black tw-text-slate-700 tw-uppercase tw-tracking-wide tw-mb-1.5">Staff Resource <span class="tw-text-red-500">*</span></label>
+                        <div class="tw-flex tw-gap-2">
+                            <div class="tw-flex-1 tw-relative">
+                                <i class="fas fa-search tw-absolute tw-left-3 tw-top-1/2 tw--translate-y-1/2 tw-text-slate-400 tw-text-xs"></i>
+                                <input asp-for="EmployeeDescription" id="EmployeeDescription" 
+                                       class="tw-w-full tw-pl-9 tw-pr-3 tw-py-3 tw-bg-slate-50 tw-border tw-border-slate-200 tw-rounded-xl tw-text-sm tw-font-semibold tw-text-slate-800 placeholder-slate-400 focus:tw-bg-white focus:tw-border-amber-400 focus:tw-ring-4 focus:tw-ring-amber-400/10 tw-outline-none tw-transition-all tw-shadow-sm" placeholder="Search by name / %" />
+                            </div>
+                            <input asp-for="EmpNo" id="EmpNo" readonly="readonly" 
+                                   class="tw-w-20 tw-text-center tw-bg-slate-100 tw-border tw-border-slate-200 tw-rounded-xl tw-text-sm tw-font-mono tw-font-bold tw-text-slate-600 tw-outline-none" placeholder="ID" />
+                        </div>
+                        <span asp-validation-for="EmployeeDescription" class="tw-text-[9px] tw-font-bold tw-text-red-500 tw-mt-1 tw-block"></span>
+                        <span asp-validation-for="EmpNo" class="tw-text-[9px] tw-font-bold tw-text-red-500 tw-mt-0.5 tw-block"></span>
+                    </div>
+
+                    <div class="tw-relative">
+                        <div class="tw-absolute tw-inset-0 tw-flex tw-items-center" aria-hidden="true">
+                            <div class="tw-w-full tw-border-t tw-border-slate-200"></div>
+                        </div>
+                        <div class="tw-relative tw-flex tw-justify-start">
+                            <span class="tw-pr-3 tw-bg-white tw-text-[10px] tw-font-black tw-text-slate-400 tw-uppercase tw-tracking-widest">
+                                Role Bindings (OLE)
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="tw-bg-slate-50 tw-border tw-border-slate-200 tw-rounded-2xl tw-p-4 tw-space-y-3">
+                        <label class="tw-flex tw-items-center tw-gap-3 tw-cursor-pointer tw-p-2 tw-rounded-lg hover:tw-bg-amber-50/50 tw-transition-colors">
+                            <div class="tw-relative tw-flex tw-items-center tw-justify-center tw-shrink-0">
+                                <input type="checkbox" asp-for="OLE_Dispatch_Proper" id="OLE_Dispatch_Proper" class="tw-peer tw-sr-only" />
+                                <div class="tw-w-5 tw-h-5 tw-bg-white tw-border-2 tw-border-slate-300 tw-rounded peer-focus:tw-ring-2 peer-focus:tw-ring-amber-400 tw-transition-all peer-checked:tw-bg-amber-500 peer-checked:tw-border-amber-500"></div>
+                                <i class="fas fa-check tw-absolute tw-text-white tw-text-[10px] tw-opacity-0 peer-checked:tw-opacity-100 tw-transition-opacity"></i>
+                            </div>
+                            <span class="tw-text-sm tw-font-bold tw-text-slate-700">Dispatch Proper <span class="tw-block tw-text-[10px] tw-font-medium tw-text-slate-500 tw-mt-0.5">Allow normal dispatch processing</span></span>
+                        </label>
+                        
+                        <div class="tw-h-px tw-w-full tw-bg-slate-100"></div>
+                        
+                        <label class="tw-flex tw-items-center tw-gap-3 tw-cursor-pointer tw-p-2 tw-rounded-lg hover:tw-bg-amber-50/50 tw-transition-colors">
+                            <div class="tw-relative tw-flex tw-items-center tw-justify-center tw-shrink-0">
+                                <input type="checkbox" asp-for="OLE_Transit_Dispatch" id="OLE_Transit_Dispatch" class="tw-peer tw-sr-only" />
+                                <div class="tw-w-5 tw-h-5 tw-bg-white tw-border-2 tw-border-slate-300 tw-rounded peer-focus:tw-ring-2 peer-focus:tw-ring-amber-400 tw-transition-all peer-checked:tw-bg-amber-500 peer-checked:tw-border-amber-500"></div>
+                                <i class="fas fa-check tw-absolute tw-text-white tw-text-[10px] tw-opacity-0 peer-checked:tw-opacity-100 tw-transition-opacity"></i>
+                            </div>
+                            <span class="tw-text-sm tw-font-bold tw-text-slate-700">Transit Dispatch <span class="tw-block tw-text-[10px] tw-font-medium tw-text-slate-500 tw-mt-0.5">Authorization for transit moves</span></span>
+                        </label>
+
+                        <div class="tw-h-px tw-w-full tw-bg-slate-100"></div>
+
+                        <label class="tw-flex tw-items-center tw-gap-3 tw-cursor-pointer tw-p-2 tw-rounded-lg hover:tw-bg-amber-50/50 tw-transition-colors">
+                            <div class="tw-relative tw-flex tw-items-center tw-justify-center tw-shrink-0">
+                                <input type="checkbox" asp-for="OLE_Delivery_OPS" id="OLE_Delivery_OPS" class="tw-peer tw-sr-only" />
+                                <div class="tw-w-5 tw-h-5 tw-bg-white tw-border-2 tw-border-slate-300 tw-rounded peer-focus:tw-ring-2 peer-focus:tw-ring-amber-400 tw-transition-all peer-checked:tw-bg-amber-500 peer-checked:tw-border-amber-500"></div>
+                                <i class="fas fa-check tw-absolute tw-text-white tw-text-[10px] tw-opacity-0 peer-checked:tw-opacity-100 tw-transition-opacity"></i>
+                            </div>
+                            <span class="tw-text-sm tw-font-bold tw-text-slate-700">Arrival/Delivery OPS <span class="tw-block tw-text-[10px] tw-font-medium tw-text-slate-500 tw-mt-0.5">Permits arrival & delivery ops handling</span></span>
+                        </label>
+                    </div>
+
+                    <div class="tw-pt-2"></div>
+
+                    <!-- Buttons block -->
+                    <div class="tw-space-y-3">
+                        <div class="tw-grid tw-grid-cols-2 tw-gap-3">
+                            <button type="submit" name="action" value="Save" id="btnSave" @(string.IsNullOrEmpty(Model.EmpNo) ? "" : "disabled")
+                                    class="tw-flex tw-items-center tw-justify-center tw-gap-2 tw-py-3.5 tw-bg-gradient-to-r tw-from-amber-400 tw-to-orange-500 tw-text-slate-900 tw-rounded-xl tw-font-black tw-text-[11px] tw-tracking-widest tw-uppercase tw-shadow-[0_8px_20px_rgba(245,197,24,0.25)] hover:tw-shadow-[0_8px_25px_rgba(245,197,24,0.35)] hover:tw--translate-y-0.5 tw-transition-all disabled:tw-opacity-50 disabled:tw-cursor-not-allowed">
+                                <i class="fas fa-check-circle tw-text-sm"></i> Accept
+                            </button>
+                            <button type="submit" name="action" value="Update" id="btnUpdate" @(string.IsNullOrEmpty(Model.EmpNo) ? "disabled" : "")
+                                    class="tw-flex tw-items-center tw-justify-center tw-gap-2 tw-py-3.5 tw-bg-slate-900 tw-text-white tw-rounded-xl tw-font-black tw-text-[11px] tw-tracking-widest tw-uppercase hover:tw-bg-slate-800 hover:tw-shadow-[0_8px_20px_rgba(15,23,42,0.2)] hover:tw--translate-y-0.5 tw-transition-all disabled:tw-opacity-40 disabled:hover:tw-transform-none disabled:hover:tw-shadow-none">
+                                <i class="fas fa-sync-alt tw-text-sm"></i> Assign Info
+                            </button>
+                        </div>
+                        <button type="submit" name="action" value="Reset" id="btnReset" formnovalidate
+                                class="tw-w-full tw-flex tw-items-center tw-justify-center tw-gap-2 tw-py-3 tw-bg-white tw-text-slate-600 tw-border tw-border-slate-200 tw-shadow-sm tw-rounded-xl tw-font-extrabold tw-text-[11px] tw-tracking-wider tw-uppercase hover:tw-bg-slate-50 hover:tw-text-slate-900 tw-transition-all">
+                            <i class="fas fa-undo-alt"></i> Clean Parameters
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/lib/jquery-ui/jquery-ui.min.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            if ($.fn.DataTable) {
+                var table = $('#dg1').DataTable({
+                    "pageLength": 10,
+                    "lengthChange": false,
+                    "dom": '<"tw-flex tw-flex-col sm:tw-flex-row tw-justify-between tw-items-center tw-mb-2"f>rt<"tw-flex tw-flex-col sm:tw-flex-row tw-justify-between tw-items-center"ip>',
+                    "language": { 
+                        "search": "", 
+                        "searchPlaceholder": "Search Eligible Staff...",
+                        "paginate": {
+                            "previous": "<i class='fas fa-chevron-left tw-text-[10px]'></i>",
+                            "next": "<i class='fas fa-chevron-right tw-text-[10px]'></i>"
+                        }
+                    }
+                });
+
+                // Add search icon inside datatable filter
+                $('.dataTables_filter label').addClass('tw-relative tw-block tw-w-full');
+                $('.dataTables_filter input').addClass('tw-pl-10');
+                $('.dataTables_filter label').append('<i class="fas fa-search tw-absolute tw-left-4 tw-top-1/2 tw--translate-y-1/2 tw-text-slate-400"></i>');
+            }
+
+            // Employee Autocomplete with enhanced styling hooked onto ui-autocomplete in CSS Above
+            $("#EmployeeDescription").autocomplete({
+                source: function (request, response) {
+                    $.ajax({
+                        url: '@Url.Action("SearchActiveEmployees", "Setup")',
+                        type: "GET",
+                        dataType: "json",
+                        data: { term: request.term },
+                        success: function (data) {
+                            response($.map(data, function (item) {
+                                return { label: item.label, value: item.label, id: item.value, desc: item.desc };
+                            }))
+                        }
+                    })
+                },
+                select: function (event, ui) {
+                    $("#EmployeeDescription").val(ui.item.desc);
+                    $("#EmpNo").val(ui.item.id);
+                    // Reload to fetch existing data
+                    window.location.href = '@Url.Action("CommissionEligibility", "Setup")?empNo=' + ui.item.id;
+                    return false;
+                },
+                minLength: 1
+            });
+            
+            $("#EmployeeDescription").keyup(function() {
+                if (!$(this).val()) {
+                    $("#EmpNo").val('');
+                    $('#btnSave').prop('disabled', false);
+                    $('#btnUpdate').prop('disabled', true);
+                    $('#OLE_Dispatch_Proper').prop('checked', false);
+                    $('#OLE_Transit_Dispatch').prop('checked', false);
+                    $('#OLE_Delivery_OPS').prop('checked', false);
+                }
+            });
+        });
+    </script>
+}

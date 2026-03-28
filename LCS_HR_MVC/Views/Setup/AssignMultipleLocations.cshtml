@@ -1,0 +1,293 @@
+@model LCS_HR_MVC.Models.AssignMultipleLocationsViewModel
+@{
+    ViewData["PageTitle"] = "Assign Multiple Locations";
+}
+
+@section Styles {
+    <style>
+        /* Modern Fade Animation */
+        @@keyframes slideUp { 
+            from { opacity: 0; transform: translateY(15px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+        .animate-main { animation: slideUp 0.4s ease-out; }
+
+        /* DataTable Overrides - Modern & Balanced */
+        .dataTables_wrapper .dataTables_filter {
+            @@apply tw-relative tw-mb-5;
+        }
+        .dataTables_wrapper .dataTables_filter label {
+            @@apply tw-w-full sm:tw-w-auto;
+        }
+        .dataTables_wrapper .dataTables_filter input {
+            @@apply tw-w-full sm:tw-w-[300px] tw-border-2 tw-border-slate-100 tw-rounded-2xl tw-px-5 tw-py-2.5 tw-text-sm tw-outline-none tw-transition-all tw-bg-slate-50 focus:tw-bg-white tw-text-slate-700 tw-shadow-inner tw-font-medium;
+        }
+        .dataTables_wrapper .dataTables_filter input:focus { 
+            @@apply tw-border-amber-400 tw-ring-4 tw-ring-amber-400/20 tw-shadow-lg; 
+        }
+        
+        table.dataTable {
+            @@apply tw-border-collapse;
+        }
+        table.dataTable thead th {
+            @@apply tw-bg-slate-50 tw-text-slate-400 tw-font-black tw-uppercase tw-text-[10px] tw-tracking-[0.15em] tw-py-4 tw-px-5 tw-border-b-2 tw-border-slate-100 !important;
+        }
+        
+        table.dataTable tbody tr {
+            @@apply tw-border-b tw-border-slate-50 tw-transition-colors hover:tw-bg-amber-50/30;
+        }
+        table.dataTable tbody td {
+            @@apply tw-py-4 tw-px-5 tw-align-middle;
+        }
+        
+        .dataTables_info {
+            @@apply tw-text-xs tw-font-semibold tw-text-slate-500 tw-mt-5;
+        }
+        
+        /* Modern Pagination */
+        .dataTables_wrapper .dataTables_paginate {
+            @@apply tw-flex tw-items-center tw-gap-1 tw-mt-5;
+        }
+        .dataTables_wrapper .dataTables_paginate .paginate_button {
+            @@apply tw-min-w-[32px] tw-h-8 tw-flex tw-items-center tw-justify-center tw-rounded-lg tw-text-xs tw-font-bold tw-text-slate-500 tw-border tw-border-slate-200 tw-bg-white tw-cursor-pointer tw-transition-all !important;
+            padding: 0 0.5rem !important;
+            margin: 0 !important;
+        }
+        .dataTables_wrapper .dataTables_paginate .paginate_button:hover {
+            @@apply tw-bg-slate-100 tw-text-slate-800 tw-border-slate-300 !important;
+            background: none !important;
+        }
+        .dataTables_wrapper .dataTables_paginate .paginate_button.current,
+        .dataTables_wrapper .dataTables_paginate .paginate_button.current:hover {
+            @@apply tw-bg-gradient-to-r tw-from-amber-400 tw-to-orange-500 tw-text-slate-900 tw-border-transparent tw-shadow-md tw-cursor-default !important;
+            background: none !important;
+        }
+        .dataTables_wrapper .dataTables_paginate .paginate_button.disabled {
+            @@apply tw-opacity-50 tw-cursor-not-allowed hover:tw-bg-white hover:tw-text-slate-500 hover:tw-border-slate-200 !important;
+        }
+        
+        /* Custom Checkbox */
+        .loc-checkbox {
+            @@apply tw-w-4 tw-h-4 tw-text-amber-500 tw-bg-slate-100 tw-border-slate-300 tw-rounded focus:tw-ring-amber-400 focus:tw-ring-2;
+            cursor: pointer;
+        }
+    </style>
+}
+
+<div class="tw-p-4 sm:tw-p-6 tw-bg-transparent tw-min-h-screen animate-main">
+
+    <!-- Messages -->
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="tw-mb-4 tw-flex tw-items-start tw-gap-3 tw-p-4 tw-bg-red-50 tw-border tw-border-red-100 tw-rounded-xl tw-text-red-600 tw-text-sm tw-font-bold tw-shadow-[0_2px_10px_rgba(239,68,68,0.1)]">
+            <div class="tw-w-6 tw-h-6 tw-bg-red-100 tw-text-red-500 tw-rounded-full tw-flex tw-items-center tw-justify-center tw-shrink-0">
+                <i class="fas fa-exclamation-triangle tw-text-[10px]"></i>
+            </div>
+            <span class="tw-pt-0.5">@TempData["ErrorMessage"]</span>
+        </div>
+    }
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="tw-mb-4 tw-flex tw-items-start tw-gap-3 tw-p-4 tw-bg-emerald-50 tw-border tw-border-emerald-100 tw-rounded-xl tw-text-emerald-700 tw-text-sm tw-font-bold tw-shadow-[0_2px_10px_rgba(16,185,129,0.1)]">
+            <div class="tw-w-6 tw-h-6 tw-bg-emerald-100 tw-text-emerald-600 tw-rounded-full tw-flex tw-items-center tw-justify-center tw-shrink-0">
+                <i class="fas fa-check tw-text-[10px]"></i>
+            </div>
+            <span class="tw-pt-0.5">@TempData["SuccessMessage"]</span>
+        </div>
+    }
+
+    <div class="tw-flex tw-flex-col sm:tw-flex-row sm:tw-items-end tw-justify-between tw-gap-4 tw-mb-8">
+        <div>
+            <nav class="tw-flex tw-items-center tw-gap-2.5 tw-text-[11px] tw-font-bold tw-text-slate-400 tw-mb-2 tw-uppercase tw-tracking-widest">
+                <div class="tw-flex tw-items-center tw-gap-1.5 hover:tw-text-[#eab308] tw-transition-colors tw-cursor-pointer">
+                    <i class="fas fa-cogs tw-text-[10px] tw-text-slate-300"></i>
+                    <span>Setup</span>
+                </div>
+                <i class="fas fa-chevron-right tw-text-[8px] tw-text-slate-300"></i> 
+                <span class="tw-text-slate-600 tw-bg-white tw-px-2 tw-py-0.5 tw-rounded-md tw-border tw-border-slate-200 tw-shadow-sm">Assign Locations</span>
+            </nav>
+            <div class="tw-flex tw-flex-col">
+                <h1 class="tw-text-3xl tw-font-black tw-text-slate-900 tw-leading-tight tw-tracking-tight">Authorize Workforce</h1>
+                <div class="tw-h-1.5 tw-w-10 tw-bg-gradient-to-r tw-from-[#f5c518] tw-to-transparent tw-rounded-full tw-mt-1"></div>
+            </div>
+            <p class="tw-text-slate-500 tw-text-sm tw-font-medium tw-mt-3 tw-leading-relaxed">Assign or modify multiple operational locative regions for employees</p>
+        </div>
+    </div>
+
+    <div class="tw-grid lg:tw-grid-cols-12 tw-gap-6 xl:tw-gap-8">
+        
+        <!-- Main Form Wrapper -->
+        <div class="lg:tw-col-span-12">
+            <form asp-controller="Setup" asp-action="AssignMultipleLocations" method="post" id="assignLocForm" class="tw-bg-white tw-rounded-3xl tw-shadow-[0_8px_30px_rgb(0,0,0,0.04)] tw-border tw-border-slate-200/80 tw-overflow-hidden tw-relative tw-p-8 sm:tw-p-10">
+                <div class="tw-absolute tw-top-0 tw-right-0 tw-w-80 tw-h-80 tw-bg-gradient-to-bl tw-from-amber-50/80 tw-to-transparent tw-rounded-bl-full tw-pointer-events-none z-0"></div>
+                
+                <div class="tw-relative tw-z-10 tw-grid lg:tw-grid-cols-12 tw-gap-8">
+                    
+                    <!-- Left Employee Selector -->
+                    <div class="lg:tw-col-span-4">
+                        <div class="tw-sticky tw-top-24">
+                            <h3 class="tw-text-amber-500 tw-font-black tw-text-xs tw-uppercase tw-tracking-[0.2em] tw-flex tw-items-center tw-gap-2 tw-mb-6">
+                                <div class="tw-w-8 tw-h-8 tw-bg-amber-50 tw-rounded-xl tw-flex tw-items-center tw-justify-center">
+                                    <i class="fas fa-user-tie"></i>
+                                </div>
+                                Target Employee
+                            </h3>
+                            
+                            <div class="tw-bg-slate-50 tw-border tw-border-slate-200 tw-rounded-2xl tw-p-6 tw-shadow-sm">
+                                <label class="tw-block tw-text-[11px] tw-font-black tw-text-slate-700 tw-uppercase tw-tracking-wide tw-mb-2">Search Employee <span class="tw-text-red-500">*</span></label>
+                                <div class="tw-relative">
+                                    <i class="fas fa-search tw-absolute tw-left-4 tw-top-1/2 tw--translate-y-1/2 tw-text-slate-400"></i>
+                                    <input type="text" id="empSearch" placeholder="Type name or ID..." autocomplete="off" list="empSuggestions"
+                                           class="tw-w-full tw-pl-10 tw-pr-4 tw-py-3 tw-bg-white tw-border tw-border-slate-300 tw-rounded-xl tw-text-sm tw-font-semibold tw-text-slate-800 placeholder-slate-400 focus:tw-border-amber-400 focus:tw-ring-4 focus:tw-ring-amber-400/10 tw-outline-none tw-transition-all tw-shadow-inner" />
+                                </div>
+                                <input type="hidden" asp-for="EmpNo" id="EmpNo" />
+                                <input type="hidden" asp-for="EmpName" id="EmpName" />
+                                
+                                <!-- Selection Badge -->
+                                <div class="tw-mt-4 tw-pt-4 tw-border-t tw-border-slate-200 tw-flex tw-items-center tw-gap-3">
+                                    <div class="tw-w-10 tw-h-10 tw-bg-slate-200 tw-rounded-full tw-flex tw-items-center tw-justify-center tw-shrink-0 tw-border-2 tw-border-white tw-shadow-sm">
+                                        <i class="fas fa-user tw-text-slate-400"></i>
+                                    </div>
+                                    <div class="tw-overflow-hidden">
+                                        <div class="tw-text-[10px] tw-font-bold tw-text-slate-400 tw-uppercase tw-tracking-widest">Active Profile</div>
+                                        <div id="empDisplay" class="tw-text-sm tw-font-black tw-text-slate-700 tw-truncate">No employee selected</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Buttons (Moved under left col for sticky access) -->
+                            <div class="tw-mt-6 tw-space-y-3">
+                                <button type="submit" name="action" value="Save" id="btnSave" 
+                                        class="tw-w-full tw-flex tw-items-center tw-justify-center tw-gap-2 tw-py-3.5 tw-bg-gradient-to-r tw-from-amber-400 tw-to-orange-500 tw-text-slate-900 tw-rounded-xl tw-font-black tw-text-[11px] tw-tracking-widest tw-uppercase tw-shadow-[0_8px_20px_rgba(245,197,24,0.25)] hover:tw-shadow-[0_8px_25px_rgba(245,197,24,0.35)] hover:tw--translate-y-0.5 tw-transition-all">
+                                    <i class="fas fa-check-double tw-text-sm"></i> Commit Assignments
+                                </button>
+                                <button type="submit" name="action" value="Reset" id="btnReset" formnovalidate
+                                        class="tw-w-full tw-flex tw-items-center tw-justify-center tw-gap-2 tw-py-3 tw-bg-white tw-text-slate-600 tw-border tw-border-slate-200 tw-shadow-sm tw-rounded-xl tw-font-extrabold tw-text-[11px] tw-tracking-wider tw-uppercase hover:tw-bg-slate-50 hover:tw-text-slate-900 tw-transition-all">
+                                    <i class="fas fa-undo-alt tw-text-sm"></i> Reset Selection
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Roles/Locations table -->
+                    <div class="lg:tw-col-span-8">
+                        <div class="tw-flex tw-items-end tw-justify-between tw-mb-4">
+                            <h3 class="tw-text-slate-800 tw-font-black tw-text-lg tw-flex tw-items-center tw-gap-3">
+                                <i class="fas fa-map-marker-alt tw-text-amber-500 tw-text-xl"></i>
+                                Available Locations
+                            </h3>
+                            <div class="tw-text-[10px] tw-font-bold tw-text-slate-400 tw-bg-slate-100 tw-px-3 tw-py-1.5 tw-rounded-lg">
+                                <i class="fas fa-info-circle tw-mr-1"></i> Check regions to assign
+                            </div>
+                        </div>
+
+                        <div class="tw-border tw-border-slate-200 tw-rounded-2xl tw-overflow-hidden tw-shadow-sm">
+                            <table class="tw-w-full dataTable tw-text-xs" id="locationsTable">
+                                <thead>
+                                    <tr>
+                                        <th class="tw-w-16 tw-text-center">Assign</th>
+                                        <th>Zone Segment</th>
+                                        <th>City Base</th>
+                                        <th>Target Location</th>
+                                    </tr>
+                                </thead>
+                                <tbody class="tw-divide-y tw-divide-slate-100">
+                                    @foreach (var loc in Model.AllLocations)
+                                    {
+                                        var isChecked = Model.AssignedLocationIds.Contains(loc.LocationId);
+                                        <tr class="hover:tw-bg-slate-50 tw-transition-colors group tw-text-sm">
+                                            <td class="tw-py-4 tw-text-center">
+                                                <!-- We scale up the checkbox a tiny bit for easier hit-area -->
+                                                <input type="checkbox" name="AssignedLocationIds" value="@loc.LocationId"
+                                                       class="loc-checkbox tw-scale-125 tw-ml-2" @(isChecked ? "checked" : "") />
+                                            </td>
+                                            <td class="tw-py-4">
+                                                <span class="tw-inline-flex tw-bg-slate-100 tw-text-slate-600 tw-px-2 tw-py-0.5 tw-rounded-md tw-font-bold tw-border tw-border-slate-200">@loc.ZoneName</span>
+                                            </td>
+                                            <td class="tw-py-4 tw-font-bold tw-text-slate-800">
+                                                @loc.CityName
+                                            </td>
+                                            <td class="tw-py-4 tw-text-slate-600 tw-font-medium">
+                                                <i class="fas fa-building tw-text-slate-300 tw-mr-1"></i> @loc.LocationName
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script type="text/javascript">
+        $(document).ready(function () {
+            if ($.fn.DataTable) {
+                var table = $('#locationsTable').DataTable({
+                    "pageLength": 10,
+                    "lengthChange": false,
+                    "ordering": true,
+                    "dom": '<"tw-flex tw-flex-col sm:tw-flex-row tw-justify-between tw-items-center tw-mb-4 tw-px-2 tw-pt-4"f>rt<"tw-flex tw-flex-col sm:tw-flex-row tw-justify-between tw-items-center tw-p-4 tw-bg-slate-50"ip>',
+                    "language": { 
+                        "search": "", 
+                        "searchPlaceholder": "Search specific locations...",
+                        "paginate": {
+                            "previous": "<i class='fas fa-chevron-left tw-text-[10px]'></i>",
+                            "next": "<i class='fas fa-chevron-right tw-text-[10px]'></i>"
+                        }
+                    },
+                    "columnDefs": [{ "orderable": false, "targets": 0 }]
+                });
+
+                // Add search icon inside datatable filter
+                $('.dataTables_filter label').addClass('tw-relative tw-block tw-w-full');
+                $('.dataTables_filter input').addClass('tw-pl-10');
+                $('.dataTables_filter label').append('<i class="fas fa-search tw-absolute tw-left-4 tw-top-1/2 tw--translate-y-1/2 tw-text-slate-400"></i>');
+            }
+
+            // Employee autocomplete
+            $('#empSearch').on('input', function () {
+                var term = $(this).val();
+                if (term.length < 2) return;
+                $.getJSON('@Url.Action("SearchActiveEmployees", "Setup")', { term: term }, function (data) {
+                    var datalist = $('#empSuggestions');
+                    datalist.empty();
+                    $.each(data, function (i, item) {
+                        datalist.append('<option value="' + item.text + '" data-empno="' + item.value + '">');
+                    });
+                });
+            });
+
+            $('#empSearch').on('change', function () {
+                var val = $(this).val();
+                var option = $('datalist#empSuggestions option').filter(function () {
+                    return $(this).val() === val;
+                });
+                if (option.length) {
+                    var empNo = option.data('empno');
+                    $('#EmpNo').val(empNo);
+                    
+                    // Display name extracted from autocomplete string for UI aesthetics
+                    $('#empDisplay').text(val).removeClass('tw-text-slate-700').addClass('tw-text-amber-500');
+                    
+                    // Display loading or waiting visually
+                    $('.loc-checkbox').prop('checked', false);
+
+                    // Load assigned locations for this employee
+                    $.getJSON('@Url.Action("GetAssignedLocations", "Setup")', { empNo: empNo }, function (ids) {
+                        $('.loc-checkbox').each(function () {
+                            var id = parseInt($(this).val());
+                            $(this).prop('checked', ids.indexOf(id) !== -1);
+                        });
+                    });
+                }
+            });
+        });
+    </script>
+    <datalist id="empSuggestions"></datalist>
+}

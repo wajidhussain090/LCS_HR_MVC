@@ -1,0 +1,70 @@
+@model LCS_HR_MVC.Models.Support.DataUploadingUtilityViewModel
+@{
+    ViewData["Title"] = "Data Upload Utility";
+    ViewData["PageTitle"] = "Data Upload Utility";
+}
+
+<div class="app-page">
+    <div class="tw-mx-auto tw-max-w-4xl tw-space-y-6">
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="app-error"><strong>Error! </strong>@TempData["ErrorMessage"]</div>
+        }
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="app-success"><strong>Success! </strong>@TempData["SuccessMessage"]</div>
+        }
+
+        <section class="app-panel">
+            <div class="tw-border-b tw-border-slate-200 tw-p-6 sm:tw-p-8">
+                <span class="app-chip">Support Utility</span>
+                <h2 class="tw-mt-4 tw-text-2xl tw-font-semibold tw-text-slate-900">Excel data uploader</h2>
+                <p class="tw-mt-2 tw-text-sm tw-leading-7 tw-text-slate-600">
+                    This keeps the legacy ERP upload flow while moving the page styling to Tailwind.
+                </p>
+            </div>
+
+            <form asp-action="DataUploadingUtility" method="post" enctype="multipart/form-data" class="tw-p-6 sm:tw-p-8">
+                @Html.AntiForgeryToken()
+
+                <div class="tw-grid tw-gap-5">
+                    <div>
+                        <label class="app-label">Connection</label>
+                        <select asp-for="ConnectionMode" class="app-select tw-max-w-xs">
+                            <option value="Default">Default</option>
+                            <option value="Custom">Custom</option>
+                        </select>
+                        <p class="tw-mt-2 tw-text-sm tw-text-slate-500">
+                            <code>Default</code> uses the configured MVC database connection. <code>Custom</code> mirrors the old ERP utility behavior.
+                        </p>
+                    </div>
+
+                    <div>
+                        <label class="app-label">Connection String</label>
+                        <textarea asp-for="ConnectionString" class="app-textarea" rows="5"></textarea>
+                    </div>
+
+                    <div>
+                        <label class="app-label">Mode</label>
+                        <select asp-for="UploadingMode" class="app-select tw-max-w-xs">
+                            <option value="A">Automatic</option>
+                            <option value="M">Manual</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="app-label">Document Upload</label>
+                        <input asp-for="Document" type="file" accept=".xls,.xlsx" class="app-input tw-p-2.5" />
+                        <p class="tw-mt-2 tw-text-sm tw-text-slate-500">Supported extensions are <code>.xls</code> and <code>.xlsx</code>.</p>
+                    </div>
+                </div>
+
+                <div class="tw-mt-8 tw-flex tw-flex-col tw-gap-3 sm:tw-flex-row sm:tw-justify-end">
+                    <button type="submit" name="action" value="CheckConnection" class="app-button-secondary">Check Connection</button>
+                    <button type="submit" name="action" value="Upload" class="app-button-primary">Upload Data</button>
+                    <button type="submit" name="action" value="Reset" class="app-button-secondary">Reset</button>
+                </div>
+            </form>
+        </section>
+    </div>
+</div>

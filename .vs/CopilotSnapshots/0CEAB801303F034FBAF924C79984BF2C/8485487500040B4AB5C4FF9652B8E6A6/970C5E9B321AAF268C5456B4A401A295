@@ -1,0 +1,127 @@
+﻿@model LCS_HR_MVC.Models.UserRoleModel
+@{
+    ViewData["Title"] = "User Roles";
+    ViewData["PageTitle"] = "User Roles";
+    var rolesList = ViewBag.Roles as IEnumerable<LCS_HR_MVC.Models.UserRoleModel> ?? new List<LCS_HR_MVC.Models.UserRoleModel>();
+}
+
+<div class="app-page">
+    <div class="tw-space-y-6">
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="app-error"><strong>Error! </strong>@TempData["ErrorMessage"]</div>
+        }
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="app-success"><strong>Success! </strong>@TempData["SuccessMessage"]</div>
+        }
+
+        <div class="tw-grid tw-gap-6 xl:tw-grid-cols-[1.05fr_0.95fr]">
+            <section class="app-section-card">
+                <span class="app-chip">Admin</span>
+                <h2 class="tw-mt-4 tw-text-2xl tw-font-semibold tw-text-slate-900">Role list</h2>
+                <p class="tw-mt-2 tw-text-sm tw-leading-7 tw-text-slate-600">Click any role to load it into the editor for update or delete.</p>
+
+                <div class="app-table-wrap tw-mt-6">
+                    <table id="dg1" class="app-table app-table-compact">
+                        <thead>
+                            <tr>
+                                <th>Role ID</th>
+                                <th>Role Description</th>
+                                <th>Remarks</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var role in rolesList)
+                            {
+                                <tr>
+                                    <td>
+                                        <a href="#" class="app-link role-link" data-id="@role.RoleID" data-desc="@role.Description" data-rem="@role.Remarks">@role.RoleID</a>
+                                    </td>
+                                    <td>@role.Description</td>
+                                    <td>@role.Remarks</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="app-panel">
+                <div class="tw-border-b tw-border-slate-200 tw-p-6 sm:tw-p-8">
+                    <span class="app-chip">Entry</span>
+                    <h2 class="tw-mt-4 tw-text-2xl tw-font-semibold tw-text-slate-900">Role editor</h2>
+                </div>
+
+                <form asp-controller="Admin" asp-action="UserRoles" method="post" id="userRoleForm" class="tw-p-6 sm:tw-p-8">
+                    <div class="tw-grid tw-gap-5">
+                        <div>
+                            <label class="app-label">Role ID</label>
+                            <input type="text" id="displayRoleID" value="@Model.RoleID" class="app-input tw-bg-slate-100" disabled="disabled" />
+                            <input type="hidden" asp-for="RoleID" id="RoleID" />
+                        </div>
+
+                        <div>
+                            <label class="app-label">Role Description</label>
+                            <input asp-for="Description" class="app-input" id="Description" />
+                            <span asp-validation-for="Description" class="tw-mt-2 tw-block tw-text-sm tw-font-medium tw-text-red-600"></span>
+                        </div>
+
+                        <div>
+                            <label class="app-label">Remarks</label>
+                            <textarea asp-for="Remarks" id="Remarks" maxlength="300" class="app-textarea tw-min-h-[120px]"></textarea>
+                            <span asp-validation-for="Remarks" class="tw-mt-2 tw-block tw-text-sm tw-font-medium tw-text-red-600"></span>
+                        </div>
+                    </div>
+
+                    <div class="tw-mt-8 tw-flex tw-flex-wrap tw-gap-3">
+                        <button type="submit" name="action" value="Save" class="app-button-primary" id="btnSave">Save</button>
+                        <button type="submit" name="action" value="Update" class="app-button-secondary" id="btnUpdate" disabled="disabled">Update</button>
+                        <button type="submit" name="action" value="Delete" class="app-button-secondary" id="btnDelete" disabled="disabled" onclick="return confirm('Do you want to delete?');">Delete</button>
+                        <button type="submit" name="action" value="Reset" class="app-button-secondary" id="btnReset" formnovalidate>Reset</button>
+                    </div>
+                </form>
+            </section>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script type="text/javascript">
+        $(document).ready(function () {
+            if ($.fn.DataTable) {
+                $('#dg1').DataTable({
+                    "pageLength": 12,
+                    "lengthChange": false,
+                    "searching": true,
+                    "info": true
+                });
+            }
+
+            $('.role-link').click(function (e) {
+                e.preventDefault();
+                var roleId = $(this).data('id');
+                var desc = $(this).data('desc');
+                var rem = $(this).data('rem');
+
+                $('#RoleID').val(roleId);
+                $('#displayRoleID').val(roleId);
+                $('#Description').val(desc);
+                $('#Remarks').val(rem);
+
+                $('#btnSave').prop('disabled', true);
+                $('#btnUpdate').prop('disabled', false);
+                $('#btnDelete').prop('disabled', false);
+            });
+
+            var currentRoleId = $('#RoleID').val();
+            if (currentRoleId && currentRoleId !== 'Auto Generated') {
+                $('#displayRoleID').val(currentRoleId);
+                $('#btnSave').prop('disabled', true);
+                $('#btnUpdate').prop('disabled', false);
+                $('#btnDelete').prop('disabled', false);
+            }
+        });
+    </script>
+}

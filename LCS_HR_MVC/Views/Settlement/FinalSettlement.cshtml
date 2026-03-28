@@ -1,0 +1,145 @@
+@model LCS_HR_MVC.Models.Settlement.FinalSettlementModel
+@{
+    ViewData["PageTitle"] = "Final Settlement (Salary Check)";
+}
+
+@section Styles {
+    <link href="~/lib/jquery-ui/jquery-ui.min.css" rel="stylesheet" />
+}
+
+<div class="w-full">
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="text-red-600"><div class="p-3 rounded mb-4 bg-red-50 border border-red-200"><strong>Error! </strong>@TempData["ErrorMessage"]</div></div>
+    }
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="text-green-600"><div class="p-3 rounded mb-4 bg-green-50 border border-green-200"><strong>Success! </strong>@TempData["SuccessMessage"]</div></div>
+    }
+
+    <div class="mb-5"></div>
+    
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <form asp-controller="Settlement" asp-action="FinalSettlement" method="post" id="settlementForm">
+            <table class="w-full bg-white shadow-md rounded-lg overflow-hidden border border-gray-200">
+                <tr>
+                    <td class="align-baseline p-4">
+                        <fieldset class="border border-gray-300 rounded-md p-4 mb-4">
+                            <legend class="text-sm font-semibold text-gray-700 px-2">Entry</legend>
+                            <table class="w-[80%] border-0 border-separate border-spacing-y-2">
+                                <tbody>
+                                    <tr>
+                                        <td class="w-[100px]">
+                                            <span class="text-sm font-medium text-gray-700">Employee</span>
+                                        </td>
+                                        <td colspan="3">
+                                            <input type="text" asp-for="EmployeeDescription" id="txtEmployeeDescription" class="bg-[#fdf4b5] border border-gray-300 rounded text-gray-700 text-xs h-[25px] px-1 py-0 shadow-inner w-[270px]" placeholder="Use wildcard '%'" />
+                                            <input type="text" asp-for="EmpNo" id="txtEmployeeCode" class="bg-[#fdf4b5] border border-gray-300 rounded text-gray-700 text-xs h-[25px] px-1 py-0 shadow-inner w-[110px]" readonly="readonly" />
+                                            <span asp-validation-for="EmployeeDescription" class="text-red-600 text-xs"></span>
+                                            <span asp-validation-for="EmpNo" class="text-red-600 text-xs"></span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="w-[100px]">
+                                            <span class="text-sm font-medium text-gray-700">Resign Date</span>
+                                        </td>
+                                        <td colspan="3">
+                                            <input type="date" asp-for="ResignDate" id="txtResignDate" class="bg-[#fdf4b5] border border-gray-300 rounded text-gray-700 text-xs h-[25px] px-1 py-0 shadow-inner w-[140px]" readonly="readonly" />
+                                        </td>
+                                    </tr>
+
+                                    <tbody id="monthsRow" style="display: none;">
+                                        <tr>
+                                            <td>
+                                                <span id="lblmonth1" class="text-sm font-bold text-gray-700">Working Days Month 1</span>
+                                            </td>
+                                            <td>
+                                                <input type="number" asp-for="WorkingDays1" class="bg-[#fdf4b5] border border-gray-300 rounded text-gray-700 text-xs h-[25px] px-1 py-0 shadow-inner w-[60px]" />
+                                                <input type="hidden" asp-for="Month1" id="hdnMonth1" />
+                                            </td>
+                                            <td>
+                                                <span id="lblmonth2" class="text-sm font-bold text-gray-700">Working Days Month 2</span>
+                                            </td>
+                                            <td>
+                                                <input type="number" asp-for="WorkingDays2" class="bg-[#fdf4b5] border border-gray-300 rounded text-gray-700 text-xs h-[25px] px-1 py-0 shadow-inner w-[60px]" />
+                                                <input type="hidden" asp-for="Month2" id="hdnMonth2" />
+                                            </td>
+                                        </tr>
+                                    </tbody>
+                                </tbody>
+                            </table>
+                        </fieldset>
+
+                        <div class="flex space-x-4 mt-4">
+                            <button type="submit" name="action" value="Save" class="inline-flex justify-center py-2 px-4 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500" id="btnSave">Process Final Settlement</button>
+                            <button type="submit" name="action" value="Reset" class="inline-flex justify-center py-2 px-4 border border-gray-300 shadow-sm text-sm font-medium rounded-md text-gray-700 bg-white hover:bg-gray-50 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500" id="btnReset" formnovalidate>Reset</button>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/lib/jquery-ui/jquery-ui.min.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            // Employee Autocomplete
+            $("#txtEmployeeDescription").autocomplete({
+                source: function (request, response) {
+                    // Only fetch inactive / resigned employees if possible
+                    $.ajax({
+                        url: '@Url.Action("SearchSettlementEmployees", "Settlement")',
+                        type: "GET",
+                        dataType: "json",
+                        data: { term: request.term },
+                        success: function (data) {
+                            response($.map(data, function (item) {
+                                return { label: item.label, value: item.desc, id: item.value };
+                            }))
+                        }
+                    })
+                },
+                select: function (event, ui) {
+                    $("#txtEmployeeDescription").val(ui.item.value);
+                    $("#txtEmployeeCode").val(ui.item.id);
+                    fetchEmployeeResignData(ui.item.id);
+                    return false;
+                },
+                minLength: 1
+            });
+            
+            $("#txtEmployeeDescription").keyup(function() {
+                if (!$(this).val()) {
+                    $("#txtEmployeeCode").val('');
+                    $('#monthsRow').hide();
+                }
+            });
+
+            function fetchEmployeeResignData(empNo) {
+                if(empNo) {
+                    $.ajax({
+                        url: '@Url.Action("GetEmployeeResignData", "Settlement")',
+                        type: "GET",
+                        data: { empNo: empNo },
+                        success: function(res) {
+                            if(res && res.success) {
+                                $("#txtResignDate").val(res.resignDate);
+                                $("#lblmonth1").text("Working Days of " + res.month1Name);
+                                $("#lblmonth2").text("Working Days of " + res.month2Name);
+                                $("#hdnMonth1").val(res.month1);
+                                $("#hdnMonth2").val(res.month2);
+                                $('#monthsRow').show();
+                            } else {
+                                alert(res.error || "Employee has no termination record.");
+                                $('#monthsRow').hide();
+                            }
+                        }
+                    });
+                }
+            }
+        });
+    </script>
+}

@@ -1,0 +1,83 @@
+﻿@model LCS_HR_MVC.Models.ViewModels.ChangePasswordViewModel
+
+@{
+    var pageTitle = Model.IsExpired ? "Change Password (Password has been expired)" : "Password Change";
+    ViewData["PageTitle"] = pageTitle;
+    ViewData["Title"] = pageTitle;
+}
+
+<div class="app-page">
+    <div class="tw-mx-auto tw-max-w-3xl tw-space-y-6">
+        @if (!string.IsNullOrEmpty(Model.ErrorMessage))
+        {
+            <div class="app-error"><strong>Error! </strong>@Model.ErrorMessage</div>
+        }
+
+        @if (!string.IsNullOrEmpty(Model.SuccessMessage))
+        {
+            <div class="app-success"><strong>Success! </strong>@Model.SuccessMessage</div>
+        }
+
+        <section class="app-panel">
+            <div class="tw-border-b tw-border-slate-200 tw-p-6 sm:tw-p-8">
+                <span class="app-chip">Account Security</span>
+                <h2 class="tw-mt-4 tw-text-3xl tw-font-semibold tw-tracking-tight tw-text-slate-900">Update your password</h2>
+                <p class="tw-mt-3 tw-text-sm tw-leading-7 tw-text-slate-600">
+                    This form keeps the legacy password-change behavior while using the new Tailwind presentation layer.
+                </p>
+            </div>
+
+            <form asp-controller="Account" asp-action="@(Model.IsExpired ? "ChangePasswordOnExpire" : "ChangePassword")" method="post" class="tw-p-6 sm:tw-p-8">
+                <div class="tw-grid tw-gap-5">
+                    <div>
+                        <label class="app-label">Username</label>
+                        <input type="text" asp-for="Username" class="app-input tw-bg-slate-100" disabled="disabled" />
+                    </div>
+
+                    <div>
+                        <label asp-for="OldPassword" class="app-label">Existing Password</label>
+                        <input asp-for="OldPassword" class="app-input" type="password" />
+                        <span asp-validation-for="OldPassword" class="tw-mt-2 tw-block tw-text-sm tw-font-medium tw-text-red-600"></span>
+                    </div>
+
+                    <div>
+                        <label asp-for="NewPassword" class="app-label">New Password</label>
+                        <input asp-for="NewPassword" class="app-input" type="password" />
+                        <span asp-validation-for="NewPassword" class="tw-mt-2 tw-block tw-text-sm tw-font-medium tw-text-red-600"></span>
+                    </div>
+
+                    <div>
+                        <label asp-for="ConfirmPassword" class="app-label">Confirm New Password</label>
+                        <input asp-for="ConfirmPassword" class="app-input" type="password" />
+                        <span asp-validation-for="ConfirmPassword" class="tw-mt-2 tw-block tw-text-sm tw-font-medium tw-text-red-600"></span>
+                    </div>
+                </div>
+
+                <div class="tw-mt-8 tw-flex tw-flex-col tw-gap-3 sm:tw-flex-row sm:tw-justify-end">
+                    <button type="submit" class="app-button-primary">Change</button>
+                    <a href="@Url.Action(Model.IsExpired ? "ChangePasswordOnExpire" : "ChangePassword", "Account")" class="app-button-secondary">Reset</a>
+                </div>
+            </form>
+        </section>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script type="text/javascript">
+        $(window).on('load', function () {
+            setTimeout(function () {
+                var oldPass = $('#OldPassword');
+                if (oldPass.length) {
+                    oldPass.val('');
+                }
+            }, 600);
+
+            var passwordInput = $('#NewPassword');
+            if (passwordInput.length > 0) {
+                passwordInput.val("");
+            }
+        });
+    </script>
+}

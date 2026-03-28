@@ -1,0 +1,212 @@
+﻿@model LCS_HR_MVC.Models.UserAdminModel
+@{
+    ViewData["Title"] = "User";
+    ViewData["PageTitle"] = "User";
+    var usersList = ViewBag.UsersList as IEnumerable<LCS_HR_MVC.Models.UserAdminModel> ?? new List<LCS_HR_MVC.Models.UserAdminModel>();
+    var rolesList = ViewBag.RolesList as IEnumerable<SelectListItem> ?? new List<SelectListItem>();
+    var isNewUser = Model.UserID == "Auto Generated";
+}
+
+<div class="app-page">
+    <div class="tw-space-y-6">
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="app-error"><strong>Error! </strong>@TempData["ErrorMessage"]</div>
+        }
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="app-success"><strong>Success! </strong>@TempData["SuccessMessage"]</div>
+        }
+
+        <div class="tw-grid tw-gap-6 xl:tw-grid-cols-[1.15fr_0.85fr]">
+            <section class="app-section-card">
+                <div class="tw-flex tw-flex-col tw-gap-3 sm:tw-flex-row sm:tw-items-end sm:tw-justify-between">
+                    <div>
+                        <span class="app-chip">Admin</span>
+                        <h2 class="tw-mt-4 tw-text-2xl tw-font-semibold tw-text-slate-900">Users directory</h2>
+                        <p class="tw-mt-2 tw-text-sm tw-leading-7 tw-text-slate-600">Browse existing users and click a row to load the matching record into the editor.</p>
+                    </div>
+                </div>
+
+                <div class="app-table-wrap tw-mt-6">
+                    <table id="dg1" class="app-table app-table-compact">
+                        <thead>
+                            <tr>
+                                <th>User ID</th>
+                                <th>User Name</th>
+                                <th>Full Name</th>
+                                <th>Role</th>
+                                <th>Job Description</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var user in usersList)
+                            {
+                                <tr>
+                                    <td>
+                                        <a class="app-link" href="@Url.Action("Users", "Admin", new { id = user.UserID })">@user.UserID</a>
+                                    </td>
+                                    <td>@user.UserName</td>
+                                    <td>@user.FullName</td>
+                                    <td>@user.RoleDescription</td>
+                                    <td>@user.JobDescription</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <section class="app-panel">
+                <div class="tw-border-b tw-border-slate-200 tw-p-6 sm:tw-p-8">
+                    <span class="app-chip">Entry</span>
+                    <h2 class="tw-mt-4 tw-text-2xl tw-font-semibold tw-text-slate-900">User editor</h2>
+                    <p class="tw-mt-2 tw-text-sm tw-leading-7 tw-text-slate-600">Create a new user or load an existing one for update/delete actions.</p>
+                </div>
+
+                <form asp-controller="Admin" asp-action="Users" method="post" enctype="multipart/form-data" id="userForm" class="tw-p-6 sm:tw-p-8">
+                    <div class="tw-grid tw-gap-5">
+                        <div>
+                            <label class="app-label">User ID</label>
+                            <input type="text" value="@Model.UserID" class="app-input tw-bg-slate-100" disabled="disabled" />
+                            <input type="hidden" asp-for="UserID" id="UserID" />
+                        </div>
+
+                        <div class="tw-grid tw-gap-4 md:tw-grid-cols-[1fr_auto]">
+                            <div>
+                                <label class="app-label">User Location</label>
+                                <input asp-for="LocationDescription" class="app-input" id="LocationDescription" placeholder="Use wildcard '%'" />
+                                <span asp-validation-for="LocationDescription" class="tw-mt-2 tw-block tw-text-sm tw-font-medium tw-text-red-600"></span>
+                            </div>
+                            <div>
+                                <label class="app-label">Location ID</label>
+                                <input type="text" asp-for="LocationID" class="app-input tw-w-28 tw-bg-slate-100" id="LocationID" readonly="readonly" />
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="app-label">User Role</label>
+                            <select asp-for="UserRole" asp-items="rolesList" class="app-select"></select>
+                            <span asp-validation-for="UserRole" class="tw-mt-2 tw-block tw-text-sm tw-font-medium tw-text-red-600"></span>
+                        </div>
+
+                        <div>
+                            <label class="app-label">Expiry Date</label>
+                            <input asp-for="ExpiryDate" type="date" class="app-input" />
+                            <span asp-validation-for="ExpiryDate" class="tw-mt-2 tw-block tw-text-sm tw-font-medium tw-text-red-600"></span>
+                        </div>
+
+                        <div>
+                            <label class="app-label">User Name</label>
+                            <input asp-for="UserName" class="app-input" maxlength="20" />
+                            <span asp-validation-for="UserName" class="tw-mt-2 tw-block tw-text-sm tw-font-medium tw-text-red-600"></span>
+                        </div>
+
+                        <div>
+                            <label class="app-label">Full Name</label>
+                            <input asp-for="FullName" class="app-input" maxlength="50" />
+                            <span asp-validation-for="FullName" class="tw-mt-2 tw-block tw-text-sm tw-font-medium tw-text-red-600"></span>
+                        </div>
+
+                        <div>
+                            <label class="app-label">Job Description</label>
+                            <input asp-for="JobDescription" class="app-input" maxlength="30" />
+                            <span asp-validation-for="JobDescription" class="tw-mt-2 tw-block tw-text-sm tw-font-medium tw-text-red-600"></span>
+                        </div>
+
+                        <div class="app-checkbox-item">
+                            <input type="checkbox" asp-for="Active" id="checkBoxActive" />
+                            <span class="tw-font-medium">Status: <span id="lblActive">@(Model.Active ? "Active" : "Inactive")</span></span>
+                        </div>
+
+                        <div>
+                            <label class="app-label">Password</label>
+                            <input asp-for="Password" type="password" class="app-input" maxlength="10" />
+                            <span asp-validation-for="Password" class="tw-mt-2 tw-block tw-text-sm tw-font-medium tw-text-red-600"></span>
+                            @if (!isNewUser)
+                            {
+                                <p class="tw-mt-2 tw-text-sm tw-text-slate-500">Leave blank to keep the existing password.</p>
+                            }
+                        </div>
+
+                        <div>
+                            <label class="app-label">Amount Limit</label>
+                            <input asp-for="AmtLimit" type="number" class="app-input" step="0.01" />
+                            <span asp-validation-for="AmtLimit" class="tw-mt-2 tw-block tw-text-sm tw-font-medium tw-text-red-600"></span>
+                        </div>
+
+                        <div>
+                            <label class="app-label">Signature</label>
+                            <input type="file" asp-for="SignatureFile" accept=".jpg,.jpeg,.png,.gif" class="app-input tw-p-2.5" />
+                            <span asp-validation-for="SignatureFile" class="tw-mt-2 tw-block tw-text-sm tw-font-medium tw-text-red-600"></span>
+                        </div>
+
+                        @if (!string.IsNullOrEmpty(Model.SignatureBase64))
+                        {
+                            <div class="app-section-card tw-bg-slate-50">
+                                <p class="tw-text-sm tw-font-semibold tw-text-slate-700">Current Signature</p>
+                                <img src="data:image/jpeg;base64,@Model.SignatureBase64" alt="User signature" class="tw-mt-4 tw-h-24 tw-w-auto tw-rounded-xl tw-border tw-border-slate-200 tw-bg-white tw-object-contain tw-p-2" />
+                            </div>
+                        }
+                    </div>
+
+                    <div class="tw-mt-8 tw-flex tw-flex-wrap tw-gap-3">
+                        <button type="submit" name="action" value="Save" class="app-button-primary" id="btnSave" @(!isNewUser ? "disabled" : null)>Save</button>
+                        <button type="submit" name="action" value="Update" class="app-button-secondary" id="btnUpdate" @(isNewUser ? "disabled" : null)>Update</button>
+                        <button type="submit" name="action" value="Delete" class="app-button-secondary" id="btnDelete" @(isNewUser ? "disabled" : null) onclick="return confirm('Do you want to delete?');">Delete</button>
+                        <button type="submit" name="action" value="Reset" class="app-button-secondary" id="btnReset" formnovalidate>Reset</button>
+                    </div>
+                </form>
+            </section>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/lib/jquery-ui/jquery-ui.min.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            if ($.fn.DataTable) {
+                $('#dg1').DataTable({
+                    "pageLength": 12,
+                    "lengthChange": false,
+                    "searching": true,
+                    "info": true
+                });
+            }
+
+            $('#checkBoxActive').change(function () {
+                $('#lblActive').text($(this).is(':checked') ? 'Active' : 'Inactive');
+            });
+
+            $("#LocationDescription").autocomplete({
+                source: function (request, response) {
+                    $.ajax({
+                        url: '@Url.Action("GetLocations", "Admin")',
+                        type: "GET",
+                        dataType: "json",
+                        data: { term: request.term },
+                        success: function (data) {
+                            response($.map(data, function (item) {
+                                return { label: item.label, value: item.label, id: item.value };
+                            }));
+                        }
+                    });
+                },
+                select: function (event, ui) {
+                    $("#LocationDescription").val(ui.item.label);
+                    $("#LocationID").val(ui.item.id);
+                    return false;
+                },
+                minLength: 1
+            });
+
+            $("#LocationDescription").keyup(function () {
+                if (!$(this).val()) {
+                    $("#LocationID").val('');
+                }
+            });
+        });
+    </script>
+}

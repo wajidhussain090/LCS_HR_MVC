@@ -1,0 +1,18 @@
+Starting Return COD commission rollback preview...
+Preview Candidate: 010 | 2026-03
+Return COD commission rollback preview completed.
+
+City: 010
+Period: 2026-03
+Window: 2026-02-21 -> 2026-03-20
+21st-20th Window Preserved: Yes
+Station Count: 1
+Location Count: 1
+Source Rows Retrieved: 63
+Grouped Rows Generated: 5
+Consignment Rows Inserted: 63
+Commission Rows Inserted: 5
+Process Rows Inserted: 4
+Generated Process Amount Total: 135.00
+Rollback Integrity Preserved: Yes
+

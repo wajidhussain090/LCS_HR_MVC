@@ -1,0 +1,286 @@
+﻿using System.Collections.Generic;
+using System.Data;
+using System.Net;
+using System.Text;
+using LCS_HR_MVC.Data;
+using MySql.Data.MySqlClient;
+
+namespace LCS_HR_MVC.Services
+{
+    public class MenuService : IMenuService
+    {
+        private const string ToggleOnlyUrl = "javascript:void(0)";
+        private readonly IDbConnectionFactory _connectionFactory;
+        
+        // Dictionary mapping old webforms URLs stored in DB to new MVC routes
+        private readonly Dictionary<string, string> _routeMap = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
+        {
+            // Setup
+            { "setup/Countries", "/Setup/Locations/Countries" },
+            { "setup/City", "/Setup/Locations/Cities" },
+            { "setup/Assign_Multiple_Locations", "/Setup/Locations/UserLocation" },
+            { "setup/Location_Coordinate_Update", "#" },
+            { "setup/departments", "/Setup/HR/Departments" },
+            { "setup/EmployeeType", "/Setup/HR/EmployeeTypes" },
+            { "setup/LeaveStructure", "/Setup/HR/LeaveStructures" },
+            { "setup/CompanyAssets", "/Setup/CompanyAssets" },
+            { "setup/AttendanceRule", "/Setup/HR/AttendanceRules" },
+            { "setup/EmployeeHead", "#" },
+            { "setup/Devision", "/Setup/HR/Divisions" },
+            { "setup/Departments_Strength", "/Setup/HR/DepartmentStrength" },
+            { "setup/DefineHRHierarchy", "/Setup/HR/DefineHRHierarchy" },
+            { "setup/CommissionTypes", "/Setup/PAYROLL/CommissionRates" },
+            { "setup/CommissionEligibility", "/Setup/PAYROLL/CommissionEligibility" },
+            { "setup/TaxHead", "/Setup/PAYROLL/Taxes" },
+            { "setup/TaxDetailEntry", "/Setup/TaxDetailEntry" },
+            { "setup/allowance_deduction", "/Setup/AllowanceDeductions" },
+            { "setup/RouteHead", "/Setup/PAYROLL/Routes" },
+            { "setup/RouteDetailEntry", "/Setup/RouteDetailEntry" },
+            { "setup/gazetted_holidays", "/Setup/PAYROLL/GazettedHolidays" },
+            { "setup/Salarybank", "/Setup/PAYROLL/SalaryBanks" },
+            { "setup/Jobs", "/Setup/HR/Jobs" },
+            { "setup/LoanTypes", "/Setup/PAYROLL/LoanTypes" },
+            { "setup/Provinces", "/Setup/Locations/Provinces" },
+            { "setup/RegionalZones", "/Setup/Locations/RegionalZones" },
+            { "setup/Shifts", "/Setup/PAYROLL/Shifts" },
+            { "setup/emp_glcode", "#" },
+            { "Admin/UserRoles", "/Admin/UserRoles" },
+            { "Admin/User", "/Admin/Users" },
+            { "Admin/UserLocation", "/Setup/Locations/UserLocation" },
+            { "Admin/userPrivileges", "/Admin/UserPrivileges" },
+            
+            // Transaction
+            { "transaction/EmployeeTermination", "/Transaction/HR/EmployeeTermination" },
+            { "transaction/EmployeeTrainingDetails", "/Transaction/HR/EmployeeTrainingDetails" },
+            { "transaction/EmployeeShowCause", "/Transaction/HR/EmployeeShowCause" },
+            { "transaction/emp_assets", "/Transaction/HR/EmployeeAssets" },
+            { "transaction/emp_bank", "/Transaction/HR/EmployeeBankDetails" },
+            { "transaction/emp_PromotionAwards", "/Transaction/HR/EmployeePromotionAwards" },
+            { "transaction/EmployeeContracts", "/Transaction/HR/EmployeeContracts" },
+            { "transaction/EmployeePayStructure", "/Transaction/EmployeePayStructure" },
+            { "transaction/Increment", "/Transaction/HR/Increment" },
+            { "transaction/MultipleJobs_approve", "/Transaction/HR/MultipleJobsApprove" },
+            { "transaction/EmpIncrementApprovedUnApproved", "/Transaction/HR/IncrementApproval" },
+            { "transaction/EmployeeDepartmentDetails", "/Transaction/EmployeeDetails/EmployeeDepartmentDetails" },
+            { "transaction/EmployeeSalaryDetails", "/Transaction/EmployeeDetails/EmployeeSalaryDetails" },
+            { "transaction/EmployeeFuelDetails", "#" },
+            { "transaction/EmpADdetails", "/Transaction/EmployeeDetails/EmpADDetails" },
+            { "transaction/emp_shifts", "/Transaction/EmployeeDetails/Shifts" },
+            { "transaction/EmpJobDetails", "/Transaction/EmployeeDetails/EmployeeJobDetails" },
+            { "transaction/EmployeeRoutCode", "#" },
+            { "transaction/EmployeeCommDetails", "/Transaction/EmployeeDetails/EmployeeCommDetails" },
+            { "transaction/Employee_Part_time", "/Transaction/EmployeeDetails/EmployeePartTime" },
+            { "transaction/Employee_Extras_Fixed", "/Transaction/EmployeeDetails/EmployeeExtraFixed" },
+            { "transaction/TagFuelCard", "#" },
+            { "transaction/EmployeeExtra", "/Transaction/EmployeeAdjustments/EmployeeExtra" },
+            { "transaction/emp_overtime_detail", "/Transaction/EmployeeAdjustments/EmployeeOvertime" },
+            { "transaction/EmployeeAttendanceAdjust", "#" },
+            { "transaction/BulkAbsentAdjustment", "/Transaction/EmployeeAdjustments/BulkAttendanceAdjustment" },
+            { "transaction/CompleteAttendenceAdjustment", "#" },
+            { "transaction/ExtraHoursAproval", "/Transaction/EmployeeAdjustments/ExtraHoursApproval" },
+            { "transaction/EmpAdvance_salary", "/Transaction/EmployeeAdjustments/EmpAdvanceSalary" },
+            { "transaction/Penalty_Fine", "/Transaction/EmployeeAdjustments/PenaltyFine" },
+            { "transaction/Advance_Salary_Approve", "/Transaction/EmployeeAdjustments/AdvanceSalaryApprove" },
+            { "transaction/EmpLoanRequest", "/Transaction/EmployeeLoan/EmpLoanRequest" },
+            { "transaction/EmployeeLoanApprove", "/Transaction/EmployeeLoan/EmployeeLoanApprove" },
+            { "transaction/LoanDisbursed", "/Transaction/EmployeeLoan/LoanDisbursed" },
+            { "transaction/LoanDeduction", "/Transaction/EmployeeLoan/LoanDeduction" },
+            { "transaction/EmployeeLeaveRequest", "/Transaction/EmployeeRequest/EmployeeLeaveRequest" },
+            { "transaction/EmployeeLeaveRequestApproval", "/Transaction/EmployeeRequest/EmployeeLeaveRequestApproval" },
+            { "transaction/EmployeeRequestApproval", "/Transaction/EmployeeRequest/EmployeeLeaveRequestApproval" },
+            { "transaction/EmployeeRequest", "/Transaction/EmployeeRequest/EmployeeLeaveRequest" },
+            { "transaction/EmployeeLeaves", "/Leaves/EmployeeLeaves" },
+            { "transaction/FuelPrices", "/Transaction/SalaryProcess/FuelPrices" },
+            { "transaction/EmployeeAttendanceProccess", "/Transaction/SalaryProcess/EmployeeAttendanceProccess" },
+            { "transaction/Bulk_Attendence_Adjustment", "/Payroll/BulkAttendanceAdjustment" },
+            { "transaction/EmployeeAttendanceRe_Proccess", "/Transaction/SalaryProcess/EmployeeAttendanceProccess" },
+            { "transaction/CommissionUnlock", "/Transaction/SalaryProcess/CommissionUnlock" },
+            { "transaction/UnlockSalary", "/Transaction/SalaryProcess/UnlockSalary" },
+            { "transaction/cod_commission", "/Transaction/SalaryProcess/CodCommission" },
+            { "transaction/ReturnCOD_Commission", "/Transaction/SalaryProcess/ReturnCodCommission" },
+                    { "Transaction/Cash_Commission", "/Transaction/SalaryProcess/CashCommission" },
+                    { "Transaction/OverLand_Commission", "/Transaction/SalaryProcess/OverLandCommission" },
+            { "transaction/TagCommission", "/Transaction/SalaryProcess/TagCommission" },
+            { "transaction/commissionprocess", "/Transaction/SalaryProcess/CommissionProcess" },
+            { "transaction/EmployeeCommissionProcess", "/Transaction/SalaryProcess/CommissionProcess" },
+            { "transaction/salaries_process", "/Transaction/SalaryProcess/SalariesProcess" },
+            { "transaction/Salaries_Process_Emp_Wise", "/Transaction/SalaryProcess/SalaryReprocess" },
+            { "Transaction/CloseProcesses", "/Transaction/SalaryProcess/CloseProcesses" },
+            { "transaction/DeathCompensation", "/Transaction/SalaryProcess/DeathCompensation" },
+            { "transaction/salaries_vouchers", "/Transaction/SalaryProcess/SalaryVouchers" },
+            { "transaction/LeaveProcess", "/Transaction/SalaryProcess/LeaveProcess" },
+            { "transaction/ExcludeCodCN", "/Transaction/SalaryProcess/ExcludeCodCN" },
+            { "transaction/Final_settlement", "/Settlement/FinalSettlement" },
+            
+            // Reports
+            { "reports/pay_slips", "/Report/Index?reportType=PaySlips" },
+            { "reports/employeeslist", "/Report/Index?reportType=EmployeesList" },
+            { "reports/salaries_details", "/Report/Index?reportType=SalariesDetails" },
+
+            // Support
+            { "support/DataUploadingUtility", "/Support/DataUploadingUtility" },
+            { "support/DbBackUp", "/Support/DbBackUp" },
+            { "support/ResultSetExporter", "/Support/ResultSetExporter" },
+            { "support/ErrorLogs", "/Support/ErrorLogs" },
+            { "support/AuditViewer", "/Support/AuditViewer" },
+            { "support/AttLogViewer", "/Support/AttLogViewer" },
+            { "support/DocSamples", "/Support/DocSamples" },
+            { "support/Softwares", "/Support/Softwares" },
+            { "support/HR_Docs", "/Support/HR_Docs" },
+            { "ChangePasswordOnExpire", "/Account/ChangePassword" },
+            { "Account/ChangePasswordOnExpire", "/Account/ChangePassword" }
+        };
+
+        public MenuService(IDbConnectionFactory connectionFactory)
+        {
+            _connectionFactory = connectionFactory;
+        }
+
+        private static string NormalizeLegacyUrl(string? url)
+        {
+            if (string.IsNullOrWhiteSpace(url) || url == "#")
+            {
+                return string.Empty;
+            }
+            
+            url = url.Replace(".aspx", "", StringComparison.OrdinalIgnoreCase);
+            
+            if (url.StartsWith("~/"))
+            {
+                url = url.Substring(2);
+            }
+            else if (url.StartsWith("/"))
+            {
+                url = url.Substring(1);
+            }
+
+            return url.Trim();
+        }
+
+        private string CleanUrl(string? url, string? description, bool allowPlaceholder)
+        {
+            var normalizedUrl = NormalizeLegacyUrl(url);
+            if (string.IsNullOrEmpty(normalizedUrl))
+            {
+                return allowPlaceholder
+                    ? BuildPlaceholderUrl(description, url)
+                    : ToggleOnlyUrl;
+            }
+
+            if (_routeMap.TryGetValue(normalizedUrl, out var mappedUrl) && !string.IsNullOrWhiteSpace(mappedUrl) && mappedUrl != "#")
+            {
+                return mappedUrl;
+            }
+
+            return allowPlaceholder
+                ? BuildPlaceholderUrl(description, url)
+                : ToggleOnlyUrl;
+        }
+
+        private static string BuildPlaceholderUrl(string? description, string? legacyUrl)
+        {
+            var title = Uri.EscapeDataString(string.IsNullOrWhiteSpace(description) ? "Page" : description.Trim());
+            var legacy = Uri.EscapeDataString(legacyUrl?.Trim() ?? string.Empty);
+            return $"/Navigation/UnderDevelopment?title={title}&legacyUrl={legacy}";
+        }
+
+        private static string HtmlEncode(string? value)
+        {
+            return WebUtility.HtmlEncode(value ?? string.Empty);
+        }
+
+        public async Task<string> GetMenuHtmlAsync(string userRole)
+        {
+            var menuHtml = new StringBuilder();
+
+            using (var connection = _connectionFactory.CreateConnection() as MySqlConnection)
+            {
+                if (connection == null) return string.Empty;
+                await connection.OpenAsync();
+
+                string lvl1Query = "SELECT * FROM lcs_menu where active = '1' order by sort asc";
+                using (var cmdLvl1 = new MySqlCommand(lvl1Query, connection))
+                using (var readerLvl1 = await cmdLvl1.ExecuteReaderAsync())
+                {
+                    var menuLevel1 = new DataTable();
+                    menuLevel1.Load(readerLvl1);
+
+                    if (menuLevel1.Rows.Count > 0)
+                    {
+                        foreach (DataRow dr in menuLevel1.Rows)
+                        {
+                            var menuId = dr[0].ToString();
+                            var menuDesc = dr["description"].ToString();
+                            var menuUrl = CleanUrl(dr["url"].ToString(), menuDesc, allowPlaceholder: false);
+
+                            menuHtml.Append($"<li class='dropdown'><a data-toggle='dropdown' class='dropdown-toggle' href='{HtmlEncode(menuUrl)}'>{HtmlEncode(menuDesc)}</a>");
+
+                            string lvl2Query = $"SELECT * FROM lcs_submenu where MenuID='{menuId}' and active=1 order by sort asc";
+                            using (var cmdLvl2 = new MySqlCommand(lvl2Query, connection))
+                            using (var readerLvl2 = await cmdLvl2.ExecuteReaderAsync())
+                            {
+                                var menuLevel2 = new DataTable();
+                                menuLevel2.Load(readerLvl2);
+
+                                if (menuLevel2.Rows.Count > 0)
+                                {
+                                    menuHtml.Append("<ul class='dropdown-menu multilevel' role='menu'>");
+                                    foreach (DataRow dr2 in menuLevel2.Rows)
+                                    {
+                                        var subMenuId = dr2[1].ToString();
+                                        var subMenuDesc = dr2["description"].ToString();
+                                        var subMenuUrl = CleanUrl(dr2["url"].ToString(), subMenuDesc, allowPlaceholder: false);
+
+                                        menuHtml.Append($"<li class='dropdown-submenu mul'><a href='{HtmlEncode(subMenuUrl)}'>{HtmlEncode(subMenuDesc)}</a>");
+
+                                        string lvl3Query = $@"SELECT sm.url, sm.Description FROM lcs_submenu_det sm 
+                                                              INNER JOIN lcs_roles_privileges r ON sm.MenuID = r.MenuID AND sm.SubmenuID = r.SubMenuID and sm.submenudetid=r.submenudetid 
+                                                              WHERE sm.MenuID = '{menuId}' and sm.SubMenuID='{subMenuId}' AND sm.active = '1' AND r.RoleID = '{userRole}' AND r.can_View = 1 ORDER BY sm.sort ASC";
+                                        
+                                        using (var cmdLvl3 = new MySqlCommand(lvl3Query, connection))
+                                        using (var dread = await cmdLvl3.ExecuteReaderAsync())
+                                        {
+                                            if (dread.HasRows)
+                                            {
+                                                var seenDetails = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
+                                                var level3Html = new StringBuilder();
+
+                                                while (await dread.ReadAsync())
+                                                {
+                                                    var detDesc = dread["Description"].ToString();
+                                                    var rawDetUrl = dread["url"].ToString();
+                                                    var normalizedDetUrl = NormalizeLegacyUrl(rawDetUrl);
+                                                    var detailKey = $"{detDesc?.Trim()}|{normalizedDetUrl}";
+
+                                                    if (!seenDetails.Add(detailKey))
+                                                    {
+                                                        continue;
+                                                    }
+
+                                                    var detUrl = CleanUrl(rawDetUrl, detDesc, allowPlaceholder: true);
+                                                    level3Html.Append($"<li><a href='{HtmlEncode(detUrl)}'>{HtmlEncode(detDesc)}</a></li>");
+                                                }
+
+                                                if (level3Html.Length > 0)
+                                                {
+                                                    menuHtml.Append("<ul class='dropdown-menu'>");
+                                                    menuHtml.Append(level3Html);
+                                                    menuHtml.Append("</ul>");
+                                                }
+                                            }
+                                        }
+                                        menuHtml.Append("</li>");
+                                    }
+                                    menuHtml.Append("</ul>");
+                                }
+                            }
+                            menuHtml.Append("</li>");
+                        }
+                    }
+                }
+            }
+
+            return menuHtml.ToString();
+        }
+    }
+}

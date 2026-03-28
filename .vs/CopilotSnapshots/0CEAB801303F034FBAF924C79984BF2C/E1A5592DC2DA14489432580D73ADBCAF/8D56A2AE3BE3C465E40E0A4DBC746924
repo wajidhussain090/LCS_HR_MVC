@@ -1,0 +1,200 @@
+﻿@model LCS_HR_MVC.Models.RouteModel
+@{
+    ViewData["PageTitle"] = "Routes Detail";
+    var citiesList = ViewBag.CitiesList as IEnumerable<SelectListItem> ?? new List<SelectListItem>();
+    var oldCityCode = ViewBag.OldCityCode as string ?? "";
+}
+
+@section Styles {
+}
+
+<div class="w-full p-6 bg-white">
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="text-red-700 bg-red-100 border border-red-400 p-3 rounded mb-4 shadow-sm"><div class="font-medium"><strong>Error! </strong>@TempData["ErrorMessage"]</div></div>
+    }
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="text-green-700 bg-green-100 border border-green-400 p-3 rounded mb-4 shadow-sm"><div class="font-medium"><strong>Success! </strong>@TempData["SuccessMessage"]</div></div>
+    }
+
+    <div style="margin-bottom: 20px;"></div>
+    
+    <div class="w-full max-w-7xl mx-auto">
+        <form asp-controller="Setup" asp-action="RouteDetailEntry" method="post" id="routeForm">
+            <input type="hidden" name="oldCityCode" value="@oldCityCode" />
+            <table class="w-full shadow-lg bg-white rounded-lg border border-gray-200" style="width:100%;">
+                <tr>
+                    <td class="border border-gray-300 p-2 text-gray-800">
+                        <fieldset class="border border-gray-300 p-5 rounded-md mb-4 bg-gray-50 shadow-sm">
+                            <legend class="text-sm font-semibold text-gray-800 px-3 py-1 bg-white border border-gray-300 rounded-md shadow-sm">Entry</legend>
+                            <table class="w-full border-spacing-y-2 border-separate" width="98%" border="0" cellpadding="0" cellspacing="5">
+                                <tbody>
+                                    <tr>
+                                        <td class="fCaption font-semibold text-gray-700 text-sm align-middle py-2 border border-gray-300 p-2 text-gray-800" width="100">
+                                            <span class="text-sm font-semibold text-gray-700">Route Code</span>
+                                        </td>
+                                        <td colspan="2" class="border border-gray-300 p-2 text-gray-800">
+                                            @if (Model.RouteCode != "Auto Generated" && !string.IsNullOrEmpty(Model.RouteCode))
+                                            {
+                                                <input type="text" value="@Model.RouteCode" class="req bg-[#fdf4b5] border border-gray-300 rounded shadow-inner text-gray-700 text-sm h-[30px] px-2 py-1 focus:outline-none focus:ring-1 focus:ring-blue-500" disabled="disabled" />
+                                                <input type="hidden" asp-for="RouteCode" id="RouteCode" />
+                                            }
+                                            else
+                                            {
+                                                <input type="text" asp-for="RouteCode" class="req bg-[#fdf4b5] border border-gray-300 rounded shadow-inner text-gray-700 text-sm h-[30px] px-2 py-1 focus:outline-none focus:ring-1 focus:ring-blue-500" maxlength="5" />
+                                                <span asp-validation-for="RouteCode" class="rfv text-red-500 text-xs mt-1 block"></span>
+                                            }
+                                            <small class="text-gray-500 text-xs">[5 digit Courier Code]</small>
+                                        </td>
+                                        <td class="fCaption font-semibold text-gray-700 text-sm align-middle py-2 border border-gray-300 p-2 text-gray-800" width="100">
+                                            <span class="text-sm font-semibold text-gray-700">City</span>
+                                        </td>
+                                        <td class="border border-gray-300 p-2 text-gray-800">
+                                            <select asp-for="CityCode" asp-items="citiesList" class="req bg-[#fdf4b5] border border-gray-300 rounded shadow-inner text-gray-700 text-sm h-[30px] px-2 py-1 focus:outline-none focus:ring-1 focus:ring-blue-500" style="width:190px;" id="CityCode"></select>
+                                            <span asp-validation-for="CityCode" class="rfv text-red-500 text-xs mt-1 block"></span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fCaption font-semibold text-gray-700 text-sm align-middle py-2 border border-gray-300 p-2 text-gray-800">
+                                            <span class="text-sm font-semibold text-gray-700">From Date</span>
+                                        </td>
+                                        <td colspan="2" class="border border-gray-300 p-2 text-gray-800">
+                                            <input type="date" asp-for="FromDate" class="req bg-[#fdf4b5] border border-gray-300 rounded shadow-inner text-gray-700 text-sm h-[30px] px-2 py-1 focus:outline-none focus:ring-1 focus:ring-blue-500" style="width:140px;" id="FromDate" />
+                                            <span asp-validation-for="FromDate" class="rfv text-red-500 text-xs mt-1 block"></span>
+                                        </td>
+                                        <td class="fCaption font-semibold text-gray-700 text-sm align-middle py-2 border border-gray-300 p-2 text-gray-800">
+                                            <span class="text-sm font-semibold text-gray-700">Porter Commission</span>
+                                        </td>
+                                        <td class="border border-gray-300 p-2 text-gray-800">
+                                            <label><input type="checkbox" asp-for="IsPorter" id="IsPorter" /> </label>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fCaption font-semibold text-gray-700 text-sm align-middle py-2 border border-gray-300 p-2 text-gray-800">
+                                            <span class="text-sm font-semibold text-gray-700">Description</span>
+                                        </td>
+                                        <td colspan="2" class="border border-gray-300 p-2 text-gray-800">
+                                            <input asp-for="Description" class="req bg-[#fdf4b5] border border-gray-300 rounded shadow-inner text-gray-700 text-sm h-[30px] px-2 py-1 focus:outline-none focus:ring-1 focus:ring-blue-500" style="width:300px;" maxlength="45" />
+                                            <span asp-validation-for="Description" class="rfv text-red-500 text-xs mt-1 block"></span>
+                                        </td>
+                                        <td class="fCaption font-semibold text-gray-700 text-sm align-middle py-2 border border-gray-300 p-2 text-gray-800">
+                                            <span class="text-sm font-semibold text-gray-700">Comments</span>
+                                        </td>
+                                        <td class="border border-gray-300 p-2 text-gray-800">
+                                            <input asp-for="Comments" style="width:300px;" maxlength="45" class="border border-gray-300 rounded px-2 py-1 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500" />
+                                            <span asp-validation-for="Comments" class="rfv text-red-500 text-xs mt-1 block"></span>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </fieldset>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td valign="top" width="100%" style="padding-right: 10px;" class="border border-gray-300 p-2 text-gray-800">
+                        <table id="dg1" class="tablesorter w-full border-collapse border border-gray-300 text-sm bg-white shadow-sm rounded-lg overflow-hidden" style="width:99%; margin-top:20px;">
+                            <thead>
+                                <tr>
+                                    <th class="bg-gray-200 border border-gray-300 p-3 font-semibold text-gray-700 uppercase text-xs tracking-wider" style="width:50px; text-align:center;">Delete</th>
+                                    <th class="bg-gray-200 border border-gray-300 p-3 text-left font-semibold text-gray-700 uppercase text-xs tracking-wider">Area Name</th>
+                                    <th class="bg-gray-200 border border-gray-300 p-3 text-left font-semibold text-gray-700 uppercase text-xs tracking-wider">Address Type</th>
+                                    <th class="bg-gray-200 border border-gray-300 p-3 text-left font-semibold text-gray-700 uppercase text-xs tracking-wider">Description</th>
+                                    <th class="bg-gray-200 border border-gray-300 p-3 text-left font-semibold text-gray-700 uppercase text-xs tracking-wider">Postal Code</th>
+                                    <th class="bg-gray-200 border border-gray-300 p-3 text-left font-semibold text-gray-700 uppercase text-xs tracking-wider">Comments</th>
+                                </tr>
+                            </thead>
+                            <tbody id="detailGridBody">
+                                @for (int i = 0; i < Model.Details.Count; i++)
+                                {
+                                    <tr class="gridRow hover:bg-gray-100 border-b border-gray-200 transition-colors" data-index="@i">
+                                        <td align="center" class="border border-gray-300 p-2 text-gray-800">
+                                            <span class="del-btn cursor-pointer text-red-600 font-bold hover:text-red-800" onclick="removeRow(this)">X</span>
+                                        </td>
+                                        <td class="border border-gray-300 p-2 text-gray-800">
+                                            <input type="text" asp-for="Details[i].AreaName" class="req bg-[#fdf4b5] border border-gray-300 rounded shadow-inner text-gray-700 text-sm h-[30px] px-2 py-1 focus:outline-none focus:ring-1 focus:ring-blue-500" style="width:150px;" maxlength="45" value="@Model.Details[i].AreaName" />
+                                        </td>
+                                        <td class="border border-gray-300 p-2 text-gray-800">
+                                            <select asp-for="Details[i].AddressType" class="req bg-[#fdf4b5] border border-gray-300 rounded shadow-inner text-gray-700 text-sm h-[30px] px-2 py-1 focus:outline-none focus:ring-1 focus:ring-blue-500" style="width:150px;">
+                                                <option value="Block">Block</option>
+                                                <option value="Street">Street</option>
+                                                <option value="Mohalla">Mohalla</option>
+                                            </select>
+                                        </td>
+                                        <td class="border border-gray-300 p-2 text-gray-800">
+                                            <input type="text" asp-for="Details[i].Description" class="req bg-[#fdf4b5] border border-gray-300 rounded shadow-inner text-gray-700 text-sm h-[30px] px-2 py-1 focus:outline-none focus:ring-1 focus:ring-blue-500" style="width:300px;" maxlength="100" value="@Model.Details[i].Description" />
+                                        </td>
+                                        <td class="border border-gray-300 p-2 text-gray-800">
+                                            <input type="text" asp-for="Details[i].PostalCode" style="width:100px;" maxlength="20" value="@Model.Details[i].PostalCode" class="border border-gray-300 rounded px-2 py-1 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500" />
+                                        </td>
+                                        <td class="border border-gray-300 p-2 text-gray-800">
+                                            <input type="text" asp-for="Details[i].Comments" style="width:190px;" maxlength="45" value="@Model.Details[i].Comments" class="border border-gray-300 rounded px-2 py-1 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500" />
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <td colspan="6" align="right" class="border border-gray-300 p-2 text-gray-800">
+                                        <button type="button" id="btnAddRow" class="button bg-blue-600 hover:bg-blue-700 text-white font-semibold py-1.5 px-4 rounded text-sm transition-colors shadow-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" style="padding:2px 10px;">Add Row</button>
+                                    </td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="border border-gray-300 p-2 text-gray-800">
+                        <div class="buttonWrapper" style="margin-top:10px;">
+                            <button type="submit" name="action" value="Save" class="button bg-blue-600 hover:bg-blue-700 text-white font-semibold py-1.5 px-4 rounded text-sm transition-colors shadow-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" id="btnSave" @(Model.RouteCode != "Auto Generated" ? "disabled" : "")>Save</button>
+                            <button type="submit" name="action" value="Update" class="button bg-blue-600 hover:bg-blue-700 text-white font-semibold py-1.5 px-4 rounded text-sm transition-colors shadow-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" id="btnUpdate" @(Model.RouteCode == "Auto Generated" ? "disabled" : "")>Update</button>
+                            <button type="submit" name="action" value="Delete" class="button bg-blue-600 hover:bg-blue-700 text-white font-semibold py-1.5 px-4 rounded text-sm transition-colors shadow-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" id="btnDelete" @(Model.RouteCode == "Auto Generated" ? "disabled" : "") onclick="return confirm('Do you want to delete?');">Delete</button>
+                            <button type="submit" name="action" value="Reset" class="button bg-blue-600 hover:bg-blue-700 text-white font-semibold py-1.5 px-4 rounded text-sm transition-colors shadow-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" id="btnReset" formnovalidate>Reset</button>
+                            <button type="submit" name="action" value="Back" class="button bg-gray-500 hover:bg-gray-600 text-white font-semibold py-1.5 px-4 rounded text-sm transition-colors shadow-sm focus:ring-2 focus:ring-gray-400 focus:outline-none" id="btnBack" formnovalidate>Back</button>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script type="text/javascript">
+        $(document).ready(function () {
+            
+            $('#btnAddRow').click(function() {
+                var index = $('#detailGridBody tr').length;
+                var row = '<tr class="gridRow hover:bg-gray-100 border-b border-gray-200 transition-colors" data-index="' + index + '">' +
+                          '<td align="center" class="border border-gray-300 p-2 text-gray-800"><span class="del-btn cursor-pointer text-red-600 font-bold hover:text-red-800" onclick="removeRow(this)">X</span></td>' +
+                          '<td class="border border-gray-300 p-2 text-gray-800"><input type="text" name="Details[' + index + '].AreaName" class="req bg-[#fdf4b5] border border-gray-300 rounded shadow-inner text-gray-700 text-sm h-[30px] px-2 py-1 focus:outline-none focus:ring-1 focus:ring-blue-500" style="width:150px;" maxlength="45" /></td>' +
+                          '<td class="border border-gray-300 p-2 text-gray-800"><select name="Details[' + index + '].AddressType" class="req bg-[#fdf4b5] border border-gray-300 rounded shadow-inner text-gray-700 text-sm h-[30px] px-2 py-1 focus:outline-none focus:ring-1 focus:ring-blue-500" style="width:150px;"><option value="Block">Block</option><option value="Street">Street</option><option value="Mohalla">Mohalla</option></select></td>' +
+                          '<td class="border border-gray-300 p-2 text-gray-800"><input type="text" name="Details[' + index + '].Description" class="req bg-[#fdf4b5] border border-gray-300 rounded shadow-inner text-gray-700 text-sm h-[30px] px-2 py-1 focus:outline-none focus:ring-1 focus:ring-blue-500" style="width:300px;" maxlength="100" /></td>' +
+                          '<td class="border border-gray-300 p-2 text-gray-800"><input type="text" name="Details[' + index + '].PostalCode" style="width:100px;" maxlength="20" value="0" class="border border-gray-300 rounded px-2 py-1 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500" /></td>' +
+                          '<td class="border border-gray-300 p-2 text-gray-800"><input type="text" name="Details[' + index + '].Comments" style="width:190px;" maxlength="45" class="border border-gray-300 rounded px-2 py-1 text-sm focus:outline-none focus:ring-1 focus:ring-blue-500" /></td>' +
+                          '</tr>';
+                $('#detailGridBody').append(row);
+            });
+        });
+
+        function removeRow(btn) {
+            $(btn).closest('tr').remove();
+            // Re-index to maintain model binding array sequence
+            $('#detailGridBody tr').each(function(index) {
+                $(this).find('input[type="text"]').eq(0).attr('name', 'Details[' + index + '].AreaName');
+                $(this).find('select').attr('name', 'Details[' + index + '].AddressType');
+                $(this).find('input[type="text"]').eq(1).attr('name', 'Details[' + index + '].Description');
+                $(this).find('input[type="text"]').eq(2).attr('name', 'Details[' + index + '].PostalCode');
+                $(this).find('input[type="text"]').eq(3).attr('name', 'Details[' + index + '].Comments');
+            });
+            
+            // if all removed, add one blank row
+            if($('#detailGridBody tr').length === 0) {
+                $('#btnAddRow').click();
+            }
+        }
+    </script>
+}

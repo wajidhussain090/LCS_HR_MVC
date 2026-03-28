@@ -1,0 +1,38 @@
+﻿@{
+    ViewData["PageTitle"] = "Employee GL Code Generation";
+}
+
+<div class="w-full p-6 bg-white">
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="text-red-700 bg-red-100 border border-red-400 p-3 rounded mb-4 shadow-sm"><div class="font-medium"><strong>Error! </strong>@TempData["ErrorMessage"]</div></div>
+    }
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="text-green-700 bg-green-100 border border-green-400 p-3 rounded mb-4 shadow-sm"><div class="font-medium"><strong>Success! </strong>@TempData["SuccessMessage"]</div></div>
+    }
+
+    <div class="w-full max-w-xl mx-auto">
+        <fieldset class="border border-gray-300 p-5 rounded-md mb-4 bg-gray-50 shadow-sm">
+            <legend class="text-sm font-semibold text-gray-800 px-3 py-1 bg-white border border-gray-300 rounded-md shadow-sm">Employee GL Code Generation</legend>
+            <p class="text-sm text-gray-600 mb-4">
+                This utility generates GL subsidiary account codes in the financial system for all employees who do not yet have one assigned.
+                Each employee will receive a unique GL code under account <strong>5-02-01-0008</strong>.
+            </p>
+            <form asp-controller="Setup" asp-action="EmpGlCode" method="post">
+                <div class="buttonWrapper" style="margin-top:10px;">
+                    <button type="submit" name="action" value="Generate"
+                            class="button bg-blue-600 hover:bg-blue-700 text-white font-semibold py-1.5 px-4 rounded text-sm transition-colors shadow-sm focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                            onclick="return confirm('Generate GL codes for all employees without one?');">
+                        Generate
+                    </button>
+                    <button type="submit" name="action" value="Reset"
+                            class="button bg-blue-600 hover:bg-blue-700 text-white font-semibold py-1.5 px-4 rounded text-sm transition-colors shadow-sm focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                            formnovalidate>
+                        Reset
+                    </button>
+                </div>
+            </form>
+        </fieldset>
+    </div>
+</div>

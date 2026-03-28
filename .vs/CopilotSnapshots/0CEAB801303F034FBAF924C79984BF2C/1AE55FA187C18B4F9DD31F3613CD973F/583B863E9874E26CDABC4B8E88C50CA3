@@ -1,0 +1,232 @@
+﻿@model LCS_HR_MVC.Models.ShiftModel
+@{
+    ViewData["PageTitle"] = "Shifts";
+    var shiftsList = ViewBag.ShiftsList as IEnumerable<LCS_HR_MVC.Models.ShiftModel> ?? new List<LCS_HR_MVC.Models.ShiftModel>();
+}
+
+@section Styles {
+}
+
+<div class="w-full p-6 bg-white">
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="text-red-700 bg-red-100 border border-red-400 p-3 rounded mb-4 shadow-sm"><div class="font-medium"><strong>Error! </strong>@TempData["ErrorMessage"]</div></div>
+    }
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="text-green-700 bg-green-100 border border-green-400 p-3 rounded mb-4 shadow-sm"><div class="font-medium"><strong>Success! </strong>@TempData["SuccessMessage"]</div></div>
+    }
+
+    <div style="margin-bottom: 20px;"></div>
+    
+    <div class="w-full max-w-7xl mx-auto">
+        <table class="w-full shadow-lg bg-white rounded-lg border border-gray-200" style="width:100%;">
+            <tr>
+                <td valign="top" width="50%" style="padding-right: 10px;" class="border border-gray-300 p-2 text-gray-800">
+                    <table id="dg1" class="tablesorter w-full border-collapse border border-gray-300 text-sm bg-white shadow-sm rounded-lg overflow-hidden" style="width:100%">
+                        <thead>
+                            <tr>
+                                <th class="bg-gray-200 border border-gray-300 p-3 text-left font-semibold text-gray-700 uppercase text-xs tracking-wider">Shift ID</th>
+                                <th class="bg-gray-200 border border-gray-300 p-3 text-left font-semibold text-gray-700 uppercase text-xs tracking-wider">Name</th>
+                                <th class="bg-gray-200 border border-gray-300 p-3 text-left font-semibold text-gray-700 uppercase text-xs tracking-wider">Start Time</th>
+                                <th class="bg-gray-200 border border-gray-300 p-3 text-left font-semibold text-gray-700 uppercase text-xs tracking-wider">End Time</th>
+                                <th class="bg-gray-200 border border-gray-300 p-3 text-left font-semibold text-gray-700 uppercase text-xs tracking-wider">Grace In</th>
+                                <th class="bg-gray-200 border border-gray-300 p-3 text-left font-semibold text-gray-700 uppercase text-xs tracking-wider">Grace Out</th>
+                                <th class="bg-gray-200 border border-gray-300 p-3 text-left font-semibold text-gray-700 uppercase text-xs tracking-wider">NightShift</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var shift in shiftsList)
+                            {
+                                <tr class="gridRow hover:bg-gray-100 border-b border-gray-200 transition-colors">
+                                    <td class="border border-gray-300 p-2 text-gray-800">
+                                        <a href="#" class="shift-link" 
+                                           data-code="@shift.Code" 
+                                           data-name="@shift.Name"
+                                           data-start="@shift.StartTime"
+                                           data-end="@shift.EndTime"
+                                           data-gin="@shift.GraceTimeIn"
+                                           data-gout="@shift.GraceTimeOut"
+                                           data-bin="@shift.BeginIn"
+                                           data-ein="@shift.EndIn"
+                                           data-bout="@shift.BeginOut"
+                                           data-eout="@shift.EndOut"
+                                           data-ot="@shift.OverTime"
+                                           data-night="@(shift.NightShift ? "true" : "false")">@shift.Code</a>
+                                    </td>
+                                    <td class="border border-gray-300 p-2 text-gray-800">@shift.Name</td>
+                                    <td class="border border-gray-300 p-2 text-gray-800">@shift.StartTime</td>
+                                    <td class="border border-gray-300 p-2 text-gray-800">@shift.EndTime</td>
+                                    <td class="border border-gray-300 p-2 text-gray-800">@shift.GraceTimeIn</td>
+                                    <td class="border border-gray-300 p-2 text-gray-800">@shift.GraceTimeOut</td>
+                                    <td class="border border-gray-300 p-2 text-gray-800">@(shift.NightShift ? "Y" : "N")</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </td>
+
+                <td style="vertical-align: baseline;" class="border border-gray-300 p-2 text-gray-800">
+                    <form asp-controller="Setup" asp-action="Shifts" method="post" id="shiftForm">
+                        <fieldset class="border border-gray-300 p-5 rounded-md mb-4 bg-gray-50 shadow-sm">
+                            <legend class="text-sm font-semibold text-gray-800 px-3 py-1 bg-white border border-gray-300 rounded-md shadow-sm">Entry</legend>
+                            <table class="w-full border-spacing-y-2 border-separate" width="98%" border="0" cellpadding="0" cellspacing="5">
+                                <tbody>
+                                    <tr>
+                                        <td class="fCaption font-semibold text-gray-700 text-sm align-middle py-2 border border-gray-300 p-2 text-gray-800" width="100">
+                                            <span class="text-sm font-semibold text-gray-700">Shift ID</span>
+                                        </td>
+                                        <td colspan="3" class="border border-gray-300 p-2 text-gray-800">
+                                            <input type="text" id="displayCode" value="@Model.Code" class="req bg-[#fdf4b5] border border-gray-300 rounded shadow-inner text-gray-700 text-sm h-[30px] px-2 py-1 focus:outline-none focus:ring-1 focus:ring-blue-500" disabled="disabled" />
+                                            <input type="hidden" asp-for="Code" id="Code" />
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fCaption font-semibold text-gray-700 text-sm align-middle py-2 border border-gray-300 p-2 text-gray-800">
+                                            <span class="text-sm font-semibold text-gray-700">Name</span>
+                                        </td>
+                                        <td colspan="2" class="border border-gray-300 p-2 text-gray-800">
+                                            <input asp-for="Name" class="req bg-[#fdf4b5] border border-gray-300 rounded shadow-inner text-gray-700 text-sm h-[30px] px-2 py-1 focus:outline-none focus:ring-1 focus:ring-blue-500" style="width:190px;" id="Name" maxlength="99" />
+                                            <span asp-validation-for="Name" class="rfv text-red-500 text-xs mt-1 block"></span>
+                                        </td>
+                                        <td class="border border-gray-300 p-2 text-gray-800">
+                                            <label><input type="checkbox" asp-for="NightShift" id="NightShift" /> Night Shift</label>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fCaption font-semibold text-gray-700 text-sm align-middle py-2 border border-gray-300 p-2 text-gray-800">
+                                            <span class="text-sm font-semibold text-gray-700">Start Time</span>
+                                        </td>
+                                        <td class="border border-gray-300 p-2 text-gray-800">
+                                            <input type="time" asp-for="StartTime" class="req bg-[#fdf4b5] border border-gray-300 rounded shadow-inner text-gray-700 text-sm h-[30px] px-2 py-1 focus:outline-none focus:ring-1 focus:ring-blue-500" style="width:100px;" id="StartTime" />
+                                            <span asp-validation-for="StartTime" class="rfv text-red-500 text-xs mt-1 block"></span>
+                                        </td>
+                                        <td class="fCaption font-semibold text-gray-700 text-sm align-middle py-2 border border-gray-300 p-2 text-gray-800">
+                                            <span class="text-sm font-semibold text-gray-700">End Time</span>
+                                        </td>
+                                        <td class="border border-gray-300 p-2 text-gray-800">
+                                            <input type="time" asp-for="EndTime" class="req bg-[#fdf4b5] border border-gray-300 rounded shadow-inner text-gray-700 text-sm h-[30px] px-2 py-1 focus:outline-none focus:ring-1 focus:ring-blue-500" style="width:100px;" id="EndTime" />
+                                            <span asp-validation-for="EndTime" class="rfv text-red-500 text-xs mt-1 block"></span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fCaption font-semibold text-gray-700 text-sm align-middle py-2 border border-gray-300 p-2 text-gray-800">
+                                            <span class="text-sm font-semibold text-gray-700">Grace Time In</span>
+                                        </td>
+                                        <td class="border border-gray-300 p-2 text-gray-800">
+                                            <input type="time" asp-for="GraceTimeIn" class="req bg-[#fdf4b5] border border-gray-300 rounded shadow-inner text-gray-700 text-sm h-[30px] px-2 py-1 focus:outline-none focus:ring-1 focus:ring-blue-500" style="width:100px;" id="GraceTimeIn" />
+                                            <span asp-validation-for="GraceTimeIn" class="rfv text-red-500 text-xs mt-1 block"></span>
+                                        </td>
+                                        <td class="fCaption font-semibold text-gray-700 text-sm align-middle py-2 border border-gray-300 p-2 text-gray-800">
+                                            <span class="text-sm font-semibold text-gray-700">Grace Time Out</span>
+                                        </td>
+                                        <td class="border border-gray-300 p-2 text-gray-800">
+                                            <input type="time" asp-for="GraceTimeOut" class="req bg-[#fdf4b5] border border-gray-300 rounded shadow-inner text-gray-700 text-sm h-[30px] px-2 py-1 focus:outline-none focus:ring-1 focus:ring-blue-500" style="width:100px;" id="GraceTimeOut" />
+                                            <span asp-validation-for="GraceTimeOut" class="rfv text-red-500 text-xs mt-1 block"></span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fCaption font-semibold text-gray-700 text-sm align-middle py-2 border border-gray-300 p-2 text-gray-800">
+                                            <span class="text-sm font-semibold text-gray-700">Begin In</span>
+                                        </td>
+                                        <td class="border border-gray-300 p-2 text-gray-800">
+                                            <input type="time" asp-for="BeginIn" class="req bg-[#fdf4b5] border border-gray-300 rounded shadow-inner text-gray-700 text-sm h-[30px] px-2 py-1 focus:outline-none focus:ring-1 focus:ring-blue-500" style="width:100px;" id="BeginIn" />
+                                            <span asp-validation-for="BeginIn" class="rfv text-red-500 text-xs mt-1 block"></span>
+                                        </td>
+                                        <td class="fCaption font-semibold text-gray-700 text-sm align-middle py-2 border border-gray-300 p-2 text-gray-800">
+                                            <span class="text-sm font-semibold text-gray-700">End In</span>
+                                        </td>
+                                        <td class="border border-gray-300 p-2 text-gray-800">
+                                            <input type="time" asp-for="EndIn" class="req bg-[#fdf4b5] border border-gray-300 rounded shadow-inner text-gray-700 text-sm h-[30px] px-2 py-1 focus:outline-none focus:ring-1 focus:ring-blue-500" style="width:100px;" id="EndIn" />
+                                            <span asp-validation-for="EndIn" class="rfv text-red-500 text-xs mt-1 block"></span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fCaption font-semibold text-gray-700 text-sm align-middle py-2 border border-gray-300 p-2 text-gray-800">
+                                            <span class="text-sm font-semibold text-gray-700">Begin Out</span>
+                                        </td>
+                                        <td class="border border-gray-300 p-2 text-gray-800">
+                                            <input type="time" asp-for="BeginOut" class="req bg-[#fdf4b5] border border-gray-300 rounded shadow-inner text-gray-700 text-sm h-[30px] px-2 py-1 focus:outline-none focus:ring-1 focus:ring-blue-500" style="width:100px;" id="BeginOut" />
+                                            <span asp-validation-for="BeginOut" class="rfv text-red-500 text-xs mt-1 block"></span>
+                                        </td>
+                                        <td class="fCaption font-semibold text-gray-700 text-sm align-middle py-2 border border-gray-300 p-2 text-gray-800">
+                                            <span class="text-sm font-semibold text-gray-700">End Out</span>
+                                        </td>
+                                        <td class="border border-gray-300 p-2 text-gray-800">
+                                            <input type="time" asp-for="EndOut" class="req bg-[#fdf4b5] border border-gray-300 rounded shadow-inner text-gray-700 text-sm h-[30px] px-2 py-1 focus:outline-none focus:ring-1 focus:ring-blue-500" style="width:100px;" id="EndOut" />
+                                            <span asp-validation-for="EndOut" class="rfv text-red-500 text-xs mt-1 block"></span>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                            <p style="padding-left:10px; color:#666;">Note : Please enter values in (HH:mm) (24 Hours) format</p>
+                        </fieldset>
+
+                        <div class="buttonWrapper" style="margin-top:10px;">
+                            <button type="submit" name="action" value="Save" class="button bg-blue-600 hover:bg-blue-700 text-white font-semibold py-1.5 px-4 rounded text-sm transition-colors shadow-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" id="btnSave">Save</button>
+                            <button type="submit" name="action" value="Update" class="button bg-blue-600 hover:bg-blue-700 text-white font-semibold py-1.5 px-4 rounded text-sm transition-colors shadow-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" id="btnUpdate" disabled="disabled">Update</button>
+                            <button type="submit" name="action" value="Delete" class="button bg-blue-600 hover:bg-blue-700 text-white font-semibold py-1.5 px-4 rounded text-sm transition-colors shadow-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" id="btnDelete" disabled="disabled" onclick="return confirm('Do you want to delete?');">Delete</button>
+                            <button type="submit" name="action" value="Reset" class="button bg-blue-600 hover:bg-blue-700 text-white font-semibold py-1.5 px-4 rounded text-sm transition-colors shadow-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" id="btnReset" formnovalidate>Reset</button>
+                        </div>
+                    </form>
+                </td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script type="text/javascript">
+        $(document).ready(function () {
+            if ($.fn.DataTable) {
+                $('#dg1').DataTable({
+                    "pageLength": 12,
+                    "lengthChange": false,
+                    "searching": true,
+                    "info": true
+                });
+            }
+
+            $('.shift-link').click(function (e) {
+                e.preventDefault();
+                var code = $(this).data('code');
+                var name = $(this).data('name');
+                var start = $(this).data('start');
+                var end = $(this).data('end');
+                var gin = $(this).data('gin');
+                var gout = $(this).data('gout');
+                var bin = $(this).data('bin');
+                var ein = $(this).data('ein');
+                var bout = $(this).data('bout');
+                var eout = $(this).data('eout');
+                var night = $(this).data('night') === true || $(this).data('night') === 'true';
+
+                $('#Code').val(code);
+                $('#displayCode').val(code);
+                $('#Name').val(name);
+                $('#StartTime').val(start);
+                $('#EndTime').val(end);
+                $('#GraceTimeIn').val(gin);
+                $('#GraceTimeOut').val(gout);
+                $('#BeginIn').val(bin);
+                $('#EndIn').val(ein);
+                $('#BeginOut').val(bout);
+                $('#EndOut').val(eout);
+                $('#NightShift').prop('checked', night);
+
+                $('#btnSave').prop('disabled', true);
+                $('#btnUpdate').prop('disabled', false);
+                $('#btnDelete').prop('disabled', false);
+            });
+
+            var currentCode = $('#Code').val();
+            if (currentCode && currentCode !== 'Auto Generated') {
+                $('#displayCode').val(currentCode);
+                $('#btnSave').prop('disabled', true);
+                $('#btnUpdate').prop('disabled', false);
+                $('#btnDelete').prop('disabled', false);
+            }
+        });
+    </script>
+}

@@ -1,0 +1,193 @@
+﻿@model LCS_HR_MVC.Models.TaxHeadModel
+@{
+    ViewData["PageTitle"] = "Tax Entry";
+}
+
+@section Styles {
+    
+}
+
+<div class="w-full p-6 bg-white">
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="text-red-700 bg-red-100 border border-red-400 p-3 rounded mb-4 shadow-sm"><div class="font-medium"><strong>Error! </strong>@TempData["ErrorMessage"]</div></div>
+    }
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="text-green-700 bg-green-100 border border-green-400 p-3 rounded mb-4 shadow-sm"><div class="font-medium"><strong>Success! </strong>@TempData["SuccessMessage"]</div></div>
+    }
+
+    <div style="margin-bottom: 20px;"></div>
+    
+    <div class="w-full max-w-7xl mx-auto">
+        <form asp-controller="Setup" asp-action="TaxDetailEntry" method="post" id="taxForm">
+            <table class="w-full shadow-lg bg-white rounded-lg border border-gray-200" style="width:100%;">
+                <tr>
+                    <td class="border border-gray-300 p-2 text-gray-800">
+                        <fieldset class="border border-gray-300 p-5 rounded-md mb-4 bg-gray-50 shadow-sm">
+                            <legend class="text-sm font-semibold text-gray-800 px-3 py-1 bg-white border border-gray-300 rounded-md shadow-sm">Entry</legend>
+                            <table class="w-full border-spacing-y-2 border-separate" width="98%" border="0" cellpadding="0" cellspacing="5">
+                                <tbody>
+                                    <tr>
+                                        <td class="fCaption font-semibold text-gray-700 text-sm align-middle py-2 border border-gray-300 p-2 text-gray-800" width="100">
+                                            <span class="text-sm font-semibold text-gray-700">Tax Code</span>
+                                        </td>
+                                        <td colspan="2" class="border border-gray-300 p-2 text-gray-800">
+                                            <input type="text" value="@Model.Code" class="req bg-[#fdf4b5] border border-gray-300 rounded shadow-inner text-gray-700 text-sm h-[30px] px-2 py-1 focus:outline-none focus:ring-1 focus:ring-blue-500" disabled="disabled" />
+                                            <input type="hidden" asp-for="Code" id="Code" />
+                                        </td>
+                                        <td class="fCaption font-semibold text-gray-700 text-sm align-middle py-2 border border-gray-300 p-2 text-gray-800" width="100">
+                                            <span class="text-sm font-semibold text-gray-700">Tax Year</span>
+                                        </td>
+                                        <td class="border border-gray-300 p-2 text-gray-800">
+                                            <input asp-for="TaxYear" class="req bg-[#fdf4b5] border border-gray-300 rounded shadow-inner text-gray-700 text-sm h-[30px] px-2 py-1 focus:outline-none focus:ring-1 focus:ring-blue-500" style="width:100px;" maxlength="4" />
+                                            <span asp-validation-for="TaxYear" class="rfv text-red-500 text-xs mt-1 block"></span>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fCaption font-semibold text-gray-700 text-sm align-middle py-2 border border-gray-300 p-2 text-gray-800">
+                                            <span class="text-sm font-semibold text-gray-700">From Date</span>
+                                        </td>
+                                        <td colspan="2" class="border border-gray-300 p-2 text-gray-800">
+                                            <!-- Readonly on client side unless needed otherwise -->
+                                            <input type="date" asp-for="DateFrom" class="req bg-[#fdf4b5] border border-gray-300 rounded shadow-inner text-gray-700 text-sm h-[30px] px-2 py-1 focus:outline-none focus:ring-1 focus:ring-blue-500" style="width:140px;" readonly="readonly" />
+                                        </td>
+                                        <td class="fCaption font-semibold text-gray-700 text-sm align-middle py-2 border border-gray-300 p-2 text-gray-800">
+                                            <span class="text-sm font-semibold text-gray-700">To Date</span>
+                                        </td>
+                                        <td class="border border-gray-300 p-2 text-gray-800">
+                                            <input type="date" asp-for="DateTo" class="req bg-[#fdf4b5] border border-gray-300 rounded shadow-inner text-gray-700 text-sm h-[30px] px-2 py-1 focus:outline-none focus:ring-1 focus:ring-blue-500" style="width:140px;" readonly="readonly" />
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="fCaption font-semibold text-gray-700 text-sm align-middle py-2 border border-gray-300 p-2 text-gray-800">
+                                            <span class="text-sm font-semibold text-gray-700">Comments</span>
+                                        </td>
+                                        <td colspan="4" class="border border-gray-300 p-2 text-gray-800">
+                                            <input asp-for="Comments" class="req bg-[#fdf4b5] border border-gray-300 rounded shadow-inner text-gray-700 text-sm h-[30px] px-2 py-1 focus:outline-none focus:ring-1 focus:ring-blue-500" style="width:80%;" maxlength="45" />
+                                            <span asp-validation-for="Comments" class="rfv text-red-500 text-xs mt-1 block"></span>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </fieldset>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td valign="top" width="100%" style="padding-right: 10px;" class="border border-gray-300 p-2 text-gray-800">
+                        <table id="dg1" class="tablesorter w-full border-collapse border border-gray-300 text-sm bg-white shadow-sm rounded-lg overflow-hidden" style="width:99%; margin-top:20px;">
+                            <thead>
+                                <tr>
+                                    <th class="bg-gray-200 border border-gray-300 p-3 text-left font-semibold text-gray-700 uppercase text-xs tracking-wider" style="width:50px; text-align:center;">Delete</th>
+                                    <th class="bg-gray-200 border border-gray-300 p-3 text-left font-semibold text-gray-700 uppercase text-xs tracking-wider">Limit From</th>
+                                    <th class="bg-gray-200 border border-gray-300 p-3 text-left font-semibold text-gray-700 uppercase text-xs tracking-wider">Limit To</th>
+                                    <th class="bg-gray-200 border border-gray-300 p-3 text-left font-semibold text-gray-700 uppercase text-xs tracking-wider">Percent Amount</th>
+                                    <th class="bg-gray-200 border border-gray-300 p-3 text-left font-semibold text-gray-700 uppercase text-xs tracking-wider">Fix Amount</th>
+                                    <th class="bg-gray-200 border border-gray-300 p-3 text-left font-semibold text-gray-700 uppercase text-xs tracking-wider">Comments</th>
+                                </tr>
+                            </thead>
+                            <tbody id="detailGridBody">
+                                @for (int i = 0; i < Model.Details.Count; i++)
+                                {
+                                    <tr class="gridRow hover:bg-gray-100 border-b border-gray-200 transition-colors" data-index="@i">
+                                        <td align="center" class="border border-gray-300 p-2 text-gray-800">
+                                            <span class="del-btn" onclick="removeRow(this)">X</span>
+                                        </td>
+                                        <td class="border border-gray-300 p-2 text-gray-800">
+                                            <input type="number" asp-for="Details[i].LimitFrom" class="req bg-[#fdf4b5] border border-gray-300 rounded shadow-inner text-gray-700 text-sm h-[30px] px-2 py-1 focus:outline-none focus:ring-1 focus:ring-blue-500" style="width:100px;" step="0.01" value="@Model.Details[i].LimitFrom" />
+                                        </td>
+                                        <td class="border border-gray-300 p-2 text-gray-800">
+                                            <input type="number" asp-for="Details[i].LimitTo" class="req bg-[#fdf4b5] border border-gray-300 rounded shadow-inner text-gray-700 text-sm h-[30px] px-2 py-1 focus:outline-none focus:ring-1 focus:ring-blue-500" style="width:100px;" step="0.01" value="@Model.Details[i].LimitTo" />
+                                        </td>
+                                        <td class="border border-gray-300 p-2 text-gray-800">
+                                            <input type="number" asp-for="Details[i].PctAmount" class="req bg-[#fdf4b5] border border-gray-300 rounded shadow-inner text-gray-700 text-sm h-[30px] px-2 py-1 focus:outline-none focus:ring-1 focus:ring-blue-500" style="width:100px;" step="0.01" value="@Model.Details[i].PctAmount" />
+                                        </td>
+                                        <td class="border border-gray-300 p-2 text-gray-800">
+                                            <input type="number" asp-for="Details[i].FixAmount" class="req bg-[#fdf4b5] border border-gray-300 rounded shadow-inner text-gray-700 text-sm h-[30px] px-2 py-1 focus:outline-none focus:ring-1 focus:ring-blue-500" style="width:100px;" step="0.01" value="@Model.Details[i].FixAmount" />
+                                        </td>
+                                        <td class="border border-gray-300 p-2 text-gray-800">
+                                            <input type="text" asp-for="Details[i].Comments" class="req bg-[#fdf4b5] border border-gray-300 rounded shadow-inner text-gray-700 text-sm h-[30px] px-2 py-1 focus:outline-none focus:ring-1 focus:ring-blue-500" style="width:190px;" maxlength="45" value="@Model.Details[i].Comments" />
+                                        </td>
+                                    </tr>
+                                }
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <td colspan="6" align="right" class="border border-gray-300 p-2 text-gray-800">
+                                        <button type="button" id="btnAddRow" class="button bg-blue-600 hover:bg-blue-700 text-white font-semibold py-1.5 px-4 rounded text-sm transition-colors shadow-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" style="padding:2px 10px;">Add Row</button>
+                                    </td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </td>
+                </tr>
+
+                <tr>
+                    <td class="border border-gray-300 p-2 text-gray-800">
+                        <div class="buttonWrapper" style="margin-top:10px;">
+                            <button type="submit" name="action" value="Save" class="button bg-blue-600 hover:bg-blue-700 text-white font-semibold py-1.5 px-4 rounded text-sm transition-colors shadow-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" id="btnSave" @(Model.Code != "Auto Generated" ? "disabled" : "")>Save</button>
+                            <button type="submit" name="action" value="Update" class="button bg-blue-600 hover:bg-blue-700 text-white font-semibold py-1.5 px-4 rounded text-sm transition-colors shadow-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" id="btnUpdate" @(Model.Code == "Auto Generated" ? "disabled" : "")>Update</button>
+                            <button type="submit" name="action" value="Delete" class="button bg-blue-600 hover:bg-blue-700 text-white font-semibold py-1.5 px-4 rounded text-sm transition-colors shadow-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" id="btnDelete" @(Model.Code == "Auto Generated" ? "disabled" : "") onclick="return confirm('Do you want to delete?');">Delete</button>
+                            <button type="submit" name="action" value="Reset" class="button bg-blue-600 hover:bg-blue-700 text-white font-semibold py-1.5 px-4 rounded text-sm transition-colors shadow-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" id="btnReset" formnovalidate>Reset</button>
+                            <button type="submit" name="action" value="Back" class="button bg-blue-600 hover:bg-blue-700 text-white font-semibold py-1.5 px-4 rounded text-sm transition-colors shadow-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" id="btnBack" formnovalidate>Back</button>
+                        </div>
+                    </td>
+                </tr>
+            </table>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script type="text/javascript">
+        $(document).ready(function () {
+            
+            // Auto calculate dates based on tax year
+            $('#TaxYear').change(function() {
+                var year = $(this).val();
+                if(year && year.length === 4 && !isNaN(year)) {
+                    var y = parseInt(year);
+                    var dFrom = y + "-07-01";
+                    var dTo = (y + 1) + "-06-30";
+                    $('#DateFrom').val(dFrom);
+                    $('#DateTo').val(dTo);
+                } else {
+                    $('#DateFrom').val('');
+                    $('#DateTo').val('');
+                }
+            });
+
+            $('#btnAddRow').click(function() {
+                var index = $('#detailGridBody tr').length;
+                var row = '<tr class="gridRow hover:bg-gray-100 border-b border-gray-200 transition-colors" data-index="' + index + '">' +
+                          '<td align="center" class="border border-gray-300 p-2 text-gray-800"><span class="del-btn" onclick="removeRow(this)">X</span></td>' +
+                          '<td class="border border-gray-300 p-2 text-gray-800"><input type="number" name="Details[' + index + '].LimitFrom" class="req limit-from" style="width:100px;" step="0.01" value="0" /></td>' +
+                          '<td class="border border-gray-300 p-2 text-gray-800"><input type="number" name="Details[' + index + '].LimitTo" class="req limit-to" style="width:100px;" step="0.01" value="0" /></td>' +
+                          '<td class="border border-gray-300 p-2 text-gray-800"><input type="number" name="Details[' + index + '].PctAmount" class="req pct-amount" style="width:100px;" step="0.01" value="0" /></td>' +
+                          '<td class="border border-gray-300 p-2 text-gray-800"><input type="number" name="Details[' + index + '].FixAmount" class="req fix-amount" style="width:100px;" step="0.01" value="0" /></td>' +
+                          '<td class="border border-gray-300 p-2 text-gray-800"><input type="text" name="Details[' + index + '].Comments" class="req comments" style="width:190px;" maxlength="45" /></td>' +
+                          '</tr>';
+                $('#detailGridBody').append(row);
+            });
+        });
+
+        function removeRow(btn) {
+            $(btn).closest('tr').remove();
+            // Re-index to maintain model binding array sequence
+            $('#detailGridBody tr').each(function(index) {
+                $(this).find('input[type="number"]').eq(0).attr('name', 'Details[' + index + '].LimitFrom');
+                $(this).find('input[type="number"]').eq(1).attr('name', 'Details[' + index + '].LimitTo');
+                $(this).find('input[type="number"]').eq(2).attr('name', 'Details[' + index + '].PctAmount');
+                $(this).find('input[type="number"]').eq(3).attr('name', 'Details[' + index + '].FixAmount');
+                $(this).find('input[type="text"]').attr('name', 'Details[' + index + '].Comments');
+            });
+            
+            // if all removed, add one blank row
+            if($('#detailGridBody tr').length === 0) {
+                $('#btnAddRow').click();
+            }
+        }
+    </script>
+}

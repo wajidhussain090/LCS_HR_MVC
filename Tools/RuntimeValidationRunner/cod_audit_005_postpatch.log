@@ -1,0 +1,27 @@
+Starting COD commission historical audit...
+Historical Candidate: 005 | 2026-02
+COD commission historical parity audit completed.
+
+City: 005
+Period: 2026-02
+Station Count: 2
+Expected Commission Rows: 30
+Actual Commission Rows: 30
+Expected COD Total: 143930
+Actual COD Total: 143930
+Expected Bonus Total: 0.0000
+Actual Bonus Total: 6310.00
+Expected Deduction Total: 0.0000
+Actual Deduction Total: 4046.50
+Duplicate Commission Groups: 0
+Return Shipment Rows: 55
+Duplicate Status Rows: 0
+Remarks Rows: 114
+Historical Row Parity Match: No
+Audit Trail Updated Entries: 101
+Latest Post-Insert Update: 2026-03-04 17:35:22
+Inference: COD KPI bonus/deduction was adjusted after the base hr_codcommission insert.
+Mismatch: Courier 00004: expected Cn=598, COD=8970, Bonus=0.0000, Deduction=0 but found Cn=598, COD=8970, Bonus=0.00, Deduction=149.50
+Mismatch: Courier 00006: expected Cn=322, COD=3220, Bonus=0, Deduction=0.0000 but found Cn=322, COD=3220, Bonus=0.00, Deduction=241.50
+Mismatch: Courier 00011: expected Cn=390, COD=3900, Bonus=0, Deduction=0.0000 but found Cn=390, COD=3900, Bonus=0.00, Deduction=292.50
+

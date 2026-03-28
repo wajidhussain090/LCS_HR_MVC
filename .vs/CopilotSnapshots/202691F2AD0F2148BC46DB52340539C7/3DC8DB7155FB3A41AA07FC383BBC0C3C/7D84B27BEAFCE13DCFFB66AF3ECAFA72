@@ -1,0 +1,12 @@
+﻿{
+  "Logging": {
+    "LogLevel": {
+      "Default": "Information",
+      "Microsoft.AspNetCore": "Warning"
+    }
+  },
+  "AllowedHosts": "*",
+  "ConnectionStrings": {
+    "DefaultConnection": "server=172.16.0.10;database=lcs_hr;uid=erpapp;pwd=ywr8zxzDbNj^K)y#_Ht3;port=3306;Allow User Variables=True;SslMode=Disabled;ConnectionReset=True;"
+  }
+}

@@ -1,0 +1,153 @@
+﻿@model LCS_HR_MVC.Models.Settlement.AdvanceSalaryApprovalViewModel
+@{
+    ViewData["Title"] = "Advance Salary Approve";
+    ViewData["PageTitle"] = "Advance Salary Approve";
+}
+
+<div class="app-page">
+    <div class="tw-space-y-6">
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="app-error"><strong>Error! </strong>@TempData["ErrorMessage"]</div>
+        }
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="app-success"><strong>Success! </strong>@TempData["SuccessMessage"]</div>
+        }
+
+        <form asp-controller="AdvanceSalary" asp-action="AdvanceSalaryApprove" method="post" id="approvalForm" class="tw-space-y-6">
+            <section class="app-section-card">
+                <div class="tw-flex tw-flex-col tw-gap-4 lg:tw-flex-row lg:tw-items-center lg:tw-justify-between">
+                    <div>
+                        <span class="app-chip">Advance Salary</span>
+                        <h2 class="tw-mt-4 tw-text-2xl tw-font-semibold tw-text-slate-900">Approval queue</h2>
+                    </div>
+
+                    <div class="tw-flex tw-flex-col tw-gap-3 sm:tw-flex-row">
+                        <input type="text" id="txtsearch" class="app-input sm:tw-w-64" placeholder="Enter keyword to search" />
+                        <button type="button" class="app-button-primary" onclick="filterTable()">Search</button>
+                        <button type="button" class="app-button-secondary" onclick="resetSearch()">Clear</button>
+                    </div>
+                </div>
+
+                <div class="tw-mt-6 tw-flex tw-flex-col tw-gap-4 lg:tw-flex-row lg:tw-items-center lg:tw-justify-between">
+                    <div class="tw-flex tw-flex-wrap tw-items-center tw-gap-3">
+                        <select asp-for="ApprovalStatus" class="app-select tw-min-w-40" id="ddlApprove">
+                            <option value="A">Approve</option>
+                            <option value="P" selected="selected">Pending</option>
+                            <option value="R">Reject</option>
+                        </select>
+                        <button type="submit" name="action" value="Process" class="app-button-primary" id="btnProcess">Process</button>
+                    </div>
+
+                    <div class="tw-flex tw-flex-wrap tw-items-center tw-gap-4 tw-text-sm tw-text-slate-700">
+                        <span class="tw-font-semibold">Sort By:</span>
+                        <label class="tw-inline-flex tw-items-center tw-gap-2"><input type="radio" asp-for="SortBy" value="Code" onchange="this.form.submit();" /> <span>Code</span></label>
+                        <label class="tw-inline-flex tw-items-center tw-gap-2"><input type="radio" asp-for="SortBy" value="Status" onchange="this.form.submit();" /> <span>Status</span></label>
+                        <input type="hidden" name="action" value="Sort" id="hdnSortAction" disabled="disabled" />
+                    </div>
+                </div>
+
+                <div class="app-table-wrap tw-mt-6 tw-max-h-[32rem] tw-overflow-y-auto">
+                    <table id="dg1" class="app-table app-table-compact">
+                        <thead>
+                            <tr>
+                                <th>
+                                    <label class="tw-inline-flex tw-items-center tw-gap-2">
+                                        <input type="checkbox" id="chkheader" title="Select All" />
+                                        <span>Code</span>
+                                    </label>
+                                </th>
+                                <th>Employee</th>
+                                <th>Month</th>
+                                <th>Year</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model.Requests == null || !Model.Requests.Any())
+                            {
+                                <tr>
+                                    <td colspan="6" class="tw-text-center">No records found.</td>
+                                </tr>
+                            }
+                            else
+                            {
+                                @foreach (var item in Model.Requests)
+                                {
+                                    <tr>
+                                        <td>
+                                            <label class="tw-inline-flex tw-items-center tw-gap-2">
+                                                <input type="checkbox" name="SelectedCodes" value="@item.Code" class="chkvid" />
+                                                <span>@item.Code</span>
+                                            </label>
+                                        </td>
+                                        <td>@item.EmployeeName</td>
+                                        <td>@item.Month</td>
+                                        <td>@item.Year</td>
+                                        <td>@item.Amount</td>
+                                        <td>@item.Status</td>
+                                    </tr>
+                                }
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script type="text/javascript">
+        $(document).ready(function () {
+            $('input[type=radio][name=SortBy]').change(function () {
+                $('#hdnSortAction').prop('disabled', false);
+            });
+
+            function checkHeaderStatus() {
+                var total = $('.chkvid').length;
+                var checked = $('.chkvid:checked').length;
+                $('#chkheader').prop('checked', total === checked && total > 0);
+            }
+
+            $('#chkheader').click(function () {
+                $('.chkvid').prop('checked', $(this).is(':checked'));
+            });
+
+            $(document).on('change', '.chkvid', function () {
+                checkHeaderStatus();
+            });
+
+            $('#btnProcess').click(function (e) {
+                var selectedStatusText = $("#ddlApprove option:selected").text();
+                var msg = "Do you want to change the status of selected request(s) to " + selectedStatusText.toUpperCase() + "?";
+                if (!confirm(msg)) {
+                    e.preventDefault();
+                    return false;
+                }
+            });
+        });
+
+        function filterTable() {
+            var input = document.getElementById("txtsearch");
+            var filter = input.value.toUpperCase();
+            var table = document.getElementById("dg1");
+            var tr = table.getElementsByTagName("tr");
+
+            for (var i = 1; i < tr.length; i++) {
+                var tdEmp = tr[i].getElementsByTagName("td")[1];
+                if (tdEmp) {
+                    var txtEmp = tdEmp.textContent || tdEmp.innerText;
+                    tr[i].style.display = txtEmp.toUpperCase().indexOf(filter) > -1 ? "" : "none";
+                }
+            }
+        }
+
+        function resetSearch() {
+            document.getElementById("txtsearch").value = "";
+            filterTable();
+        }
+    </script>
+}

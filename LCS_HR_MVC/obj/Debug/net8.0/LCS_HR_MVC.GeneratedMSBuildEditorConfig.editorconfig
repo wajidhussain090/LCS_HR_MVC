@@ -1,0 +1,487 @@
+is_global = true
+build_property.TargetFramework = net8.0
+build_property.TargetFrameworkIdentifier = .NETCoreApp
+build_property.TargetFrameworkVersion = v8.0
+build_property.TargetPlatformMinVersion = 
+build_property.UsingMicrosoftNETSdkWeb = true
+build_property.ProjectTypeGuids = 
+build_property.InvariantGlobalization = 
+build_property.PlatformNeutralAssembly = 
+build_property.EnforceExtendedAnalyzerRules = 
+build_property._SupportedPlatformList = Linux,macOS,Windows
+build_property.RootNamespace = LCS_HR_MVC
+build_property.RootNamespace = LCS_HR_MVC
+build_property.ProjectDir = C:\Users\_SYED\Desktop\Hr Claude\LCS_HR_MVC\LCS_HR_MVC\
+build_property.EnableComHosting = 
+build_property.EnableGeneratedComInterfaceComImportInterop = 
+build_property.RazorLangVersion = 8.0
+build_property.SupportLocalizedComponentNames = 
+build_property.GenerateRazorMetadataSourceChecksumAttributes = 
+build_property.MSBuildProjectDirectory = C:\Users\_SYED\Desktop\Hr Claude\LCS_HR_MVC\LCS_HR_MVC
+build_property._RazorSourceGeneratorDebug = 
+build_property.EffectiveAnalysisLevelStyle = 8.0
+build_property.EnableCodeStyleSeverity = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Account/ChangePassword.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxDaGFuZ2VQYXNzd29yZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Account/Login.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWNjb3VudFxMb2dpbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Admin/UserLocation.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cVXNlckxvY2F0aW9uLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Admin/UserPrivileges.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cVXNlclByaXZpbGVnZXMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Admin/UserRoles.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cVXNlclJvbGVzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Admin/Users.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWRtaW5cVXNlcnMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/AdvanceSalary/AdvanceSalaryApprove.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWR2YW5jZVNhbGFyeVxBZHZhbmNlU2FsYXJ5QXBwcm92ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/AdvanceSalary/EmpAdvanceSalary.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQWR2YW5jZVNhbGFyeVxFbXBBZHZhbmNlU2FsYXJ5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Automation/Commission.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQXV0b21hdGlvblxDb21taXNzaW9uLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Closing/CloseProcesses.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2xvc2luZ1xDbG9zZVByb2Nlc3Nlcy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Closing/CommissionUnlock.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2xvc2luZ1xDb21taXNzaW9uVW5sb2NrLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Closing/UnlockSalary.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ2xvc2luZ1xVbmxvY2tTYWxhcnkuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Commission/EmployeeCommDetails.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ29tbWlzc2lvblxFbXBsb3llZUNvbW1EZXRhaWxzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Commission/TagCommission.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcQ29tbWlzc2lvblxUYWdDb21taXNzaW9uLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Employee/Education.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRW1wbG95ZWVcRWR1Y2F0aW9uLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Employee/Experience.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRW1wbG95ZWVcRXhwZXJpZW5jZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Employee/MedicalHistory.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRW1wbG95ZWVcTWVkaWNhbEhpc3RvcnkuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Employee/MedicalSurvey.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRW1wbG95ZWVcTWVkaWNhbFN1cnZleS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Employee/PersonalDetail.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRW1wbG95ZWVcUGVyc29uYWxEZXRhaWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Extras/EmpADDetails.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRXh0cmFzXEVtcEFERGV0YWlscy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Extras/EmployeeExtra.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRXh0cmFzXEVtcGxveWVlRXh0cmEuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Extras/EmployeeExtraFixed.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRXh0cmFzXEVtcGxveWVlRXh0cmFGaXhlZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Extras/ExtraHoursApproval.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcRXh0cmFzXEV4dHJhSG91cnNBcHByb3ZhbC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Home/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxJbmRleC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Home/Privacy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcSG9tZVxQcml2YWN5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Leaves/EmployeeLeaveRequest.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTGVhdmVzXEVtcGxveWVlTGVhdmVSZXF1ZXN0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Leaves/EmployeeLeaveRequestApproval.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTGVhdmVzXEVtcGxveWVlTGVhdmVSZXF1ZXN0QXBwcm92YWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Leaves/EmployeeLeaves.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTGVhdmVzXEVtcGxveWVlTGVhdmVzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Loans/EmpLoanRequest.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTG9hbnNcRW1wTG9hblJlcXVlc3QuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Loans/EmployeeLoanApprove.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTG9hbnNcRW1wbG95ZWVMb2FuQXBwcm92ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Loans/LoanDeduction.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTG9hbnNcTG9hbkRlZHVjdGlvbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Loans/LoanDisbursed.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTG9hbnNcTG9hbkRpc2J1cnNlZC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Navigation/UnderDevelopment.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcTmF2aWdhdGlvblxVbmRlckRldmVsb3BtZW50LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Overtime/EmployeeOvertime.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcT3ZlcnRpbWVcRW1wbG95ZWVPdmVydGltZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Payroll/BulkAttendanceAdjustment.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGF5cm9sbFxCdWxrQXR0ZW5kYW5jZUFkanVzdG1lbnQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Payroll/CashCommission.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGF5cm9sbFxDYXNoQ29tbWlzc2lvbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Payroll/CodCommission.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGF5cm9sbFxDb2RDb21taXNzaW9uLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Payroll/CommissionProcess.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGF5cm9sbFxDb21taXNzaW9uUHJvY2Vzcy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Payroll/DeathCompensation.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGF5cm9sbFxEZWF0aENvbXBlbnNhdGlvbi5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Payroll/EmployeeAttendanceProccess.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGF5cm9sbFxFbXBsb3llZUF0dGVuZGFuY2VQcm9jY2Vzcy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Payroll/ExcludeCodCN.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGF5cm9sbFxFeGNsdWRlQ29kQ04uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Payroll/FuelPrices.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGF5cm9sbFxGdWVsUHJpY2VzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Payroll/LeaveProcess.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGF5cm9sbFxMZWF2ZVByb2Nlc3MuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Payroll/OverLandCommission.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGF5cm9sbFxPdmVyTGFuZENvbW1pc3Npb24uY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Payroll/ReturnCodCommission.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGF5cm9sbFxSZXR1cm5Db2RDb21taXNzaW9uLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Payroll/SalariesProcess.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGF5cm9sbFxTYWxhcmllc1Byb2Nlc3MuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Payroll/SalaryReprocess.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGF5cm9sbFxTYWxhcnlSZXByb2Nlc3MuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Payroll/SalaryVouchers.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGF5cm9sbFxTYWxhcnlWb3VjaGVycy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Penalty/PenaltyFine.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUGVuYWx0eVxQZW5hbHR5RmluZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Report/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcUmVwb3J0XEluZGV4LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Settlement/EmployeeTermination.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2V0dGxlbWVudFxFbXBsb3llZVRlcm1pbmF0aW9uLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Settlement/FinalSettlement.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2V0dGxlbWVudFxGaW5hbFNldHRsZW1lbnQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Setup/AllowanceDeductionDetails.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2V0dXBcQWxsb3dhbmNlRGVkdWN0aW9uRGV0YWlscy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Setup/AllowanceDeductions.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2V0dXBcQWxsb3dhbmNlRGVkdWN0aW9ucy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Setup/AssetStructures.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2V0dXBcQXNzZXRTdHJ1Y3R1cmVzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Setup/AssignMultipleLocations.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2V0dXBcQXNzaWduTXVsdGlwbGVMb2NhdGlvbnMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Setup/AttendanceRules.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2V0dXBcQXR0ZW5kYW5jZVJ1bGVzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Setup/Cities.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2V0dXBcQ2l0aWVzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Setup/CommissionEligibility.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2V0dXBcQ29tbWlzc2lvbkVsaWdpYmlsaXR5LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Setup/CommissionRates.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2V0dXBcQ29tbWlzc2lvblJhdGVzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Setup/CompanyAssets.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2V0dXBcQ29tcGFueUFzc2V0cy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Setup/Countries.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2V0dXBcQ291bnRyaWVzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Setup/DefineHRHierarchy.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2V0dXBcRGVmaW5lSFJIaWVyYXJjaHkuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Setup/Departments.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2V0dXBcRGVwYXJ0bWVudHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Setup/DepartmentStrength.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2V0dXBcRGVwYXJ0bWVudFN0cmVuZ3RoLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Setup/Divisions.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2V0dXBcRGl2aXNpb25zLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Setup/EmpGlCode.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2V0dXBcRW1wR2xDb2RlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Setup/EmployeeTypes.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2V0dXBcRW1wbG95ZWVUeXBlcy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Setup/GazettedHolidays.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2V0dXBcR2F6ZXR0ZWRIb2xpZGF5cy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Setup/GLLocations.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2V0dXBcR0xMb2NhdGlvbnMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Setup/GradeAllowances.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2V0dXBcR3JhZGVBbGxvd2FuY2VzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Setup/Jobs.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2V0dXBcSm9icy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Setup/LeaveStructures.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2V0dXBcTGVhdmVTdHJ1Y3R1cmVzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Setup/LoanTypes.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2V0dXBcTG9hblR5cGVzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Setup/LocationCoordinateUpdate.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2V0dXBcTG9jYXRpb25Db29yZGluYXRlVXBkYXRlLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Setup/Provinces.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2V0dXBcUHJvdmluY2VzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Setup/RegionalZones.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2V0dXBcUmVnaW9uYWxab25lcy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Setup/RouteDetailEntry.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2V0dXBcUm91dGVEZXRhaWxFbnRyeS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Setup/Routes.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2V0dXBcUm91dGVzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Setup/SalaryBanks.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2V0dXBcU2FsYXJ5QmFua3MuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Setup/Shifts.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2V0dXBcU2hpZnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Setup/TaxDetailEntry.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2V0dXBcVGF4RGV0YWlsRW50cnkuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Setup/Taxes.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2V0dXBcVGF4ZXMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Shared/Error.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXEVycm9yLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Shared/_Layout.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9MYXlvdXQuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Shared/_Navbar.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9OYXZiYXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Shared/_ValidationScriptsPartial.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU2hhcmVkXF9WYWxpZGF0aW9uU2NyaXB0c1BhcnRpYWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Support/AttLogViewer.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3VwcG9ydFxBdHRMb2dWaWV3ZXIuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Support/AuditViewer.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3VwcG9ydFxBdWRpdFZpZXdlci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Support/DataUploadingUtility.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3VwcG9ydFxEYXRhVXBsb2FkaW5nVXRpbGl0eS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Support/DbBackUp.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3VwcG9ydFxEYkJhY2tVcC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Support/ErrorLogs.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3VwcG9ydFxFcnJvckxvZ3MuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Support/FileLibrary.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3VwcG9ydFxGaWxlTGlicmFyeS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Support/ResultSetExporter.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcU3VwcG9ydFxSZXN1bHRTZXRFeHBvcnRlci5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/TestDataMigration/DestinationTables.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGVzdERhdGFNaWdyYXRpb25cRGVzdGluYXRpb25UYWJsZXMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/TestDataMigration/Index.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVGVzdERhdGFNaWdyYXRpb25cSW5kZXguY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Transaction/CompleteAttendenceAdjustment.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVHJhbnNhY3Rpb25cQ29tcGxldGVBdHRlbmRlbmNlQWRqdXN0bWVudC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Transaction/EmployeeAssets.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVHJhbnNhY3Rpb25cRW1wbG95ZWVBc3NldHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Transaction/EmployeeAttendanceAdjust.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVHJhbnNhY3Rpb25cRW1wbG95ZWVBdHRlbmRhbmNlQWRqdXN0LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Transaction/EmployeeBankDetails.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVHJhbnNhY3Rpb25cRW1wbG95ZWVCYW5rRGV0YWlscy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Transaction/EmployeeContracts.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVHJhbnNhY3Rpb25cRW1wbG95ZWVDb250cmFjdHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Transaction/EmployeeDepartmentDetails.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVHJhbnNhY3Rpb25cRW1wbG95ZWVEZXBhcnRtZW50RGV0YWlscy5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Transaction/EmployeeJobDetails.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVHJhbnNhY3Rpb25cRW1wbG95ZWVKb2JEZXRhaWxzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Transaction/EmployeePartTime.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVHJhbnNhY3Rpb25cRW1wbG95ZWVQYXJ0VGltZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Transaction/EmployeePayStructure.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVHJhbnNhY3Rpb25cRW1wbG95ZWVQYXlTdHJ1Y3R1cmUuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Transaction/EmployeePromotionAwards.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVHJhbnNhY3Rpb25cRW1wbG95ZWVQcm9tb3Rpb25Bd2FyZHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Transaction/EmployeeRoutCode.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVHJhbnNhY3Rpb25cRW1wbG95ZWVSb3V0Q29kZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Transaction/EmployeeSalaryDetails.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVHJhbnNhY3Rpb25cRW1wbG95ZWVTYWxhcnlEZXRhaWxzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Transaction/EmployeeShifts.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVHJhbnNhY3Rpb25cRW1wbG95ZWVTaGlmdHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Transaction/EmployeeShowCause.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVHJhbnNhY3Rpb25cRW1wbG95ZWVTaG93Q2F1c2UuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Transaction/EmployeeTrainingDetails.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVHJhbnNhY3Rpb25cRW1wbG95ZWVUcmFpbmluZ0RldGFpbHMuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Transaction/Increment.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVHJhbnNhY3Rpb25cSW5jcmVtZW50LmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Transaction/IncrementApproval.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVHJhbnNhY3Rpb25cSW5jcmVtZW50QXBwcm92YWwuY3NodG1s
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/Transaction/MultipleJobsApprove.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcVHJhbnNhY3Rpb25cTXVsdGlwbGVKb2JzQXBwcm92ZS5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/_ViewImports.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdJbXBvcnRzLmNzaHRtbA==
+build_metadata.AdditionalFiles.CssScope = 
+
+[C:/Users/_SYED/Desktop/Hr Claude/LCS_HR_MVC/LCS_HR_MVC/Views/_ViewStart.cshtml]
+build_metadata.AdditionalFiles.TargetPath = Vmlld3NcX1ZpZXdTdGFydC5jc2h0bWw=
+build_metadata.AdditionalFiles.CssScope = 

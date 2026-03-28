@@ -1,0 +1,340 @@
+@model LCS_HR_MVC.Models.Report.ReportViewModel
+@{
+    ViewData["PageTitle"] = "Reports Viewer";
+}
+
+@section Styles {
+    <link href="~/lib/jquery-ui/jquery-ui.min.css" rel="stylesheet" />
+    
+}
+
+<div class="w-full p-6 bg-white">
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="text-red-700 bg-red-100 border border-red-400 p-3 rounded mb-4 shadow-sm"><div class="font-medium"><strong>Error! </strong>@TempData["ErrorMessage"]</div></div>
+    }
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="text-green-700 bg-green-100 border border-green-400 p-3 rounded mb-4 shadow-sm"><div class="font-medium"><strong>Success! </strong>@TempData["SuccessMessage"]</div></div>
+    }
+
+    <div class="w-full max-w-7xl mx-auto">
+        <form asp-controller="Report" asp-action="Index" method="post" id="reportForm">
+            
+            <div class="filters-container shadow">
+                <h4>Report Parameters</h4>
+                <div class="filter-row">
+                    <div class="filter-group">
+                        <label>Report Type:</label>
+                        <select asp-for="ReportType" class="req bg-[#fdf4b5] border border-gray-300 rounded shadow-inner text-gray-700 text-sm h-[30px] px-2 py-1 focus:outline-none focus:ring-1 focus:ring-blue-500" style="width: 280px;">
+                            <optgroup label="-- Payroll Reports --">
+                                <option value="PaySlips">Pay Slips</option>
+                                <option value="SalariesDetails">Salaries Details</option>
+                                <option value="SalaryBreakup">Salary Breakup</option>
+                                <option value="CommissionBreakup">Commission Breakup</option>
+                                <option value="SalariesInBank">Salaries In Bank</option>
+                                <option value="SalariesInChequeWallet">Salaries In Cheque / Wallet</option>
+                                <option value="DeductionDetail">Deduction Detail</option>
+                                <option value="SalarySummary">Salary Summary</option>
+                                <option value="AdvanceSalaryDetail">Advance Salary Detail</option>
+                                <option value="AdvanceSalaryVoucher">Advance Salary Vouchers</option>
+                                <option value="SalaryTracking">Salary Tracking</option>
+                                <option value="SalariesSummaryAccounts">Salaries Summary Accounts</option>
+                                <option value="CommissionDetail">Commission Detail</option>
+                                <option value="LoanDetail">Loan Detail</option>
+                                <option value="GratuityReport">Gratuity Report</option>
+                                <option value="RBICNWiseDetail">RBI CN Wise Detail</option>
+                                <option value="RBIDeductionCNWiseDetail">RBI Deduction CN Wise Detail</option>
+                                <option value="CashCNWiseDetail">Cash CN Wise Detail</option>
+                                <option value="CODReturnCNWiseDetail">COD Return CN Wise Detail</option>
+                                <option value="VASCNWiseDetail">VAS CN Wise Detail</option>
+                                <option value="CODPickupCNWiseDetail">COD Pickup CN Wise Detail</option>
+                            </optgroup>
+                            <optgroup label="-- HR Reports --">
+                                <option value="EmployeesList">Employees List</option>
+                                <option value="TerminationReport">Termination Report</option>
+                                <option value="AttendanceReport">Attendance Report</option>
+                                <option value="AttendanceSummary">Attendance Summary</option>
+                                <option value="AttendanceSummaryChart">Attendance Summary Chart</option>
+                                <option value="TrainingReport">Training Report</option>
+                                <option value="NewJoiningDetails">New Joining Details</option>
+                                <option value="LeaveStatusReport">Leave Status Report</option>
+                                <option value="EmployeePersonalInfo">Employee Personal Info</option>
+                                <option value="EmpPerInfoSummary">Emp Info Summary</option>
+                                <option value="WarningInfo">Warning Info</option>
+                                <option value="RouteDetails">Route Details</option>
+                                <option value="AttendanceTimeSpan">Attendance Time Span</option>
+                                <option value="DeductionReport">Deduction Report</option>
+                                <option value="ExtrasReport">Extras Report</option>
+                                <option value="HLAttendanceRatio">HUM Leop Attendance Ratio</option>
+                                <option value="HumLeopardAttendance">HUM Leop Attendance Report</option>
+                                <option value="EmployeeFuelDetail">Employee Fuel Detail</option>
+                                <option value="FuelCardTransaction">Fuel Card Transaction</option>
+                                <option value="EmpPayDetails">Employee Pay Details</option>
+                                <option value="VoiceOfEmployee">Voice of Employee</option>
+                                <option value="EmpLoanDetails">Employee Loan Details</option>
+                            </optgroup>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="filter-row" id="rowMonthYear">
+                    <div class="filter-group">
+                        <label>Year:</label>
+                        <select asp-for="Year" class="req bg-[#fdf4b5] border border-gray-300 rounded shadow-inner text-gray-700 text-sm h-[30px] px-2 py-1 focus:outline-none focus:ring-1 focus:ring-blue-500" style="width:100px;">
+                            @for (int i = DateTime.Now.Year - 5; i <= DateTime.Now.Year + 1; i++)
+                            {
+                                <option value="@i">@i</option>
+                            }
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label style="width: auto; margin-left: 20px;">Month:</label>
+                        <select asp-for="Month" class="req bg-[#fdf4b5] border border-gray-300 rounded shadow-inner text-gray-700 text-sm h-[30px] px-2 py-1 focus:outline-none focus:ring-1 focus:ring-blue-500" style="width:120px;" id="ddlMonth">
+                            <option value="0">-- All --</option>
+                            <option value="1">January</option>
+                            <option value="2">February</option>
+                            <option value="3">March</option>
+                            <option value="4">April</option>
+                            <option value="5">May</option>
+                            <option value="6">June</option>
+                            <option value="7">July</option>
+                            <option value="8">August</option>
+                            <option value="9">September</option>
+                            <option value="10">October</option>
+                            <option value="11">November</option>
+                            <option value="12">December</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="filter-row" id="rowZoneCity">
+                    <div class="filter-group">
+                        <label>Zone:</label>
+                        <select asp-for="ZoneCode" asp-items="ViewBag.Zones" class="req bg-[#fdf4b5] border border-gray-300 rounded shadow-inner text-gray-700 text-sm h-[30px] px-2 py-1 focus:outline-none focus:ring-1 focus:ring-blue-500" style="width:200px;" id="ddlZone">
+                            <option value="00">All Zones</option>
+                        </select>
+                    </div>
+                    <div class="filter-group">
+                        <label style="width: auto; margin-left: 20px;">City:</label>
+                        <select asp-for="CityCode" asp-items="ViewBag.Cities" class="req bg-[#fdf4b5] border border-gray-300 rounded shadow-inner text-gray-700 text-sm h-[30px] px-2 py-1 focus:outline-none focus:ring-1 focus:ring-blue-500" style="width:200px;" id="ddlCity">
+                            <option value="00">All Cities</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="filter-row" id="rowDateRange">
+                    <div class="filter-group">
+                        <label>From Date:</label>
+                        <input type="date" asp-for="FromDate" class="req bg-[#fdf4b5] border border-gray-300 rounded shadow-inner text-gray-700 text-sm h-[30px] px-2 py-1 focus:outline-none focus:ring-1 focus:ring-blue-500" style="width:160px;" />
+                    </div>
+                    <div class="filter-group">
+                        <label style="width: auto; margin-left: 20px;">To Date:</label>
+                        <input type="date" asp-for="ToDate" class="req bg-[#fdf4b5] border border-gray-300 rounded shadow-inner text-gray-700 text-sm h-[30px] px-2 py-1 focus:outline-none focus:ring-1 focus:ring-blue-500" style="width:160px;" />
+                    </div>
+                </div>
+
+                <div class="filter-row" id="rowDepartment">
+                    <div class="filter-group">
+                        <label>Department:</label>
+                        <select asp-for="DepartmentId" asp-items="ViewBag.DepartmentsList" class="req bg-[#fdf4b5] border border-gray-300 rounded shadow-inner text-gray-700 text-sm h-[30px] px-2 py-1 focus:outline-none focus:ring-1 focus:ring-blue-500" style="width:250px;">
+                            <option value="">All Departments</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="filter-row" id="rowEmployee">
+                    <div class="filter-group">
+                        <label>Employee:</label>
+                        <input type="text" asp-for="EmployeeDescription" id="txtEmployeeDescription" class="req bg-[#fdf4b5] border border-gray-300 rounded shadow-inner text-gray-700 text-sm h-[30px] px-2 py-1 focus:outline-none focus:ring-1 focus:ring-blue-500" style="width:250px;" placeholder="Leave empty for all employees" />
+                        <input type="hidden" asp-for="EmpNo" id="txtEmployeeCode" />
+                    </div>
+                </div>
+
+                <div class="filter-row" id="rowBankName">
+                    <div class="filter-group">
+                        <label>Bank Name:</label>
+                        <input type="text" asp-for="BankName" class="req bg-[#fdf4b5] border border-gray-300 rounded shadow-inner text-gray-700 text-sm h-[30px] px-2 py-1 focus:outline-none focus:ring-1 focus:ring-blue-500" style="width:250px;" placeholder="e.g. HBL, MCB, UBL" />
+                    </div>
+                </div>
+
+                <div class="filter-row" id="rowReportMode">
+                    <div class="filter-group">
+                        <label>Mode:</label>
+                        <select asp-for="ReportMode" id="ddlReportMode" class="req bg-[#fdf4b5] border border-gray-300 rounded shadow-inner text-gray-700 text-sm h-[30px] px-2 py-1 focus:outline-none focus:ring-1 focus:ring-blue-500" style="width:160px;">
+                            <option value="Cheque">Cheque</option>
+                            <option value="Cash">Cash / Wallet</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="buttonWrapper" style="margin-top: 15px;">
+                    <button type="submit" name="action" value="Generate" class="button bg-blue-600 hover:bg-blue-700 text-white font-semibold py-1.5 px-4 rounded text-sm transition-colors shadow-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">Generate View</button>
+                    <button type="submit" name="action" value="ExportExcel" class="button bg-blue-600 hover:bg-blue-700 text-white font-semibold py-1.5 px-4 rounded text-sm transition-colors shadow-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" style="background: green;">Export to Excel</button>
+                </div>
+            </div>
+
+            @if (Model.ReportData != null && Model.ReportData.Any())
+            {
+                <div style="overflow-x: auto; max-height: 600px; overflow-y: auto;">
+                    <table class="tablesorter w-full border-collapse border border-gray-300 text-sm bg-white shadow-sm rounded-lg overflow-hidden" id="dg1">
+                        <thead>
+                            <tr>
+                                @foreach (var col in Model.Columns)
+                                {
+                                    <th class="bg-gray-200 border border-gray-300 p-3 text-left font-semibold text-gray-700 uppercase text-xs tracking-wider">@col</th>
+                                }
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var row in Model.ReportData)
+                            {
+                                <tr class="gridRow hover:bg-gray-100 border-b border-gray-200 transition-colors">
+                                    @foreach (var col in Model.Columns)
+                                    {
+                                        <td class="border border-gray-300 p-2 text-gray-800 border border-gray-300 p-2 text-gray-800">
+                                            @{
+                                                var val = row[col];
+                                                if (val is DateTime dt)
+                                                {
+                                                    @dt.ToString("dd/MM/yyyy")
+                                                }
+                                                else
+                                                {
+                                                    @val
+                                                }
+                                            }
+                                        </td>
+                                    }
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/lib/jquery-ui/jquery-ui.min.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            if ($.fn.DataTable && $('#dg1 tbody tr').length > 0) {
+                $('#dg1').DataTable({
+                    "pageLength": 50,
+                    "lengthChange": true,
+                    "searching": true,
+                    "info": true,
+                    "scrollX": true
+                });
+            }
+
+            // Employee Autocomplete
+            $("#txtEmployeeDescription").autocomplete({
+                source: function (request, response) {
+                    $.ajax({
+                        url: '@Url.Action("SearchActiveEmployees", "Setup")',
+                        type: "GET",
+                        dataType: "json",
+                        data: { term: request.term },
+                        success: function (data) {
+                            response($.map(data, function (item) {
+                                return { label: item.label, value: item.desc, id: item.value };
+                            }))
+                        }
+                    })
+                },
+                select: function (event, ui) {
+                    $("#txtEmployeeDescription").val(ui.item.value);
+                    $("#txtEmployeeCode").val(ui.item.id);
+                    return false;
+                },
+                minLength: 1
+            });
+            
+            $("#txtEmployeeDescription").keyup(function() {
+                if (!$(this).val()) {
+                    $("#txtEmployeeCode").val('');
+                }
+            });
+            
+            // Dynamic form adjustment based on report type
+            var reportsConfig = {
+                'PaySlips':                { monthYear: true,  dateRange: false, dept: false, zonecity: true,  emp: true,  bankName: false, reportMode: false },
+                'SalariesDetails':         { monthYear: true,  dateRange: false, dept: false, zonecity: true,  emp: true,  bankName: false, reportMode: false },
+                'SalaryBreakup':           { monthYear: true,  dateRange: false, dept: false, zonecity: true,  emp: true,  bankName: false, reportMode: false },
+                'CommissionBreakup':       { monthYear: true,  dateRange: false, dept: false, zonecity: true,  emp: true,  bankName: false, reportMode: false },
+                'SalariesInBank':          { monthYear: true,  dateRange: false, dept: false, zonecity: true,  emp: false, bankName: true,  reportMode: false },
+                'SalariesInChequeWallet':  { monthYear: true,  dateRange: false, dept: false, zonecity: true,  emp: false, bankName: false, reportMode: true  },
+                'DeductionDetail':         { monthYear: true,  dateRange: false, dept: false, zonecity: true,  emp: false, bankName: false, reportMode: false },
+                'SalarySummary':           { monthYear: true,  dateRange: false, dept: true,  zonecity: true,  emp: false, bankName: false, reportMode: false },
+                'AdvanceSalaryDetail':     { monthYear: true,  dateRange: false, dept: true,  zonecity: true,  emp: false, bankName: false, reportMode: false },
+                'EmployeesList':           { monthYear: false, dateRange: false, dept: true,  zonecity: true,  emp: false, bankName: false, reportMode: false },
+                'TerminationReport':       { monthYear: false, dateRange: false, dept: false, zonecity: false, emp: false, bankName: false, reportMode: false },
+                'AttendanceReport':        { monthYear: true,  dateRange: false, dept: false, zonecity: true,  emp: false, bankName: false, reportMode: false },
+                'AttendanceSummary':       { monthYear: true,  dateRange: false, dept: false, zonecity: true,  emp: false, bankName: false, reportMode: false },
+                'AttendanceSummaryChart':  { monthYear: true,  dateRange: false, dept: false, zonecity: true,  emp: false, bankName: false, reportMode: false },
+                'TrainingReport':          { monthYear: false, dateRange: false, dept: false, zonecity: false, emp: false, bankName: false, reportMode: false },
+                'NewJoiningDetails':       { monthYear: false, dateRange: true,  dept: false, zonecity: true,  emp: false, bankName: false, reportMode: false },
+                'LeaveStatusReport':       { monthYear: true,  dateRange: false, dept: true,  zonecity: false, emp: false, bankName: false, reportMode: false },
+                'EmployeePersonalInfo':    { monthYear: false, dateRange: false, dept: true,  zonecity: true,  emp: false, bankName: false, reportMode: false },
+                'EmpPerInfoSummary':       { monthYear: false, dateRange: false, dept: true,  zonecity: true,  emp: true,  bankName: false, reportMode: false },
+                'WarningInfo':             { monthYear: false, dateRange: false, dept: false, zonecity: false, emp: false, bankName: false, reportMode: false },
+                'RouteDetails':            { monthYear: false, dateRange: false, dept: false, zonecity: true,  emp: false, bankName: false, reportMode: false },
+                'AttendanceTimeSpan':      { monthYear: false, dateRange: true,  dept: false, zonecity: true,  emp: false, bankName: false, reportMode: false },
+                'DeductionReport':         { monthYear: true,  dateRange: false, dept: true,  zonecity: true,  emp: true,  bankName: false, reportMode: false },
+                'ExtrasReport':            { monthYear: true,  dateRange: false, dept: false, zonecity: true,  emp: false, bankName: false, reportMode: false },
+                'HLAttendanceRatio':       { monthYear: false, dateRange: true,  dept: false, zonecity: true,  emp: false, bankName: false, reportMode: false },
+                'HumLeopardAttendance':    { monthYear: false, dateRange: false, dept: false, zonecity: true,  emp: false, bankName: false, reportMode: false },
+                'EmployeeFuelDetail':      { monthYear: false, dateRange: false, dept: false, zonecity: true,  emp: false, bankName: false, reportMode: false },
+                'FuelCardTransaction':     { monthYear: false, dateRange: true,  dept: false, zonecity: true,  emp: false, bankName: false, reportMode: true  },
+                'EmpPayDetails':           { monthYear: true,  dateRange: false, dept: false, zonecity: true,  emp: false, bankName: false, reportMode: true  },
+                'VoiceOfEmployee':         { monthYear: false, dateRange: false, dept: false, zonecity: true,  emp: false, bankName: false, reportMode: false },
+                'EmpLoanDetails':          { monthYear: false, dateRange: false, dept: false, zonecity: true,  emp: true,  bankName: false, reportMode: false },
+                'RBICNWiseDetail':          { monthYear: true,  dateRange: false, dept: false, zonecity: true,  emp: false, bankName: false, reportMode: false },
+                'RBIDeductionCNWiseDetail': { monthYear: true,  dateRange: false, dept: false, zonecity: true,  emp: false, bankName: false, reportMode: false },
+                'CashCNWiseDetail':         { monthYear: true,  dateRange: false, dept: false, zonecity: true,  emp: false, bankName: false, reportMode: false },
+                'CODReturnCNWiseDetail':    { monthYear: true,  dateRange: false, dept: false, zonecity: true,  emp: false, bankName: false, reportMode: false },
+                'VASCNWiseDetail':          { monthYear: true,  dateRange: false, dept: false, zonecity: true,  emp: false, bankName: false, reportMode: false },
+                'CODPickupCNWiseDetail':    { monthYear: true,  dateRange: false, dept: false, zonecity: true,  emp: false, bankName: false, reportMode: false },
+                'AdvanceSalaryVoucher':     { monthYear: true,  dateRange: false, dept: false, zonecity: true,  emp: false, bankName: false, reportMode: false },
+                'SalaryTracking':           { monthYear: false, dateRange: false, dept: false, zonecity: false, emp: true,  bankName: false, reportMode: false },
+                'SalariesSummaryAccounts':  { monthYear: true,  dateRange: false, dept: false, zonecity: true,  emp: false, bankName: false, reportMode: false },
+                'CommissionDetail':         { monthYear: true,  dateRange: false, dept: false, zonecity: true,  emp: false, bankName: false, reportMode: true  },
+                'LoanDetail':               { monthYear: true,  dateRange: false, dept: false, zonecity: true,  emp: true,  bankName: false, reportMode: false },
+                'GratuityReport':           { monthYear: false, dateRange: false, dept: false, zonecity: true,  emp: false, bankName: false, reportMode: false }
+            };
+
+            var reportModeOptions = {
+                'SalariesInChequeWallet': [{ v: 'Cheque', t: 'Cheque' }, { v: 'Cash', t: 'Cash / Wallet' }],
+                'FuelCardTransaction':    [{ v: 'Summary', t: 'Summary' }, { v: 'Detail', t: 'Detailed' }],
+                'EmpPayDetails':          [{ v: 'NonExecutive', t: 'Non-Executive' }, { v: 'Executive', t: 'Executive' }],
+                'CommissionDetail':       [{ v: 'NonExecutive', t: 'Non-Executive' }, { v: 'Executive', t: 'Executive' }]
+            };
+
+            $("#ReportType").change(function() {
+                var type = $(this).val();
+                var cfg = reportsConfig[type] || { monthYear: true, dateRange: false, dept: false, zonecity: true, emp: true, bankName: false, reportMode: false };
+                $("#rowMonthYear").toggle(cfg.monthYear);
+                $("#rowDateRange").toggle(cfg.dateRange);
+                $("#rowDepartment").toggle(cfg.dept);
+                $("#rowZoneCity").toggle(cfg.zonecity);
+                $("#rowEmployee").toggle(cfg.emp);
+                $("#rowBankName").toggle(cfg.bankName);
+                $("#rowReportMode").toggle(cfg.reportMode);
+                if (cfg.reportMode && reportModeOptions[type]) {
+                    var $ddl = $("#ddlReportMode");
+                    $ddl.empty();
+                    $.each(reportModeOptions[type], function(i, opt) {
+                        $ddl.append($('<option>').val(opt.v).text(opt.t));
+                    });
+                }
+            });
+
+            $("#ReportType").trigger("change");
+        });
+    </script>
+}

@@ -1,0 +1,126 @@
+﻿@model LCS_HR_MVC.Models.UserPrivilegeViewModel
+@{
+    ViewData["Title"] = "User Privileges";
+    ViewData["PageTitle"] = "User Privileges";
+    var rolesList = ViewBag.RolesList as IEnumerable<SelectListItem> ?? new List<SelectListItem>();
+}
+
+<div class="app-page">
+    <div class="tw-space-y-6">
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="app-error"><strong>Error! </strong>@TempData["ErrorMessage"]</div>
+        }
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="app-success"><strong>Success! </strong>@TempData["SuccessMessage"]</div>
+        }
+
+        <form asp-controller="Admin" asp-action="UserPrivileges" method="post" id="userPrivilegesForm" class="tw-space-y-6">
+            <section class="app-section-card">
+                <div class="tw-flex tw-flex-col tw-gap-4 lg:tw-flex-row lg:tw-items-end lg:tw-justify-between">
+                    <div>
+                        <span class="app-chip">Admin</span>
+                        <h2 class="tw-mt-4 tw-text-2xl tw-font-semibold tw-text-slate-900">Role privilege matrix</h2>
+                        <p class="tw-mt-2 tw-text-sm tw-leading-7 tw-text-slate-600">Choose a role, review the permission grid, then update the selected capability set.</p>
+                    </div>
+
+                    <div class="tw-grid tw-gap-4 sm:tw-grid-cols-[minmax(16rem,1fr)_auto_auto] sm:tw-items-end">
+                        <div>
+                            <label class="app-label">User Role</label>
+                            <select asp-for="RoleID" asp-items="rolesList" class="app-select" onchange="this.form.submit()"></select>
+                        </div>
+                        <button type="submit" name="action" value="Update" class="app-button-primary" id="btnUpdate" @(string.IsNullOrEmpty(Model.RoleID) || Model.RoleID == "00" ? "disabled" : null)>Update</button>
+                        <button type="submit" name="action" value="Reset" class="app-button-secondary" id="btnReset" formnovalidate>Reset</button>
+                    </div>
+                </div>
+            </section>
+
+            <section class="app-section-card">
+                <div class="app-table-wrap">
+                    <table id="dg1" class="app-table app-table-compact">
+                        <thead>
+                            <tr>
+                                <th>Menu Location</th>
+                                <th>Form Name</th>
+                                <th class="tw-text-center"><input type="checkbox" id="chkHeaderView" /> View</th>
+                                <th class="tw-text-center"><input type="checkbox" id="chkHeaderInsert" /> Insert</th>
+                                <th class="tw-text-center"><input type="checkbox" id="chkHeaderUpdate" /> Update</th>
+                                <th class="tw-text-center"><input type="checkbox" id="chkHeaderDelete" /> Delete</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @for (int i = 0; i < Model.Privileges.Count; i++)
+                            {
+                                <tr>
+                                    <td>
+                                        @Model.Privileges[i].MenuLocation
+                                        <input type="hidden" asp-for="Privileges[i].PrivilegesID" />
+                                        <input type="hidden" asp-for="Privileges[i].ShouldInsert" />
+                                        <input type="hidden" asp-for="Privileges[i].MenuID" />
+                                        <input type="hidden" asp-for="Privileges[i].SubMenuID" />
+                                        <input type="hidden" asp-for="Privileges[i].SubmenudetID" />
+                                        <input type="hidden" asp-for="Privileges[i].MenuLocation" />
+                                        <input type="hidden" asp-for="Privileges[i].FormName" />
+                                    </td>
+                                    <td>@Model.Privileges[i].FormName</td>
+                                    <td class="tw-text-center"><input type="checkbox" asp-for="Privileges[i].CanView" class="chkView" /></td>
+                                    <td class="tw-text-center"><input type="checkbox" asp-for="Privileges[i].CanInsert" class="chkInsert" /></td>
+                                    <td class="tw-text-center"><input type="checkbox" asp-for="Privileges[i].CanUpdate" class="chkUpdate" /></td>
+                                    <td class="tw-text-center"><input type="checkbox" asp-for="Privileges[i].CanDelete" class="chkDelete" /></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script type="text/javascript">
+        $(document).ready(function () {
+            function updateHeaderCheckbox(chkClass, headerId) {
+                var total = $(chkClass).length;
+                var checked = $(chkClass + ':checked').length;
+                if (total > 0) {
+                    $(headerId).prop('checked', total === checked);
+                }
+            }
+
+            updateHeaderCheckbox('.chkView', '#chkHeaderView');
+            updateHeaderCheckbox('.chkInsert', '#chkHeaderInsert');
+            updateHeaderCheckbox('.chkUpdate', '#chkHeaderUpdate');
+            updateHeaderCheckbox('.chkDelete', '#chkHeaderDelete');
+
+            $('#chkHeaderView').click(function () {
+                $('.chkView').prop('checked', $(this).is(':checked'));
+            });
+            $('.chkView').click(function () {
+                updateHeaderCheckbox('.chkView', '#chkHeaderView');
+            });
+
+            $('#chkHeaderInsert').click(function () {
+                $('.chkInsert').prop('checked', $(this).is(':checked'));
+            });
+            $('.chkInsert').click(function () {
+                updateHeaderCheckbox('.chkInsert', '#chkHeaderInsert');
+            });
+
+            $('#chkHeaderUpdate').click(function () {
+                $('.chkUpdate').prop('checked', $(this).is(':checked'));
+            });
+            $('.chkUpdate').click(function () {
+                updateHeaderCheckbox('.chkUpdate', '#chkHeaderUpdate');
+            });
+
+            $('#chkHeaderDelete').click(function () {
+                $('.chkDelete').prop('checked', $(this).is(':checked'));
+            });
+            $('.chkDelete').click(function () {
+                updateHeaderCheckbox('.chkDelete', '#chkHeaderDelete');
+            });
+        });
+    </script>
+}

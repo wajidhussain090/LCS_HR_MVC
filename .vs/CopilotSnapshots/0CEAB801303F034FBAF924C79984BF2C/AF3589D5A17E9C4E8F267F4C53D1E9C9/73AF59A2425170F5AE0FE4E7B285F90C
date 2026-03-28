@@ -1,0 +1,199 @@
+﻿@model LCS_HR_MVC.Models.LocationCoordinateViewModel
+@{
+    ViewData["PageTitle"] = "Location Coordinate Update";
+    var zonesList = ViewBag.ZonesList as IEnumerable<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem> ?? new List<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem>();
+    var citiesList = ViewBag.CitiesList as IEnumerable<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem> ?? new List<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem>();
+    var locationsList = ViewBag.LocationsList as IEnumerable<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem> ?? new List<Microsoft.AspNetCore.Mvc.Rendering.SelectListItem>();
+}
+
+<div class="w-full p-6 bg-white">
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="text-red-700 bg-red-100 border border-red-400 p-3 rounded mb-4 shadow-sm"><div class="font-medium"><strong>Error! </strong>@TempData["ErrorMessage"]</div></div>
+    }
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="text-green-700 bg-green-100 border border-green-400 p-3 rounded mb-4 shadow-sm"><div class="font-medium"><strong>Success! </strong>@TempData["SuccessMessage"]</div></div>
+    }
+
+    <div class="w-full max-w-7xl mx-auto">
+        <table class="w-full shadow-lg bg-white rounded-lg border border-gray-200" style="width:100%;">
+            <tr>
+                <td valign="top" width="65%" style="padding-right: 10px;" class="border border-gray-300 p-2 text-gray-800">
+                    <table id="dg1" class="tablesorter w-full border-collapse border border-gray-300 text-sm bg-white shadow-sm rounded-lg overflow-hidden" style="width:100%">
+                        <thead>
+                            <tr>
+                                <th class="bg-gray-200 border border-gray-300 p-2 text-left font-semibold text-gray-700 uppercase text-xs tracking-wider">Zone</th>
+                                <th class="bg-gray-200 border border-gray-300 p-2 text-left font-semibold text-gray-700 uppercase text-xs tracking-wider">City</th>
+                                <th class="bg-gray-200 border border-gray-300 p-2 text-left font-semibold text-gray-700 uppercase text-xs tracking-wider">Location</th>
+                                <th class="bg-gray-200 border border-gray-300 p-2 text-left font-semibold text-gray-700 uppercase text-xs tracking-wider">Latitude</th>
+                                <th class="bg-gray-200 border border-gray-300 p-2 text-left font-semibold text-gray-700 uppercase text-xs tracking-wider">Longitude</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var loc in Model.Locations)
+                            {
+                                <tr class="gridRow hover:bg-gray-100 border-b border-gray-200 transition-colors cursor-pointer coord-row"
+                                    data-locationid="@loc.LocationId"
+                                    data-citycode="@loc.CityCode"
+                                    data-zonecode="@loc.ZoneCode"
+                                    data-latitude="@loc.Latitude"
+                                    data-longitude="@loc.Longitude"
+                                    data-locationname="@loc.LocationName"
+                                    data-cityname="@loc.CityName">
+                                    <td class="border border-gray-300 p-2 text-gray-800">@loc.ZoneName</td>
+                                    <td class="border border-gray-300 p-2 text-gray-800">@loc.CityName</td>
+                                    <td class="border border-gray-300 p-2 text-gray-800">@loc.LocationName</td>
+                                    <td class="border border-gray-300 p-2 text-gray-800">@loc.Latitude</td>
+                                    <td class="border border-gray-300 p-2 text-gray-800">@loc.Longitude</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </td>
+
+                <td style="vertical-align: baseline;" class="border border-gray-300 p-2 text-gray-800">
+                    <form asp-controller="Setup" asp-action="LocationCoordinateUpdate" method="post" id="coordForm">
+                        <fieldset class="border border-gray-300 p-5 rounded-md mb-4 bg-gray-50 shadow-sm">
+                            <legend class="text-sm font-semibold text-gray-800 px-3 py-1 bg-white border border-gray-300 rounded-md shadow-sm">Update Coordinates</legend>
+                            <table class="w-full border-spacing-y-2 border-separate" cellpadding="0" cellspacing="5">
+                                <tr>
+                                    <td class="font-semibold text-gray-700 text-sm align-middle py-2 border border-gray-300 p-2" width="80">Zone</td>
+                                    <td class="border border-gray-300 p-2">
+                                        <select id="ddlZone" class="bg-[#fdf4b5] border border-gray-300 rounded text-gray-700 text-sm h-[30px] px-2 py-1 focus:outline-none focus:ring-1 focus:ring-blue-500" style="width:200px;">
+                                            @foreach (var z in zonesList)
+                                            {
+                                                <option value="@z.Value">@z.Text</option>
+                                            }
+                                        </select>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="font-semibold text-gray-700 text-sm align-middle py-2 border border-gray-300 p-2">City</td>
+                                    <td class="border border-gray-300 p-2">
+                                        <select id="ddlCity" name="SelectedCityCode" class="bg-[#fdf4b5] border border-gray-300 rounded text-gray-700 text-sm h-[30px] px-2 py-1 focus:outline-none focus:ring-1 focus:ring-blue-500" style="width:200px;">
+                                            <option value="00">Please select a city</option>
+                                        </select>
+                                        <input type="hidden" asp-for="SelectedCityCode" id="SelectedCityCodeHidden" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="font-semibold text-gray-700 text-sm align-middle py-2 border border-gray-300 p-2">Location</td>
+                                    <td class="border border-gray-300 p-2">
+                                        <select id="ddlLocation" name="SelectedLocationId" class="bg-[#fdf4b5] border border-gray-300 rounded text-gray-700 text-sm h-[30px] px-2 py-1 focus:outline-none focus:ring-1 focus:ring-blue-500" style="width:200px;">
+                                            <option value="0">Please select a location</option>
+                                        </select>
+                                        <input type="hidden" asp-for="SelectedLocationId" id="SelectedLocationIdHidden" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="font-semibold text-gray-700 text-sm align-middle py-2 border border-gray-300 p-2">Latitude</td>
+                                    <td class="border border-gray-300 p-2">
+                                        <input asp-for="Latitude" id="Latitude" class="bg-[#fdf4b5] border border-gray-300 rounded shadow-inner text-gray-700 text-sm h-[30px] px-2 py-1 focus:outline-none focus:ring-1 focus:ring-blue-500" style="width:190px;" maxlength="50" />
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="font-semibold text-gray-700 text-sm align-middle py-2 border border-gray-300 p-2">Longitude</td>
+                                    <td class="border border-gray-300 p-2">
+                                        <input asp-for="Longitude" id="Longitude" class="bg-[#fdf4b5] border border-gray-300 rounded shadow-inner text-gray-700 text-sm h-[30px] px-2 py-1 focus:outline-none focus:ring-1 focus:ring-blue-500" style="width:190px;" maxlength="50" />
+                                    </td>
+                                </tr>
+                            </table>
+                        </fieldset>
+
+                        <div class="buttonWrapper" style="margin-top:10px;">
+                            <button type="submit" name="action" value="Update" class="button bg-blue-600 hover:bg-blue-700 text-white font-semibold py-1.5 px-4 rounded text-sm transition-colors shadow-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" id="btnUpdate">Update</button>
+                            <button type="submit" name="action" value="Reset" class="button bg-blue-600 hover:bg-blue-700 text-white font-semibold py-1.5 px-4 rounded text-sm transition-colors shadow-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" formnovalidate>Reset</button>
+                        </div>
+                    </form>
+                </td>
+            </tr>
+        </table>
+    </div>
+</div>
+
+@section Scripts {
+    <script type="text/javascript">
+        $(document).ready(function () {
+            if ($.fn.DataTable) {
+                $('#dg1').DataTable({
+                    "pageLength": 15,
+                    "lengthChange": false,
+                    "searching": true,
+                    "info": true
+                });
+            }
+
+            // Row click — fill form
+            $('#dg1 tbody').on('click', '.coord-row', function () {
+                var row = $(this);
+                var locationId = row.data('locationid');
+                var cityCode = row.data('citycode');
+                var zoneCode = row.data('zonecode');
+                var lat = row.data('latitude');
+                var lng = row.data('longitude');
+
+                $('#Latitude').val(lat);
+                $('#Longitude').val(lng);
+                $('#SelectedLocationIdHidden').val(locationId);
+                $('#SelectedCityCodeHidden').val(cityCode);
+
+                // Populate zone dropdown
+                $('#ddlZone').val(zoneCode);
+
+                // Load cities for this zone then set city
+                loadCities(zoneCode, cityCode, function () {
+                    // Load locations for this city then set location
+                    loadLocations(cityCode, locationId);
+                });
+            });
+
+            $('#ddlZone').on('change', function () {
+                var zoneCode = $(this).val();
+                loadCities(zoneCode, null, null);
+            });
+
+            $('#ddlCity').on('change', function () {
+                var cityCode = $(this).val();
+                $('#SelectedCityCodeHidden').val(cityCode);
+                loadLocations(cityCode, null);
+            });
+
+            $('#ddlLocation').on('change', function () {
+                $('#SelectedLocationIdHidden').val($(this).val());
+            });
+
+            function loadCities(zoneCode, selectedCityCode, callback) {
+                $.getJSON('@Url.Action("GetCitiesByZone", "Setup")', { zoneCode: zoneCode }, function (data) {
+                    var ddl = $('#ddlCity');
+                    ddl.empty();
+                    $.each(data, function (i, item) {
+                        ddl.append($('<option></option>').val(item.value).text(item.text));
+                    });
+                    if (selectedCityCode) {
+                        ddl.val(selectedCityCode);
+                        $('#SelectedCityCodeHidden').val(selectedCityCode);
+                    }
+                    // Reset location list
+                    $('#ddlLocation').empty().append('<option value="0">Please select a location</option>');
+                    $('#SelectedLocationIdHidden').val('0');
+                    if (callback) callback();
+                });
+            }
+
+            function loadLocations(cityId, selectedLocationId) {
+                $.getJSON('@Url.Action("GetLocationsByCity", "Setup")', { cityId: cityId }, function (data) {
+                    var ddl = $('#ddlLocation');
+                    ddl.empty();
+                    $.each(data, function (i, item) {
+                        ddl.append($('<option></option>').val(item.value).text(item.text));
+                    });
+                    if (selectedLocationId) {
+                        ddl.val(selectedLocationId);
+                        $('#SelectedLocationIdHidden').val(selectedLocationId);
+                    }
+                });
+            }
+        });
+    </script>
+}

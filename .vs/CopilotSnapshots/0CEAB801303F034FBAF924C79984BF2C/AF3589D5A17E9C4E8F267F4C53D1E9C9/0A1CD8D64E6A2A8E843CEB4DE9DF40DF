@@ -1,0 +1,90 @@
+﻿@model LCS_HR_MVC.Models.DepartmentStrengthViewModel
+@{
+    ViewData["PageTitle"] = "Departments Strength";
+    var citiesList = ViewBag.CitiesList as IEnumerable<SelectListItem> ?? new List<SelectListItem>();
+}
+
+@section Styles {
+    
+}
+
+<div class="w-full p-6 bg-white">
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="text-red-700 bg-red-100 border border-red-400 p-3 rounded mb-4 shadow-sm"><div class="font-medium"><strong>Error! </strong>@TempData["ErrorMessage"]</div></div>
+    }
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="text-green-700 bg-green-100 border border-green-400 p-3 rounded mb-4 shadow-sm"><div class="font-medium"><strong>Success! </strong>@TempData["SuccessMessage"]</div></div>
+    }
+
+    <div style="margin-bottom: 20px;"></div>
+    
+    <div class="w-full max-w-7xl mx-auto">
+        <form asp-controller="Setup" asp-action="DepartmentStrength" method="post" id="strengthForm">
+            <table class="w-full shadow-lg bg-white rounded-lg border border-gray-200" style="width:100%;">
+                <tr>
+                    <td valign="top" style="padding: 10px;" class="border border-gray-300 p-2 text-gray-800">
+                        <fieldset class="border border-gray-300 p-5 rounded-md mb-4 bg-gray-50 shadow-sm">
+                            <legend class="text-sm font-semibold text-gray-800 px-3 py-1 bg-white border border-gray-300 rounded-md shadow-sm">Entry</legend>
+                            <table class="w-full border-spacing-y-2 border-separate" width="50%" border="0" cellpadding="0" cellspacing="5">
+                                <tbody>
+                                    <tr>
+                                        <td class="fCaption font-semibold text-gray-700 text-sm align-middle py-2 border border-gray-300 p-2 text-gray-800" width="100">
+                                            <span class="text-sm font-semibold text-gray-700">City</span>
+                                        </td>
+                                        <td class="border border-gray-300 p-2 text-gray-800">
+                                            <select asp-for="CityCode" asp-items="citiesList" class="req bg-[#fdf4b5] border border-gray-300 rounded shadow-inner text-gray-700 text-sm h-[30px] px-2 py-1 focus:outline-none focus:ring-1 focus:ring-blue-500" style="width:190px;" id="CityCode" onchange="this.form.action.value='Load'; this.form.submit();"></select>
+                                            <span asp-validation-for="CityCode" class="rfv text-red-500 text-xs mt-1 block"></span>
+                                            <input type="hidden" name="action" value="Load" />
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </fieldset>
+
+                        @if (Model.Strengths != null && Model.Strengths.Count > 0)
+                        {
+                            <table id="dg1" class="tablesorter w-full border-collapse border border-gray-300 text-sm bg-white shadow-sm rounded-lg overflow-hidden" style="width:80%">
+                                <thead>
+                                    <tr>
+                                        <th class="bg-gray-200 border border-gray-300 p-3 text-left font-semibold text-gray-700 uppercase text-xs tracking-wider">Parent Department</th>
+                                        <th class="bg-gray-200 border border-gray-300 p-3 text-left font-semibold text-gray-700 uppercase text-xs tracking-wider">Sub Department</th>
+                                        <th class="bg-gray-200 border border-gray-300 p-3 text-left font-semibold text-gray-700 uppercase text-xs tracking-wider">Strength</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    @for (int i = 0; i < Model.Strengths.Count; i++)
+                                    {
+                                        <tr class="gridRow hover:bg-gray-100 border-b border-gray-200 transition-colors">
+                                            <td class="border border-gray-300 p-2 text-gray-800">
+                                                @Model.Strengths[i].PDeptName
+                                                <input type="hidden" asp-for="Strengths[i].CityID" />
+                                                <input type="hidden" asp-for="Strengths[i].PDID" />
+                                                <input type="hidden" asp-for="Strengths[i].PDeptName" />
+                                                <input type="hidden" asp-for="Strengths[i].SDID" />
+                                                <input type="hidden" asp-for="Strengths[i].SubDeptName" />
+                                            </td>
+                                            <td class="border border-gray-300 p-2 text-gray-800">@Model.Strengths[i].SubDeptName</td>
+                                            <td class="border border-gray-300 p-2 text-gray-800">
+                                                <input asp-for="Strengths[i].Strength" type="number" class="req bg-[#fdf4b5] border border-gray-300 rounded shadow-inner text-gray-700 text-sm h-[30px] px-2 py-1 focus:outline-none focus:ring-1 focus:ring-blue-500" style="width:100px;" min="0" />
+                                            </td>
+                                        </tr>
+                                    }
+                                </tbody>
+                            </table>
+
+                            <div class="buttonWrapper" style="margin-top:10px;">
+                                <button type="submit" name="action" value="Save" class="button bg-blue-600 hover:bg-blue-700 text-white font-semibold py-1.5 px-4 rounded text-sm transition-colors shadow-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" id="btnSave">Save All Changes</button>
+                            </div>
+                        }
+                    </td>
+                </tr>
+            </table>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

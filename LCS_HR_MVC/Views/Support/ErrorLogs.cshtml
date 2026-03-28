@@ -1,0 +1,115 @@
+@model LCS_HR_MVC.Models.Support.ErrorLogsViewModel
+@{
+    ViewData["Title"] = "Error Logs";
+    ViewData["PageTitle"] = "Error Logs";
+}
+
+<div class="app-page">
+    <div class="tw-space-y-6">
+        @if (!string.IsNullOrWhiteSpace(Model.WarningMessage))
+        {
+            <div class="app-error"><strong>Error! </strong>@Model.WarningMessage</div>
+        }
+
+        <section class="app-section-card">
+            <span class="app-chip">Support Diagnostics</span>
+            <h2 class="tw-mt-4 tw-text-2xl tw-font-semibold tw-text-slate-900">Application error log viewer</h2>
+
+            <form method="get" asp-action="ErrorLogs" class="tw-mt-6">
+                <div class="tw-grid tw-gap-4 lg:tw-grid-cols-4">
+                    <div>
+                        <label class="app-label">Users</label>
+                        <select asp-for="SelectedUserId" asp-items="Model.Users" class="app-select"></select>
+                    </div>
+                    <div>
+                        <label class="app-label">Search Column</label>
+                        <select asp-for="SearchColumn" asp-items="Model.SearchColumns" class="app-select"></select>
+                    </div>
+                    <div class="lg:tw-col-span-2">
+                        <label class="app-label">Search</label>
+                        <div class="tw-flex tw-flex-col tw-gap-3 sm:tw-flex-row">
+                            <input asp-for="SearchText" class="app-input sm:tw-flex-1" />
+                            <button type="submit" class="app-button-primary">Search</button>
+                            <a class="app-button-secondary" asp-action="ErrorLogs">Reset</a>
+                        </div>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        <section class="app-section-card">
+            <div class="app-table-wrap">
+                <table class="app-table">
+                    <thead>
+                        <tr>
+                            <th>Error ID</th>
+                            <th>Log Date Time</th>
+                            <th>Message</th>
+                            <th>User IP</th>
+                            <th>User Name</th>
+                            <th>User Location</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.Rows.Count == 0)
+                        {
+                            <tr><td colspan="7">No records found.</td></tr>
+                        }
+                        else
+                        {
+                            @foreach (var row in Model.Rows)
+                            {
+                                <tr>
+                                    <td>@row.ErrorID</td>
+                                    <td>@row.LogDateTime</td>
+                                    <td>@row.Message</td>
+                                    <td>@row.UserIP</td>
+                                    <td>@row.UserName</td>
+                                    <td>@row.UserLocation</td>
+                                    <td>
+                                        <a class="app-link"
+                                           asp-action="ErrorLogs"
+                                           asp-route-SelectedUserId="@Model.SelectedUserId"
+                                           asp-route-SearchColumn="@Model.SearchColumn"
+                                           asp-route-SearchText="@Model.SearchText"
+                                           asp-route-Page="@Model.Page"
+                                           asp-route-SelectedErrorId="@row.ErrorID">View</a>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="tw-mt-5 tw-flex tw-flex-wrap tw-items-center tw-gap-3 tw-text-sm tw-text-slate-600">
+                <span class="tw-font-semibold">Total: @Model.TotalCount</span>
+                @for (var pageNumber = 1; pageNumber <= Model.TotalPages; pageNumber++)
+                {
+                    if (pageNumber == Model.Page)
+                    {
+                        <span class="tw-inline-flex tw-h-10 tw-min-w-10 tw-items-center tw-justify-center tw-rounded-xl tw-bg-brand-600 tw-px-3 tw-font-semibold tw-text-white">@pageNumber</span>
+                    }
+                    else
+                    {
+                        <a class="app-link tw-inline-flex tw-h-10 tw-min-w-10 tw-items-center tw-justify-center tw-rounded-xl tw-border tw-border-slate-200 tw-px-3 hover:tw-no-underline"
+                           asp-action="ErrorLogs"
+                           asp-route-SelectedUserId="@Model.SelectedUserId"
+                           asp-route-SearchColumn="@Model.SearchColumn"
+                           asp-route-SearchText="@Model.SearchText"
+                           asp-route-Page="@pageNumber">@pageNumber</a>
+                    }
+                }
+            </div>
+
+            @if (Model.SelectedDetail != null)
+            {
+                <div class="tw-mt-6">
+                    <h3 class="tw-text-lg tw-font-semibold tw-text-slate-900">Error Detail: @Model.SelectedDetail.ErrorID</h3>
+                    <textarea readonly="readonly" class="app-textarea tw-mt-3 tw-font-mono">@Model.SelectedDetail.DetailText</textarea>
+                </div>
+            }
+        </section>
+    </div>
+</div>

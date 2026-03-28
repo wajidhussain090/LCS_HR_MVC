@@ -1,0 +1,154 @@
+@model LCS_HR_MVC.Models.Support.AuditViewerViewModel
+@{
+    ViewData["Title"] = "Audit Viewer for Developers";
+    ViewData["PageTitle"] = "Audit Viewer";
+}
+
+<div class="app-page">
+    <div class="tw-space-y-6">
+        @if (!string.IsNullOrWhiteSpace(Model.WarningMessage))
+        {
+            <div class="app-error"><strong>Error! </strong>@Model.WarningMessage</div>
+        }
+
+        <section class="app-section-card">
+            <div>
+                <span class="app-chip">Developer Support</span>
+                <h2 class="tw-mt-4 tw-text-2xl tw-font-semibold tw-text-slate-900">Audit trail explorer</h2>
+                <p class="tw-mt-2 tw-text-sm tw-leading-7 tw-text-slate-600">
+                    Search audit rows and inspect the generated SQL/detail payload without leaving the HR workspace.
+                </p>
+            </div>
+
+            <form method="get" asp-action="AuditViewer" class="tw-mt-6">
+                <div class="tw-grid tw-gap-4 lg:tw-grid-cols-[0.9fr_1.1fr_0.8fr_1.7fr]">
+                    <div>
+                        <label class="app-label">Search Column</label>
+                        <select asp-for="SearchColumn" asp-items="Model.SearchColumns" class="app-select"></select>
+                    </div>
+                    <div>
+                        <label class="app-label">Search Text</label>
+                        <input asp-for="SearchText" class="app-input" />
+                    </div>
+                    <div class="lg:tw-col-span-2 tw-flex tw-items-end tw-gap-3">
+                        <button type="submit" class="app-button-primary">Search</button>
+                        <a class="app-button-secondary" asp-action="AuditViewer">Reset</a>
+                    </div>
+                </div>
+            </form>
+        </section>
+
+        <section class="app-section-card">
+            <div class="app-table-wrap">
+                <table class="app-table">
+                    <thead>
+                        <tr>
+                            <th>Table Name</th>
+                            <th>Date</th>
+                            <th>Operation</th>
+                            <th>TblPk</th>
+                            <th>User ID</th>
+                            <th>User Name</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model.Rows.Count == 0)
+                        {
+                            <tr><td colspan="7">No records found.</td></tr>
+                        }
+                        else
+                        {
+                            @foreach (var row in Model.Rows)
+                            {
+                                <tr>
+                                    <td>@row.TableName</td>
+                                    <td>@row.Date.ToString("dd-MMM-yyyy HH:mm:ss")</td>
+                                    <td>@row.OperationText</td>
+                                    <td>@row.TblPk</td>
+                                    <td>@row.UserID</td>
+                                    <td>@row.UserName</td>
+                                    <td>
+                                        <a class="app-link"
+                                           asp-action="AuditViewer"
+                                           asp-route-SearchColumn="@Model.SearchColumn"
+                                           asp-route-SearchText="@Model.SearchText"
+                                           asp-route-Page="@Model.Page"
+                                           asp-route-TableName="@row.TableName"
+                                           asp-route-AuditDate="@row.Date.ToString("o")"
+                                           asp-route-OptType="@row.OptType"
+                                           asp-route-TblPk="@row.TblPk"
+                                           asp-route-UserID="@row.UserID">View</a>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="tw-mt-5 tw-flex tw-flex-wrap tw-items-center tw-gap-3 tw-text-sm tw-text-slate-600">
+                <span class="tw-font-semibold">Total: @Model.TotalCount</span>
+                @for (var pageNumber = 1; pageNumber <= Model.TotalPages; pageNumber++)
+                {
+                    if (pageNumber == Model.Page)
+                    {
+                        <span class="tw-inline-flex tw-h-10 tw-min-w-10 tw-items-center tw-justify-center tw-rounded-xl tw-bg-brand-600 tw-px-3 tw-font-semibold tw-text-white">@pageNumber</span>
+                    }
+                    else
+                    {
+                        <a class="app-link tw-inline-flex tw-h-10 tw-min-w-10 tw-items-center tw-justify-center tw-rounded-xl tw-border tw-border-slate-200 tw-px-3 hover:tw-no-underline"
+                           asp-action="AuditViewer"
+                           asp-route-SearchColumn="@Model.SearchColumn"
+                           asp-route-SearchText="@Model.SearchText"
+                           asp-route-Page="@pageNumber">@pageNumber</a>
+                    }
+                }
+            </div>
+        </section>
+
+        @if (Model.SelectedDetail != null)
+        {
+            <section class="app-section-card">
+                <h3 class="tw-text-xl tw-font-semibold tw-text-slate-900">Audit Detail: @Model.SelectedDetail.TableName</h3>
+
+                <div class="app-table-wrap tw-mt-5">
+                    <table class="app-table">
+                        <thead>
+                            <tr>
+                                @foreach (var column in Model.SelectedDetail.Columns)
+                                {
+                                    <th>@column</th>
+                                }
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var row in Model.SelectedDetail.Rows)
+                            {
+                                <tr>
+                                    @foreach (var column in Model.SelectedDetail.Columns)
+                                    {
+                                        <td>@row[column]</td>
+                                    }
+                                </tr>
+                            }
+                        </tbody>
+                        <tfoot>
+                            <tr>
+                                @foreach (var column in Model.SelectedDetail.Columns)
+                                {
+                                    <td>@(Model.SelectedDetail.FooterTotals.TryGetValue(column, out var total) ? total : string.Empty)</td>
+                                }
+                            </tr>
+                        </tfoot>
+                    </table>
+                </div>
+
+                <div class="tw-mt-6">
+                    <h3 class="tw-text-lg tw-font-semibold tw-text-slate-900">Generated Query</h3>
+                    <textarea readonly="readonly" class="app-textarea tw-mt-3 tw-font-mono">@Model.SelectedDetail.GeneratedSql</textarea>
+                </div>
+            </section>
+        }
+    </div>
+</div>

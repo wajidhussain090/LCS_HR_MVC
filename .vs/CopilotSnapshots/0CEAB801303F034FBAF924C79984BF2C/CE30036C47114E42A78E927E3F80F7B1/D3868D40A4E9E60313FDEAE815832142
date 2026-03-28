@@ -1,0 +1,204 @@
+﻿@using System.Security.Claims
+
+@{
+    var username = User.Identity?.Name ?? "User";
+    var userRole = User.Claims.FirstOrDefault(c => c.Type == ClaimTypes.Role)?.Value ?? "";
+    var roleDesc = User.Claims.FirstOrDefault(c => c.Type == "RoleDescription")?.Value ?? "";
+    var pageTitle = ViewData["PageTitle"]?.ToString();
+    if (string.IsNullOrWhiteSpace(pageTitle))
+    {
+        pageTitle = ViewData["Title"]?.ToString() ?? "Dashboard";
+    }
+}
+
+<!DOCTYPE html>
+<html lang="en" class="tw-scroll-smooth tw-h-full">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Leopards HR Portal</title>
+    
+    <link rel="shortcut icon" href="~/images/favicon.ico">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="~/lib/datatables/dataTables.dataTables.min.css" />
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="~/css/app.css" asp-append-version="true" />
+
+    <style>
+        :root {
+            --lcs-yellow: #f5c518;
+            --lcs-dark: #0f172a;
+        }
+        
+        body { 
+            font-family: 'Inter', sans-serif; 
+            background-color: #f8fafc;
+        }
+
+        /* Smooth Page Fade */
+        @@keyframes pageFadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .page-transition {
+            animation: pageFadeIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Ultra Modern Glass Header */
+        .glass-header {
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+
+        /* Subtle Glow for Logo */
+        .logo-glow {
+            box-shadow: 0 0 20px rgba(245, 197, 24, 0.15);
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        ::-webkit-scrollbar-thumb:hover { background: #f5c518; }
+    </style>
+
+    @RenderSection("Styles", required: false)
+</head>
+
+<body class="tw-text-slate-800 tw-antialiased tw-flex tw-flex-col tw-min-h-screen tw-bg-[#f8fafc]">
+
+    <div id="page-loader" class="tw-fixed tw-top-0 tw-left-0 tw-h-[3px] tw-bg-gradient-to-r tw-from-[#f5c518] tw-via-[#ffd700] tw-to-[#f5c518] tw-z-[9999] tw-transition-all tw-duration-500 tw-ease-out" style="width: 0%;"></div>
+
+    <header class="tw-sticky tw-top-0 tw-z-50 glass-header tw-border-b tw-border-white/10">
+        <div class="tw-h-1 tw-bg-gradient-to-r tw-from-transparent tw-via-[#f5c518] tw-to-transparent tw-opacity-40"></div>
+        
+        <div class="tw-max-w-[96rem] tw-mx-auto tw-px-4 sm:tw-px-6 lg:tw-px-8">
+            <div class="tw-flex tw-items-center tw-justify-between tw-py-2.5">
+                
+                <div class="tw-flex tw-items-center tw-gap-4 tw-group tw-cursor-pointer" onclick="window.location.href='@Url.Action("Index", "Home")'">
+                    <div class="tw-relative logo-glow tw-bg-[#f5c518] tw-p-2 tw-rounded-xl tw-transition-transform tw-duration-300 group-hover:tw-scale-105">
+                        <img src="~/images/lcs_trans.png" alt="LCS" class="tw-w-7 tw-h-7 tw-object-contain tw-brightness-0" onerror="this.src='/images/favicon.ico'; this.classList.remove('tw-brightness-0');" />
+                    </div>
+                    <div class="tw-leading-none">
+                        <h1 class="tw-text-lg tw-font-black tw-text-white tw-tracking-tight tw-mb-0.5">LCS <span class="tw-text-[#f5c518]">HRM</span></h1>
+                        <p class="tw-text-[10px] tw-font-bold tw-text-white/40 tw-uppercase tw-tracking-[0.2em]">Enterprise Portal</p>
+                    </div>
+                </div>
+
+                <div class="tw-flex tw-items-center tw-gap-6">
+                    
+                    <div class="tw-hidden md:tw-flex tw-items-center tw-gap-1">
+                        <button class="tw-w-9 tw-h-9 tw-flex tw-items-center tw-justify-center tw-rounded-xl tw-text-white/50 hover:tw-text-[#f5c518] hover:tw-bg-white/5 tw-transition-all">
+                            <i class="fa-regular fa-bell tw-text-sm"></i>
+                        </button>
+                        <button class="tw-w-9 tw-h-9 tw-flex tw-items-center tw-justify-center tw-rounded-xl tw-text-white/50 hover:tw-text-[#f5c518] hover:tw-bg-white/5 tw-transition-all">
+                            <i class="fa-regular fa-circle-question tw-text-sm"></i>
+                        </button>
+                    </div>
+
+                    <div class="tw-flex tw-items-center tw-gap-3 tw-bg-white/5 tw-pl-4 tw-pr-1.5 tw-py-1.5 tw-rounded-2xl tw-border tw-border-white/5">
+                        <div class="tw-hidden sm:tw-flex tw-flex-col tw-text-right">
+                            <span class="tw-text-xs tw-font-bold tw-text-white">@username</span>
+                            <span class="tw-text-[9px] tw-text-[#f5c518] tw-font-black tw-uppercase tw-tracking-widest">@roleDesc</span>
+                        </div>
+                        
+                        <div class="tw-relative">
+                            <img class="tw-w-9 tw-h-9 tw-rounded-xl tw-object-cover tw-border tw-border-white/10 tw-bg-white/10" src="~/images/usericon.png" alt="User" />
+                            <div class="tw-absolute -tw-top-1 -tw-right-1 tw-w-3 tw-h-3 tw-bg-green-500 tw-border-2 tw-border-[#0f172a] tw-rounded-full"></div>
+                        </div>
+
+                        <a href="@Url.Action("Logout", "Account")" class="tw-ml-1 tw-w-8 tw-h-8 tw-flex tw-items-center tw-justify-center tw-rounded-lg tw-bg-red-500/10 tw-text-red-400 hover:tw-bg-red-500 hover:tw-text-white tw-transition-all" title="Logout">
+                            <i class="fa-solid fa-arrow-right-from-bracket tw-text-xs"></i>
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <div class="tw-bg-white/[0.02] tw-border-t tw-border-white/5">
+            <div class="tw-max-w-[96rem] tw-mx-auto">
+                <partial name="_Navbar" />
+            </div>
+        </div>
+    </header>
+
+    <main class="tw-flex-grow tw-flex tw-flex-col tw-w-full tw-max-w-[96rem] tw-mx-auto tw-px-4 sm:tw-px-6 lg:tw-px-8 tw-py-6">
+        
+        <div class="tw-flex tw-flex-col sm:tw-flex-row sm:tw-items-end tw-justify-between tw-gap-4 tw-mb-6">
+            <div class="tw-animate-[pageFadeIn_0.3s_ease-out]">
+                <nav class="tw-mb-1.5">
+                    <ol class="tw-flex tw-items-center tw-gap-2 tw-text-[10px] tw-font-bold tw-text-slate-400 tw-uppercase tw-tracking-widest">
+                        <li><a href="@Url.Action("Index", "Home")" class="hover:tw-text-[#f5c518] tw-transition-colors">Dashboard</a></li>
+                        <li><i class="fa-solid fa-chevron-right tw-text-[8px] tw-opacity-30"></i></li>
+                        <li class="tw-text-slate-800">@pageTitle</li>
+                    </ol>
+                </nav>
+                <h2 class="tw-text-2xl sm:tw-text-3xl tw-font-black tw-text-slate-900 tw-tracking-tight">@pageTitle</h2>
+            </div>
+            <div id="page-actions" class="tw-flex tw-items-center tw-gap-2"></div>
+        </div>
+
+        <div class="tw-flex-grow tw-bg-white tw-rounded-[1.5rem] tw-border tw-border-slate-200/60 tw-shadow-sm tw-p-5 sm:tw-p-8 page-transition tw-overflow-hidden">
+            @RenderBody()
+        </div>
+        
+    </main>
+
+    <footer class="tw-bg-white tw-border-t tw-border-slate-200 tw-py-6">
+        <div class="tw-max-w-[96rem] tw-mx-auto tw-px-4 sm:tw-px-6 lg:tw-px-8">
+            <div class="tw-flex tw-flex-col md:tw-flex-row tw-items-center tw-justify-between tw-gap-4">
+                <div class="tw-flex tw-items-center tw-gap-3">
+                    <img src="~/images/lcs_trans.png" alt="LCS" class="tw-w-5 tw-h-5 tw-opacity-30 tw-grayscale" />
+                    <span class="tw-text-[10px] tw-font-bold tw-text-slate-400 tw-uppercase tw-tracking-widest">&copy; @DateTime.Now.Year Leopards Courier Service</span>
+                </div>
+                <div class="tw-flex tw-items-center tw-gap-4 tw-text-[10px] tw-font-bold tw-text-slate-400">
+                    <span class="tw-bg-slate-50 tw-px-2 tw-py-1 tw-rounded-md tw-border tw-border-slate-100">Enterprise Edition v2.1</span>
+                    <span class="tw-text-[#f5c518]">Powered by LSDT</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="~/lib/jquery/jquery.min.js"></script>
+    <script src="~/lib/datatables/dataTables.min.js"></script>
+
+    <script type="text/javascript">
+        $(document).ready(function() {
+            // Loader completion
+            $('#page-loader').css('width', '100%');
+            setTimeout(() => { $('#page-loader').css('opacity', '0'); }, 500);
+            
+            // Read-only logic for role 021
+            if ('@userRole' === "021") {
+                $('input, select, textarea, button[type=submit]').attr("disabled", true).addClass('tw-cursor-not-allowed tw-opacity-60');
+            }
+        });
+
+        // Ajax Loader Logic
+        $(document).ajaxStart(function() {
+            $('#page-loader').css({'width': '35%', 'opacity': '1', 'transition': 'width 0.4s'});
+        }).ajaxComplete(function() {
+            $('#page-loader').css({'width': '100%', 'opacity': '1'});
+            setTimeout(() => {
+                $('#page-loader').css('opacity', '0');
+                setTimeout(() => { $('#page-loader').css({'width': '0%', 'transition': 'none'}); }, 300);
+            }, 500);
+        });
+
+        // Prevent unwanted form submissions on Enter
+        $(document).keypress(function (e) {
+            if (e.which == 13 && e.target.tagName != 'TEXTAREA') return false;
+        });
+    </script>
+
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

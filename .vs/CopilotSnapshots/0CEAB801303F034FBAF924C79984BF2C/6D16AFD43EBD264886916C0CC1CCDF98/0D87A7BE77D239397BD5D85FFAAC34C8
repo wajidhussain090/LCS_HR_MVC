@@ -1,0 +1,105 @@
+﻿@{
+    ViewData["PageTitle"] = "Employee GL Code Generation";
+}
+
+@section Styles {
+    <style>
+        /* Modern Fade Animation */
+        @@keyframes slideUp { 
+            from { opacity: 0; transform: translateY(15px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+        .animate-main { animation: slideUp 0.4s ease-out; }
+    </style>
+}
+
+<div class="tw-p-4 sm:tw-p-6 tw-bg-transparent tw-min-h-screen animate-main">
+
+    <!-- Messages -->
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="tw-mb-4 tw-flex tw-items-start tw-gap-3 tw-p-4 tw-bg-red-50 tw-border tw-border-red-100 tw-rounded-xl tw-text-red-600 tw-text-sm tw-font-bold tw-shadow-[0_2px_10px_rgba(239,68,68,0.1)] tw-max-w-2xl tw-mx-auto">
+            <div class="tw-w-6 tw-h-6 tw-bg-red-100 tw-text-red-500 tw-rounded-full tw-flex tw-items-center tw-justify-center tw-shrink-0">
+                <i class="fas fa-exclamation-triangle tw-text-[10px]"></i>
+            </div>
+            <span class="tw-pt-0.5">@TempData["ErrorMessage"]</span>
+        </div>
+    }
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="tw-mb-4 tw-flex tw-items-start tw-gap-3 tw-p-4 tw-bg-emerald-50 tw-border tw-border-emerald-100 tw-rounded-xl tw-text-emerald-700 tw-text-sm tw-font-bold tw-shadow-[0_2px_10px_rgba(16,185,129,0.1)] tw-max-w-2xl tw-mx-auto">
+            <div class="tw-w-6 tw-h-6 tw-bg-emerald-100 tw-text-emerald-600 tw-rounded-full tw-flex tw-items-center tw-justify-center tw-shrink-0">
+                <i class="fas fa-check tw-text-[10px]"></i>
+            </div>
+            <span class="tw-pt-0.5">@TempData["SuccessMessage"]</span>
+        </div>
+    }
+
+    <!-- Simple Utility Centered View -->
+    <div class="tw-max-w-2xl tw-mx-auto tw-mt-8">
+        
+        <div class="tw-bg-white tw-rounded-3xl tw-shadow-[0_8px_30px_rgb(0,0,0,0.04)] tw-border tw-border-slate-200/80 tw-overflow-hidden tw-relative">
+            <!-- Decorative blur blob -->
+            <div class="tw-absolute tw-top-[-100px] tw-right-[-100px] tw-w-64 tw-h-64 tw-bg-amber-100/40 tw-blur-3xl tw-rounded-full tw-pointer-events-none"></div>
+            <div class="tw-absolute tw-bottom-[-100px] tw-left-[-100px] tw-w-64 tw-h-64 tw-bg-blue-100/30 tw-blur-3xl tw-rounded-full tw-pointer-events-none"></div>
+
+            <div class="tw-relative tw-z-10 tw-p-8 sm:tw-p-10">
+                
+                <!-- Utility Header -->
+                <div class="tw-flex tw-flex-col tw-items-center tw-text-center tw-mb-8">
+                    <div class="tw-w-20 tw-h-20 tw-rounded-2xl tw-bg-gradient-to-br tw-from-slate-900 tw-to-slate-800 tw-flex tw-items-center tw-justify-center tw-shadow-[0_8px_20px_rgba(15,23,42,0.2)] tw-mb-5 tw-border tw-border-slate-700">
+                         <i class="fas fa-file-invoice-dollar tw-text-amber-400 tw-text-3xl"></i>
+                    </div>
+                    
+                    <nav class="tw-flex tw-items-center tw-justify-center tw-gap-2.5 tw-text-[11px] tw-font-bold tw-text-slate-400 tw-mb-3 tw-uppercase tw-tracking-widest">
+                        <i class="fas fa-cogs tw-text-[10px] tw-text-slate-300"></i>
+                        <span>System Setup</span>
+                        <i class="fas fa-chevron-right tw-text-[8px] tw-text-slate-300"></i> 
+                        <span class="tw-text-slate-600 tw-bg-slate-100 tw-px-2 tw-py-0.5 tw-rounded-md">Financial Utilities</span>
+                    </nav>
+
+                    <h1 class="tw-text-3xl sm:tw-text-4xl tw-font-black tw-text-slate-900 tw-leading-tight tw-tracking-tight tw-mb-3">
+                        Employee GL Code Generator
+                    </h1>
+                </div>
+
+                <!-- Info Card -->
+                <div class="tw-bg-slate-50 tw-border tw-border-slate-200 tw-rounded-2xl tw-p-6 tw-mb-8 tw-shadow-inner">
+                    <div class="tw-flex tw-items-start tw-gap-4">
+                        <div class="tw-w-10 tw-h-10 tw-rounded-full tw-bg-white tw-border tw-border-slate-200 tw-flex tw-items-center tw-justify-center tw-shrink-0 tw-shadow-sm">
+                            <i class="fas fa-info-circle tw-text-blue-500"></i>
+                        </div>
+                        <div>
+                            <h3 class="tw-font-bold tw-text-slate-800 tw-text-sm tw-mb-1">How this process works</h3>
+                            <p class="tw-text-sm tw-text-slate-500 tw-leading-relaxed">
+                                This automated utility evaluates the database and generates missing GL subsidiary account codes in the financial ledger for all eligible employees who do not yet have one assigned.
+                            </p>
+                            <div class="tw-mt-4 tw-flex tw-items-center tw-gap-3 tw-bg-white tw-border tw-border-slate-200 tw-px-4 tw-py-2 tw-rounded-xl tw-w-fit tw-shadow-sm">
+                                <span class="tw-text-[10px] tw-font-black tw-text-slate-400 tw-uppercase tw-tracking-wider">Parent Target Account:</span>
+                                <span class="tw-font-mono tw-font-bold tw-text-indigo-600 tw-bg-indigo-50 tw-px-2 tw-py-0.5 tw-rounded">5-02-01-0008</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tw-w-full tw-h-px tw-bg-gradient-to-r tw-from-transparent tw-via-slate-200 tw-to-transparent tw-mb-8"></div>
+
+                <!-- Action Form -->
+                <form asp-controller="Setup" asp-action="EmpGlCode" method="post" class="tw-flex tw-flex-col sm:tw-flex-row tw-items-center tw-justify-center tw-gap-4">
+                    <button type="submit" name="action" value="Reset" formnovalidate
+                            class="tw-w-full sm:tw-w-auto tw-flex tw-items-center tw-justify-center tw-gap-2 tw-py-3.5 tw-px-8 tw-bg-white tw-text-slate-600 tw-border tw-border-slate-200 tw-shadow-sm tw-rounded-xl tw-font-extrabold tw-text-xs tw-tracking-wider tw-uppercase hover:tw-bg-slate-50 hover:tw-text-slate-900 tw-transition-all">
+                        <i class="fas fa-undo-alt"></i> Cancel / Refresh
+                    </button>
+
+                    <button type="submit" name="action" value="Generate"
+                            class="tw-w-full sm:tw-w-auto tw-flex tw-items-center tw-justify-center tw-gap-2 tw-py-3.5 tw-px-10 tw-bg-gradient-to-r tw-from-amber-400 tw-to-orange-500 tw-text-slate-900 tw-rounded-xl tw-font-black tw-text-xs tw-tracking-widest tw-uppercase tw-shadow-[0_8px_20px_rgba(245,197,24,0.25)] hover:tw-shadow-[0_8px_25px_rgba(245,197,24,0.35)] hover:tw--translate-y-0.5 tw-transition-all"
+                            onclick="return confirm('WARNING: This will generate GL codes for ALL employees currently missing one under account 5-02-01-0008. Do you wish to proceed?');">
+                        <i class="fas fa-bolt tw-text-sm"></i> Run Generation Process
+                    </button>
+                </form>
+
+            </div>
+        </div>
+        
+    </div>
+</div>

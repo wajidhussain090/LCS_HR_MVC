@@ -1,0 +1,221 @@
+﻿@model LCS_HR_MVC.Models.UserLocationViewModel
+@{
+    ViewData["Title"] = "User Location";
+    ViewData["PageTitle"] = "User Location";
+}
+
+<div class="app-page">
+    <div class="tw-space-y-6">
+        @if (TempData["ErrorMessage"] != null)
+        {
+            <div class="app-error"><strong>Error! </strong>@TempData["ErrorMessage"]</div>
+        }
+        @if (TempData["SuccessMessage"] != null)
+        {
+            <div class="app-success"><strong>Success! </strong>@TempData["SuccessMessage"]</div>
+        }
+
+        <form asp-controller="Admin" asp-action="UserLocation" method="post" id="userLocForm" class="tw-space-y-6">
+            <section class="app-section-card">
+                <div class="tw-grid tw-gap-6 xl:tw-grid-cols-[0.9fr_1.1fr]">
+                    <div>
+                        <span class="app-chip">Admin</span>
+                        <h2 class="tw-mt-4 tw-text-2xl tw-font-semibold tw-text-slate-900">Assign user locations</h2>
+                        <p class="tw-mt-2 tw-text-sm tw-leading-7 tw-text-slate-600">Search a user, load their city access list, and manage assigned locations.</p>
+
+                        <div class="tw-mt-6 tw-grid tw-gap-4">
+                            <div>
+                                <label class="app-label">User Search</label>
+                                <input type="text" id="UserSearch" class="app-input" placeholder="Use wildcard '%'" />
+                                <input type="hidden" asp-for="UserID" id="UserID" />
+                                <span asp-validation-for="UserID" class="tw-mt-2 tw-block tw-text-sm tw-font-medium tw-text-red-600"></span>
+                            </div>
+
+                            <div>
+                                <label class="app-label">Selected User</label>
+                                <input asp-for="UserDescription" id="UserDescription" class="app-input tw-bg-slate-100" readonly="readonly" />
+                            </div>
+
+                            <div class="tw-flex tw-flex-wrap tw-gap-3">
+                                <button type="submit" name="action" value="Save" class="app-button-primary" id="btnSave">Save</button>
+                                <button type="submit" name="action" value="Reset" class="app-button-secondary" id="btnReset" formnovalidate>Reset</button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="app-table-wrap">
+                        <table id="dg1" class="app-table app-table-compact">
+                            <thead>
+                                <tr>
+                                    <th class="tw-w-20">Delete</th>
+                                    <th>City</th>
+                                    <th>Code</th>
+                                    <th class="tw-w-28 tw-text-center">
+                                        <label class="tw-inline-flex tw-items-center tw-gap-2">
+                                            <input type="checkbox" id="chkLoadAll" title="Load All Locations" />
+                                            <span>Load All</span>
+                                        </label>
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody id="locationGridBody">
+                                @for (int i = 0; i < Model.Locations.Count; i++)
+                                {
+                                    <tr data-index="@i">
+                                        <td class="tw-text-center">
+                                            <button type="button" class="tw-text-sm tw-font-semibold tw-text-red-600 hover:tw-text-red-800" onclick="removeRow(this)">Remove</button>
+                                        </td>
+                                        <td>
+                                            @Model.Locations[i].FullName
+                                            <input type="hidden" name="Locations[@i].FullName" value="@Model.Locations[i].FullName" class="loc-fullname" />
+                                        </td>
+                                        <td>
+                                            @Model.Locations[i].Code
+                                            <input type="hidden" name="Locations[@i].Code" value="@Model.Locations[i].Code" class="loc-code" />
+                                        </td>
+                                        <td></td>
+                                    </tr>
+                                }
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <td></td>
+                                    <td>
+                                        <input type="text" id="NewLocationSearch" class="app-input" placeholder="Add City..." />
+                                    </td>
+                                    <td>
+                                        <input type="text" id="NewLocationCode" class="app-input tw-bg-slate-100" disabled="disabled" />
+                                    </td>
+                                    <td>
+                                        <button type="button" id="btnAddLocation" class="app-button-secondary tw-px-4 tw-py-2">Add</button>
+                                    </td>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script src="~/lib/jquery-ui/jquery-ui.min.js"></script>
+    <script type="text/javascript">
+        $(document).ready(function () {
+            var currentUserId = $('#UserID').val();
+            var currentUserDesc = $('#UserDescription').val();
+            if (currentUserId && currentUserDesc) {
+                $('#UserSearch').val(currentUserId + ' - ' + currentUserDesc);
+            }
+
+            $("#UserSearch").autocomplete({
+                source: function (request, response) {
+                    $.ajax({
+                        url: '@Url.Action("GetUsers", "Admin")',
+                        type: "GET",
+                        dataType: "json",
+                        data: { term: request.term },
+                        success: function (data) {
+                            response($.map(data, function (item) {
+                                return { label: item.label, value: item.label, id: item.value, desc: item.desc };
+                            }));
+                        }
+                    });
+                },
+                select: function (event, ui) {
+                    $("#UserSearch").val(ui.item.label);
+                    $("#UserID").val(ui.item.id);
+                    $("#UserDescription").val(ui.item.desc);
+                    window.location.href = '@Url.Action("UserLocation", "Admin")?userId=' + ui.item.id;
+                    return false;
+                },
+                minLength: 1
+            });
+
+            $("#NewLocationSearch").autocomplete({
+                source: function (request, response) {
+                    $.ajax({
+                        url: '@Url.Action("GetLocations", "Admin")',
+                        type: "GET",
+                        dataType: "json",
+                        data: { term: request.term },
+                        success: function (data) {
+                            response($.map(data, function (item) {
+                                return { label: item.label, value: item.label, id: item.value };
+                            }));
+                        }
+                    });
+                },
+                select: function (event, ui) {
+                    $("#NewLocationSearch").val(ui.item.label);
+                    $("#NewLocationCode").val(ui.item.id);
+                    return false;
+                },
+                minLength: 1
+            });
+
+            $('#btnAddLocation').click(function () {
+                var locName = $('#NewLocationSearch').val();
+                var locCode = $('#NewLocationCode').val();
+                if (locName && locCode) {
+                    var exists = false;
+                    $('.loc-code').each(function () {
+                        if ($(this).val() === locCode) {
+                            exists = true;
+                        }
+                    });
+
+                    if (exists) {
+                        alert("Location already exists in list.");
+                        return;
+                    }
+
+                    var index = $('#locationGridBody tr').length;
+                    var row = '<tr data-index="' + index + '">' +
+                              '<td class="tw-text-center"><button type="button" class="tw-text-sm tw-font-semibold tw-text-red-600 hover:tw-text-red-800" onclick="removeRow(this)">Remove</button></td>' +
+                              '<td>' + locName + '<input type="hidden" name="Locations[' + index + '].FullName" value="' + locName + '" class="loc-fullname" /></td>' +
+                              '<td>' + locCode + '<input type="hidden" name="Locations[' + index + '].Code" value="' + locCode + '" class="loc-code" /></td>' +
+                              '<td></td>' +
+                              '</tr>';
+                    $('#locationGridBody').append(row);
+
+                    $('#NewLocationSearch').val('');
+                    $('#NewLocationCode').val('');
+                }
+            });
+
+            $('#chkLoadAll').change(function () {
+                if ($(this).is(':checked')) {
+                    $.ajax({
+                        url: '@Url.Action("GetAllLocations", "Admin")',
+                        type: "GET",
+                        success: function (data) {
+                            $('#locationGridBody').empty();
+                            $.each(data, function (index, item) {
+                                var row = '<tr data-index="' + index + '">' +
+                                  '<td class="tw-text-center"><button type="button" class="tw-text-sm tw-font-semibold tw-text-red-600 hover:tw-text-red-800" onclick="removeRow(this)">Remove</button></td>' +
+                                  '<td>' + item.fullName + '<input type="hidden" name="Locations[' + index + '].FullName" value="' + item.fullName + '" class="loc-fullname" /></td>' +
+                                  '<td>' + item.code + '<input type="hidden" name="Locations[' + index + '].Code" value="' + item.code + '" class="loc-code" /></td>' +
+                                  '<td></td>' +
+                                  '</tr>';
+                                $('#locationGridBody').append(row);
+                            });
+                        }
+                    });
+                } else {
+                    $('#locationGridBody').empty();
+                }
+            });
+        });
+
+        function removeRow(btn) {
+            $(btn).closest('tr').remove();
+            $('#locationGridBody tr').each(function (index) {
+                $(this).find('.loc-fullname').attr('name', 'Locations[' + index + '].FullName');
+                $(this).find('.loc-code').attr('name', 'Locations[' + index + '].Code');
+            });
+        }
+    </script>
+}

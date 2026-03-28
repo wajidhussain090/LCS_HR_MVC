@@ -1,0 +1,24 @@
+Starting Return COD commission historical audit...
+Historical Candidate: 001 | 2026-02
+Return COD commission historical parity audit completed.
+
+City: 001
+Period: 2026-02
+Historical Reference Date: 2026-02-28 18:59:36
+Station Count: 13
+Location Count: 17
+Consignment Rows: 195685
+Expected Commission Rows: 654
+Actual Commission Rows: 654
+Expected Commission Total: 0.00
+Actual Commission Total: 0.00
+Expected Process Rows: 423
+Actual Process Rows: 423
+Expected Process Total: 274626.50
+Actual Process Total: 274626.50
+Duplicate Commission Groups: 0
+Duplicate Process Groups: 0
+Commission Row Parity Match: Yes
+Process Row Parity Match: Yes
+Process Amount Parity Match (Location-Agnostic): Yes
+

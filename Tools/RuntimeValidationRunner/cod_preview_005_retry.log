@@ -1,0 +1,5 @@
+Starting COD commission rollback preview...
+Preview Candidate: 005 | 2026-02
+COD commission rollback preview could not complete on the available candidates.
+City: 005 | Period: 2026-02 | FAILED - Lock wait timeout exceeded; try restarting transaction
+

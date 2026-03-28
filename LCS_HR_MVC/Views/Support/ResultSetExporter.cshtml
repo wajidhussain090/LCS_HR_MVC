@@ -1,0 +1,129 @@
+@model LCS_HR_MVC.Models.Support.ResultSetExporterViewModel
+@{
+    ViewData["Title"] = "Excel Exporter";
+    ViewData["PageTitle"] = "Excel Exporter";
+}
+
+<div class="app-page">
+    <div class="tw-mx-auto tw-max-w-6xl tw-space-y-6">
+        @if (!ViewData.ModelState.IsValid)
+        {
+            <div class="app-error">
+                <strong>Error! </strong>
+                @Html.ValidationSummary(false, "", new { @class = "tw-mt-2 tw-list-disc tw-space-y-1 tw-pl-5" })
+            </div>
+        }
+
+        <section class="app-panel">
+            <div class="tw-border-b tw-border-slate-200 tw-p-6 sm:tw-p-8">
+                <span class="app-chip">Support Utility</span>
+                <h2 class="tw-mt-4 tw-text-2xl tw-font-semibold tw-text-slate-900">Excel result set exporter</h2>
+                <p class="tw-mt-2 tw-text-sm tw-leading-7 tw-text-slate-600">
+                    Export query results with the same operational intent as the legacy ERP utility, now with Tailwind-based UI.
+                </p>
+            </div>
+
+            <form asp-action="ResultSetExporter" method="post" class="tw-p-6 sm:tw-p-8">
+                @Html.AntiForgeryToken()
+
+                <div class="tw-grid tw-gap-6">
+                    <div>
+                        <label class="app-label">Query</label>
+                        <textarea asp-for="Query" class="app-textarea tw-min-h-[220px] tw-font-mono" rows="8"></textarea>
+                        <span asp-validation-for="Query" class="tw-mt-2 tw-block tw-text-sm tw-font-medium tw-text-red-600"></span>
+                    </div>
+
+                    <div>
+                        <label class="app-label">Options</label>
+                        <div class="app-checkbox-grid">
+                            <label class="app-checkbox-item"><input asp-for="IncludeHeader" /> <span>Include Header</span></label>
+                            <label class="app-checkbox-item"><input asp-for="IncludeSummary" /> <span>Include Summary</span></label>
+                            <label class="app-checkbox-item"><input asp-for="HighlightNegatives" /> <span>Highlight Negatives</span></label>
+                            <label class="app-checkbox-item"><input asp-for="Filtering" /> <span>Filter</span></label>
+                            <label class="app-checkbox-item"><input asp-for="EnableGrouping" /> <span>Enable Grouping</span></label>
+                            <label class="app-checkbox-item"><input asp-for="UseCustomConnectionString" /> <span>Use Following Connection String</span></label>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="app-label">Grouping</label>
+                        <div class="tw-grid tw-gap-4 md:tw-grid-cols-2">
+                            <div>
+                                <label class="app-label">Grouping Column Name</label>
+                                <input asp-for="GroupingColumnName" class="app-input" />
+                            </div>
+                            <div>
+                                <label class="app-label">Grouping Column Prefix</label>
+                                <input asp-for="GroupingColumnPrefix" class="app-input" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="app-label">Formatting</label>
+                        <div class="tw-grid tw-gap-4 md:tw-grid-cols-2 xl:tw-grid-cols-3">
+                            <div>
+                                <label class="app-label">Zoom Level</label>
+                                <input asp-for="Zoom" class="app-input" />
+                            </div>
+                            <div>
+                                <label class="app-label">Heading Font Size</label>
+                                <input asp-for="HeadingFontSize" class="app-input" />
+                            </div>
+                            <div>
+                                <label class="app-label">Content Font Size</label>
+                                <input asp-for="ContentFontSize" class="app-input" />
+                            </div>
+                            <div>
+                                <label class="app-label">DateTime Format</label>
+                                <input asp-for="DateTimeFormate" class="app-input" />
+                            </div>
+                            <div>
+                                <label class="app-label">Main Sheet Heading Text</label>
+                                <input asp-for="MainSheetHeadingText" class="app-input" />
+                            </div>
+                            <div>
+                                <label class="app-label">Main Sheet Name</label>
+                                <input asp-for="MainSheetName" class="app-input" />
+                            </div>
+                            <div>
+                                <label class="app-label">Column Freeze Index</label>
+                                <input asp-for="FilterIndex" class="app-input" />
+                            </div>
+                            <div>
+                                <label class="app-label">Exporting File Name</label>
+                                <input asp-for="ExportFileName" class="app-input" />
+                            </div>
+                            <div>
+                                <label class="app-label">Connection Time</label>
+                                <input asp-for="ConnectionTime" class="app-input" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="app-label">Connection String</label>
+                        <textarea asp-for="ConnectionString" class="app-textarea" rows="5"></textarea>
+                    </div>
+
+                    <div>
+                        <label class="app-label">Format</label>
+                        <select asp-for="ExportFormat" class="app-select tw-max-w-xs">
+                            <option value="0">Excel</option>
+                            <option value="1">Zip</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="tw-mt-8 tw-flex tw-flex-col tw-gap-3 sm:tw-flex-row sm:tw-justify-end">
+                    <button type="submit" name="action" value="Export" class="app-button-primary">Export Report</button>
+                    <button type="submit" name="action" value="Reset" class="app-button-secondary">Reset</button>
+                </div>
+            </form>
+        </section>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

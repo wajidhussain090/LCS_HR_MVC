@@ -1,0 +1,170 @@
+﻿@model LCS_HR_MVC.Models.ViewModels.DashboardViewModel
+
+@{
+    ViewData["Title"] = "LCS - HR Portal";
+    ViewData["PageTitle"] = "Dashboard";
+}
+
+<div class="tw-animate-[pageFadeIn_0.5s_ease-out]">
+    
+    <section class="tw-mb-8">
+        <div class="tw-relative tw-overflow-hidden tw-rounded-[2.5rem] tw-bg-[#0f172a] tw-p-8 sm:tw-p-10 tw-shadow-2xl tw-border tw-border-white/5">
+            <div class="tw-absolute tw-top-[-20%] tw-right-[-10%] tw-w-64 tw-h-64 tw-bg-[#f5c518] tw-opacity-[0.1] tw-blur-[120px] tw-rounded-full"></div>
+            <div class="tw-absolute tw-bottom-[-20%] tw-left-[-10%] tw-w-64 tw-h-64 tw-bg-[#f5c518] tw-opacity-[0.05] tw-blur-[150px] tw-rounded-full"></div>
+
+            <div class="tw-relative tw-z-10 tw-flex tw-flex-col md:tw-flex-row tw-items-center tw-justify-between tw-gap-6">
+                <div class="tw-text-center md:tw-text-left">
+                    <div class="tw-inline-flex tw-items-center tw-gap-2 tw-px-3 tw-py-1 tw-rounded-full tw-bg-white/10 tw-border tw-border-white/10 tw-mb-4">
+                        <span class="tw-relative tw-flex tw-h-2 tw-w-2">
+                            <span class="tw-animate-ping tw-absolute tw-inline-flex tw-h-full tw-w-full tw-rounded-full tw-bg-green-400 tw-opacity-75"></span>
+                            <span class="tw-relative tw-inline-flex tw-rounded-full tw-h-2 tw-w-2 tw-bg-green-500"></span>
+                        </span>
+                        <span class="tw-text-[0.65rem] tw-font-bold tw-text-white/80 tw-uppercase tw-tracking-widest">System Live</span>
+                    </div>
+                    <h2 class="tw-text-3xl sm:tw-text-4xl tw-font-black tw-text-white tw-tracking-tight">
+                        Assalam-o-Alaikum, <span class="tw-text-[#f5c518]">@User.Identity?.Name</span>! 👋
+                    </h2>
+                    <p class="tw-text-white/60 tw-mt-2 tw-text-base tw-font-medium">
+                        Aaj ke HR operations aur analytics ka aik mukammal jaiza yahan maujood hai.
+                    </p>
+                </div>
+                
+                <div class="tw-flex tw-items-center tw-gap-4">
+                    <div class="tw-hidden lg:tw-block tw-text-right">
+                        <p class="tw-text-white/40 tw-text-[0.65rem] tw-font-bold tw-uppercase tw-tracking-tighter">Current Session</p>
+                        <p class="tw-text-white tw-font-mono tw-text-sm">@DateTime.Now.ToString("dd MMM yyyy, HH:mm")</p>
+                    </div>
+                    <div class="tw-w-16 tw-h-16 tw-bg-[#f5c518] tw-rounded-2xl tw-flex tw-items-center tw-justify-center tw-shadow-[0_0_30px_rgba(245,197,24,0.3)] tw-rotate-3 hover:tw-rotate-0 tw-transition-transform tw-duration-300">
+                        <i class="fa-solid fa-chart-line tw-text-[#0f172a] tw-text-2xl"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    @if (!Model.ShowDashboard)
+    {
+        <section class="tw-bg-white tw-rounded-[2.5rem] tw-border tw-border-slate-200/60 tw-shadow-sm tw-overflow-hidden">
+            <div class="tw-grid tw-gap-0 lg:tw-grid-cols-[1.2fr_0.8fr]">
+                <div class="tw-p-8 sm:tw-p-12">
+                    <div class="tw-flex tw-items-center tw-gap-3 tw-mb-6">
+                        <span class="tw-w-10 tw-h-1 tw-bg-[#f5c518] tw-rounded-full"></span>
+                        <span class="tw-text-sm tw-font-black tw-text-slate-400 tw-uppercase tw-tracking-[0.3em]">Core Enterprise</span>
+                    </div>
+                    
+                    <h2 class="tw-text-4xl sm:tw-text-5xl tw-font-black tw-text-slate-900 tw-leading-[1.1] tw-tracking-tighter">
+                        Next-Gen <span class="tw-text-[#f5c518]">Human Resource</span> Management.
+                    </h2>
+                    
+                    <p class="tw-mt-6 tw-text-lg tw-text-slate-500 tw-leading-relaxed tw-max-w-xl">
+                        Aapka active workspace ab optimized hai payroll, commission, aur settlement workflows ke liye. Legacy ERP ki reliability aur modern UI ka behtareen imtizaj.
+                    </p>
+
+                    <div class="tw-mt-10 tw-grid tw-gap-6 sm:tw-grid-cols-2">
+                        <div class="tw-p-6 tw-bg-slate-50 tw-rounded-3xl tw-border tw-border-slate-100 hover:tw-border-[#f5c518]/30 tw-transition-colors group">
+                            <div class="tw-w-10 tw-h-10 tw-bg-white tw-rounded-xl tw-flex tw-items-center tw-justify-center tw-shadow-sm tw-mb-4 group-hover:tw-bg-[#f5c518] tw-transition-colors">
+                                <i class="fa-solid fa-calendar-check tw-text-[#f5c518] group-hover:tw-text-white"></i>
+                            </div>
+                            <p class="tw-text-[0.65rem] tw-font-bold tw-text-slate-400 tw-uppercase tw-tracking-widest">Financial Year</p>
+                            <p class="tw-text-xl tw-font-black tw-text-slate-800">@Model.FiscalRange</p>
+                        </div>
+
+                        <div class="tw-p-6 tw-bg-slate-50 tw-rounded-3xl tw-border tw-border-slate-100 hover:tw-border-[#f5c518]/30 tw-transition-colors group">
+                            <div class="tw-w-10 tw-h-10 tw-bg-white tw-rounded-xl tw-flex tw-items-center tw-justify-center tw-shadow-sm tw-mb-4 group-hover:tw-bg-[#f5c518] tw-transition-colors">
+                                <i class="fa-solid fa-layer-group tw-text-[#f5c518] group-hover:tw-text-white"></i>
+                            </div>
+                            <p class="tw-text-[0.65rem] tw-font-bold tw-text-slate-400 tw-uppercase tw-tracking-widest">Platform</p>
+                            <p class="tw-text-xl tw-font-black tw-text-slate-800">.NET 8.0 MVC</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tw-relative tw-flex tw-items-center tw-justify-center tw-bg-slate-50 tw-p-12">
+                    <div class="tw-absolute tw-w-64 tw-h-64 tw-bg-[#f5c518]/20 tw-rounded-full tw-blur-3xl"></div>
+                    <img id="Image1" src="~/images/lcs_trans.png" alt="LCS HR" class="tw-relative tw-z-10 tw-max-h-[300px] tw-w-full tw-object-contain tw-drop-shadow-2xl tw-animate-bounce tw-duration-[3000ms]" />
+                </div>
+            </div>
+        </section>
+    }
+    else
+    {
+        <div id="divDashboard" class="tw-space-y-6">
+            
+            <div class="tw-grid tw-grid-cols-1 sm:tw-grid-cols-2 lg:tw-grid-cols-4 tw-gap-6">
+                <div class="tw-bg-white tw-p-6 tw-rounded-3xl tw-border tw-border-slate-200/60 tw-shadow-sm hover:tw-shadow-md tw-transition-all">
+                    <div class="tw-flex tw-items-center tw-justify-between tw-mb-4">
+                        <div class="tw-p-2 tw-bg-blue-50 tw-rounded-lg"><i class="fa-solid fa-users tw-text-blue-600"></i></div>
+                        <span class="tw-text-xs tw-font-bold tw-text-green-500 tw-bg-green-50 tw-px-2 tw-py-1 tw-rounded-md">+12%</span>
+                    </div>
+                    <p class="tw-text-xs tw-font-bold tw-text-slate-400 tw-uppercase">Total Workforce</p>
+                    <p class="tw-text-2xl tw-font-black tw-text-slate-800">2,480</p>
+                </div>
+                
+                <div class="tw-bg-white tw-p-6 tw-rounded-3xl tw-border tw-border-slate-200/60 tw-shadow-sm hover:tw-shadow-md tw-transition-all">
+                    <div class="tw-flex tw-items-center tw-justify-between tw-mb-4">
+                        <div class="tw-p-2 tw-bg-amber-50 tw-rounded-lg"><i class="fa-solid fa-file-invoice-dollar tw-text-[#f5c518]"></i></div>
+                        <span class="tw-text-xs tw-font-bold tw-text-slate-400">Monthly</span>
+                    </div>
+                    <p class="tw-text-xs tw-font-bold tw-text-slate-400 tw-uppercase">Pending Payroll</p>
+                    <p class="tw-text-2xl tw-font-black tw-text-slate-800">142</p>
+                </div>
+
+                <div class="tw-bg-white tw-p-6 tw-rounded-3xl tw-border tw-border-slate-200/60 tw-shadow-sm hover:tw-shadow-md tw-transition-all">
+                    <div class="tw-flex tw-items-center tw-justify-between tw-mb-4">
+                        <div class="tw-p-2 tw-bg-emerald-50 tw-rounded-lg"><i class="fa-solid fa-check-double tw-text-emerald-600"></i></div>
+                        <span class="tw-text-xs tw-font-bold tw-text-emerald-600 tw-bg-emerald-100 tw-px-2 tw-py-1 tw-rounded-md">98%</span>
+                    </div>
+                    <p class="tw-text-xs tw-font-bold tw-text-slate-400 tw-uppercase">Settlements Done</p>
+                    <p class="tw-text-2xl tw-font-black tw-text-slate-800">89</p>
+                </div>
+
+                <div class="tw-bg-white tw-p-6 tw-rounded-3xl tw-border tw-border-slate-200/60 tw-shadow-sm hover:tw-shadow-md tw-transition-all">
+                    <div class="tw-flex tw-items-center tw-justify-between tw-mb-4">
+                        <div class="tw-p-2 tw-bg-red-50 tw-rounded-lg"><i class="fa-solid fa-clock-rotate-left tw-text-red-500"></i></div>
+                        <span class="tw-text-xs tw-font-bold tw-text-red-500 tw-bg-red-50 tw-px-2 tw-py-1 tw-rounded-md">High</span>
+                    </div>
+                    <p class="tw-text-xs tw-font-bold tw-text-slate-400 tw-uppercase">Late Comers</p>
+                    <p class="tw-text-2xl tw-font-black tw-text-slate-800">12</p>
+                </div>
+            </div>
+
+            <div class="tw-grid tw-gap-6 xl:tw-grid-cols-2">
+                <div class="tw-bg-white tw-p-8 tw-rounded-[2.5rem] tw-border tw-border-slate-200/60 tw-shadow-sm">
+                    <div class="tw-flex tw-items-center tw-justify-between tw-mb-8">
+                        <div>
+                            <h3 class="tw-text-xl tw-font-black tw-text-slate-900 tw-tracking-tight">Extras Trend</h3>
+                            <p class="tw-text-sm tw-text-slate-500">Processed extras by month</p>
+                        </div>
+                        <div class="tw-w-10 tw-h-10 tw-bg-slate-50 tw-rounded-xl tw-flex tw-items-center tw-justify-center">
+                            <i class="fa-solid fa-plus tw-text-[#f5c518]"></i>
+                        </div>
+                    </div>
+                    <div id="chartContainerExtras" class="tw-h-[350px] tw-w-full"></div>
+                </div>
+
+                <div class="tw-bg-white tw-p-8 tw-rounded-[2.5rem] tw-border tw-border-slate-200/60 tw-shadow-sm">
+                    <div class="tw-flex tw-items-center tw-justify-between tw-mb-8">
+                        <div>
+                            <h3 class="tw-text-xl tw-font-black tw-text-slate-900 tw-tracking-tight">Deductions Trend</h3>
+                            <p class="tw-text-sm tw-text-slate-500">System recorded monthly deductions</p>
+                        </div>
+                        <div class="tw-w-10 tw-h-10 tw-bg-slate-50 tw-rounded-xl tw-flex tw-items-center tw-justify-center">
+                            <i class="fa-solid fa-minus tw-text-red-400"></i>
+                        </div>
+                    </div>
+                    <div id="chartContainerDeduction" class="tw-h-[350px] tw-w-full"></div>
+                </div>
+            </div>
+        </div>
+
+        <script type="text/javascript">
+                window.extrasChartData = @Html.Raw(Model.ExtrasChartData);
+                window.deductionChartData = @Html.Raw(Model.DeductionChartData);
+        </script>
+    }
+</div>
+
+@section Scripts {
+    <script src="~/js/canvasjs.min.js"></script>
+    <script src="~/js/home.js"></script>
+}

@@ -1,0 +1,121 @@
+﻿@model LCS_HR_MVC.Models.AssignMultipleLocationsViewModel
+@{
+    ViewData["PageTitle"] = "Assign Multiple Locations";
+}
+
+<div class="w-full p-6 bg-white">
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="text-red-700 bg-red-100 border border-red-400 p-3 rounded mb-4 shadow-sm"><div class="font-medium"><strong>Error! </strong>@TempData["ErrorMessage"]</div></div>
+    }
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="text-green-700 bg-green-100 border border-green-400 p-3 rounded mb-4 shadow-sm"><div class="font-medium"><strong>Success! </strong>@TempData["SuccessMessage"]</div></div>
+    }
+
+    <div class="w-full max-w-7xl mx-auto">
+        <form asp-controller="Setup" asp-action="AssignMultipleLocations" method="post" id="assignLocForm">
+            <fieldset class="border border-gray-300 p-5 rounded-md mb-4 bg-gray-50 shadow-sm">
+                <legend class="text-sm font-semibold text-gray-800 px-3 py-1 bg-white border border-gray-300 rounded-md shadow-sm">Employee</legend>
+                <table class="w-full border-spacing-y-2 border-separate" cellpadding="0" cellspacing="5">
+                    <tr>
+                        <td class="font-semibold text-gray-700 text-sm align-middle py-2 border border-gray-300 p-2" width="120">Employee No</td>
+                        <td class="border border-gray-300 p-2">
+                            <input type="text" id="empSearch" placeholder="Search employee..." class="bg-[#fdf4b5] border border-gray-300 rounded shadow-inner text-gray-700 text-sm h-[30px] px-2 py-1 focus:outline-none focus:ring-1 focus:ring-blue-500" style="width:300px;" autocomplete="off" />
+                            <input type="hidden" asp-for="EmpNo" id="EmpNo" />
+                            <input type="hidden" asp-for="EmpName" id="EmpName" />
+                            <span id="empDisplay" class="ml-2 text-gray-600 text-sm"></span>
+                        </td>
+                    </tr>
+                </table>
+            </fieldset>
+
+            <fieldset class="border border-gray-300 p-5 rounded-md mb-4 bg-gray-50 shadow-sm">
+                <legend class="text-sm font-semibold text-gray-800 px-3 py-1 bg-white border border-gray-300 rounded-md shadow-sm">Locations</legend>
+                <div class="mb-2 text-sm text-gray-500">Hold Ctrl to select multiple. Checked items = assigned locations.</div>
+                <div style="max-height: 400px; overflow-y: auto;">
+                    <table class="w-full border-collapse border border-gray-300 text-sm" id="locationsTable">
+                        <thead>
+                            <tr>
+                                <th class="bg-gray-200 border border-gray-300 p-2 text-left font-semibold text-gray-700 text-xs uppercase w-10">Assign</th>
+                                <th class="bg-gray-200 border border-gray-300 p-2 text-left font-semibold text-gray-700 text-xs uppercase">Zone</th>
+                                <th class="bg-gray-200 border border-gray-300 p-2 text-left font-semibold text-gray-700 text-xs uppercase">City</th>
+                                <th class="bg-gray-200 border border-gray-300 p-2 text-left font-semibold text-gray-700 text-xs uppercase">Location</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var loc in Model.AllLocations)
+                            {
+                                var isChecked = Model.AssignedLocationIds.Contains(loc.LocationId);
+                                <tr class="hover:bg-gray-50 border-b border-gray-200">
+                                    <td class="border border-gray-300 p-2 text-center">
+                                        <input type="checkbox" name="AssignedLocationIds" value="@loc.LocationId"
+                                               class="loc-checkbox" @(isChecked ? "checked" : "") />
+                                    </td>
+                                    <td class="border border-gray-300 p-2">@loc.ZoneName</td>
+                                    <td class="border border-gray-300 p-2">@loc.CityName</td>
+                                    <td class="border border-gray-300 p-2">@loc.LocationName</td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </fieldset>
+
+            <div class="buttonWrapper" style="margin-top:10px;">
+                <button type="submit" name="action" value="Save" class="button bg-blue-600 hover:bg-blue-700 text-white font-semibold py-1.5 px-4 rounded text-sm transition-colors shadow-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" id="btnSave">Save</button>
+                <button type="submit" name="action" value="Reset" class="button bg-blue-600 hover:bg-blue-700 text-white font-semibold py-1.5 px-4 rounded text-sm transition-colors shadow-sm focus:ring-2 focus:ring-blue-500 focus:outline-none" formnovalidate>Reset</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <script type="text/javascript">
+        $(document).ready(function () {
+            if ($.fn.DataTable) {
+                $('#locationsTable').DataTable({
+                    "pageLength": 20,
+                    "lengthChange": false,
+                    "searching": true,
+                    "info": true,
+                    "columnDefs": [{ "orderable": false, "targets": 0 }]
+                });
+            }
+
+            // Employee autocomplete
+            $('#empSearch').on('input', function () {
+                var term = $(this).val();
+                if (term.length < 2) return;
+                $.getJSON('@Url.Action("SearchActiveEmployees", "Setup")', { term: term }, function (data) {
+                    // basic autocomplete using datalist
+                    var datalist = $('#empSuggestions');
+                    datalist.empty();
+                    $.each(data, function (i, item) {
+                        datalist.append('<option value="' + item.text + '" data-empno="' + item.value + '">');
+                    });
+                });
+            });
+
+            $('#empSearch').on('change', function () {
+                var val = $(this).val();
+                var option = $('datalist#empSuggestions option').filter(function () {
+                    return $(this).val() === val;
+                });
+                if (option.length) {
+                    var empNo = option.data('empno');
+                    $('#EmpNo').val(empNo);
+                    $('#empDisplay').text('EmpNo: ' + empNo);
+                    // Load assigned locations for this employee
+                    $.getJSON('@Url.Action("GetAssignedLocations", "Setup")', { empNo: empNo }, function (ids) {
+                        $('.loc-checkbox').each(function () {
+                            var id = parseInt($(this).val());
+                            $(this).prop('checked', ids.indexOf(id) !== -1);
+                        });
+                    });
+                }
+            });
+        });
+    </script>
+    <datalist id="empSuggestions"></datalist>
+}

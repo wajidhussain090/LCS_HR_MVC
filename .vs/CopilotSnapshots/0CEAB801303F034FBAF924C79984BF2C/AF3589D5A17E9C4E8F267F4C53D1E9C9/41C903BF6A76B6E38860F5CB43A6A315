@@ -1,0 +1,181 @@
+﻿@model LCS_HR_MVC.Models.CountryModel
+@{
+    ViewData["PageTitle"] = "Countries";
+    var countriesList = ViewBag.CountriesList as IEnumerable<LCS_HR_MVC.Models.CountryModel> ?? new List<LCS_HR_MVC.Models.CountryModel>();
+}
+
+@section Styles {
+    <style>
+        /* Modern Fade Animation */
+        @@keyframes slideUp { 
+            from { opacity: 0; transform: translateY(15px); } 
+            to { opacity: 1; transform: translateY(0); } 
+        }
+        .animate-main { animation: slideUp 0.4s ease-out; }
+
+        /* DataTable Overrides - Modern & Balanced */
+        .dataTables_wrapper .dataTables_filter input {
+            @@apply tw-border tw-border-slate-200 tw-rounded-lg tw-px-3 tw-py-1.5 tw-text-xs tw-outline-none tw-transition-all;
+            width: 220px;
+        }
+        .dataTables_wrapper .dataTables_filter input:focus { 
+            @@apply tw-border-[#f5c518] tw-ring-4 tw-ring-[#f5c518]/10; 
+        }
+        
+        table.dataTable thead th {
+            @@apply tw-bg-slate-50 tw-text-slate-600 tw-font-bold tw-uppercase tw-text-[10px] tw-tracking-wider tw-py-3 tw-border-b tw-border-slate-200 !important;
+        }
+        
+        .dataTables_info, .dataTables_paginate { @@apply tw-text-[11px] tw-mt-4; }
+    </style>
+}
+
+<div class="tw-p-6 tw-bg-[#f1f5f9] tw-min-h-screen animate-main">
+    
+    <div class="tw-flex tw-justify-between tw-items-end tw-mb-6">
+        <div>
+            <nav class="tw-flex tw-items-center tw-gap-2 tw-text-[10px] tw-font-bold tw-text-slate-400 tw-mb-1 uppercase tw-tracking-widest">
+                <span>Setup</span> <i class="fas fa-chevron-right tw-text-[8px]"></i> <span class="tw-text-[#f5c518]">Countries</span>
+            </nav>
+            <h1 class="tw-text-2xl tw-font-black tw-text-slate-900 tw-leading-none">STRATEGIC SETUP</h1>
+            <p class="tw-text-slate-500 tw-text-xs tw-mt-1">Manage global operational countries for Leopards Courier</p>
+        </div>
+    </div>
+
+    <div class="tw-grid lg:tw-grid-cols-12 tw-gap-6">
+        
+        <div class="lg:tw-col-span-8">
+            <div class="tw-bg-white tw-rounded-2xl tw-shadow-sm tw-border tw-border-slate-200 tw-overflow-hidden">
+                <div class="tw-px-5 tw-py-4 tw-border-b tw-border-slate-100 tw-flex tw-items-center tw-gap-3 tw-bg-white">
+                    <div class="tw-w-9 tw-h-9 tw-rounded-xl tw-bg-black tw-flex tw-items-center tw-justify-center tw-shadow-lg tw-shadow-black/10">
+                        <i class="fas fa-globe-americas tw-text-[#f5c518] tw-text-sm"></i>
+                    </div>
+                    <h2 class="tw-font-bold tw-text-sm tw-text-slate-800">Available Countries</h2>
+                </div>
+
+                <div class="tw-p-5">
+                    <table id="dg1" class="tw-w-full dataTable tw-text-xs">
+                        <thead>
+                            <tr>
+                                <th class="tw-w-20 tw-text-center">ID</th>
+                                <th>Country Full Name</th>
+                                <th>Short Name</th>
+                                <th class="tw-text-right">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody class="tw-divide-y tw-divide-slate-50">
+                            @foreach (var country in countriesList)
+                            {
+                                <tr class="hover:tw-bg-slate-50/80 tw-transition-all">
+                                    <td class="tw-py-3 tw-text-center">
+                                        <span class="tw-px-2 tw-py-1 tw-bg-slate-100 tw-rounded-md tw-font-mono tw-font-bold tw-text-slate-600">@country.Code</span>
+                                    </td>
+                                    <td class="tw-py-3">
+                                        <div class="tw-font-bold tw-text-slate-800">@country.FullName</div>
+                                    </td>
+                                    <td class="tw-py-3 tw-text-slate-500 tw-font-medium">@country.ShortName</td>
+                                    <td class="tw-py-3 tw-text-right">
+                                        <button class="country-link tw-w-8 tw-h-8 tw-rounded-lg tw-bg-slate-50 tw-text-slate-400 hover:tw-bg-black hover:tw-text-[#f5c518] tw-transition-all"
+                                                data-code="@country.Code" data-fname="@country.FullName" data-sname="@country.ShortName">
+                                            <i class="fas fa-edit tw-text-xs"></i>
+                                        </button>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <div class="lg:tw-col-span-4">
+            <div class="tw-bg-white tw-rounded-2xl tw-shadow-xl tw-border tw-border-slate-200 tw-overflow-hidden tw-sticky tw-top-6">
+                <div class="tw-p-5 tw-bg-black">
+                    <h3 class="tw-text-[#f5c518] tw-font-black tw-text-xs tw-uppercase tw-tracking-widest tw-flex tw-items-center tw-gap-2">
+                        <i class="fas fa-keyboard"></i> Country Details
+                    </h3>
+                </div>
+
+                <form asp-controller="Setup" asp-action="Countries" method="post" id="countryForm" class="tw-p-6 tw-space-y-5">
+                    <div>
+                        <label class="tw-block tw-text-[10px] tw-font-black tw-text-slate-400 tw-uppercase tw-mb-1.5 tw-ml-1">Country Identity</label>
+                        <div class="tw-flex tw-items-center tw-bg-slate-50 tw-rounded-xl tw-px-4 tw-py-2.5 tw-border tw-border-slate-100">
+                            <i class="fas fa-fingerprint tw-text-slate-300 tw-mr-3"></i>
+                            <input type="text" id="displayCode" value="@Model.Code" disabled 
+                                   class="tw-bg-transparent tw-w-full tw-text-xs tw-font-bold tw-text-slate-400 tw-outline-none" />
+                        </div>
+                        <input type="hidden" asp-for="Code" id="Code" />
+                    </div>
+
+                    <div>
+                        <label asp-for="FullName" class="tw-block tw-text-[10px] tw-font-black tw-text-slate-700 tw-uppercase tw-mb-1.5 tw-ml-1">Full Name <span class="tw-text-red-500">*</span></label>
+                        <input asp-for="FullName" id="FullName" maxlength="99" 
+                               class="tw-w-full tw-px-4 tw-py-2.5 tw-bg-white tw-border tw-border-slate-200 tw-rounded-xl tw-text-xs tw-font-semibold focus:tw-border-[#f5c518] focus:tw-ring-4 focus:tw-ring-[#f5c518]/10 tw-outline-none tw-transition-all" 
+                               placeholder="e.g. Pakistan" />
+                        <span asp-validation-for="FullName" class="tw-text-[10px] tw-text-red-500 tw-font-bold tw-mt-1 tw-block"></span>
+                    </div>
+
+                    <div>
+                        <label asp-for="ShortName" class="tw-block tw-text-[10px] tw-font-black tw-text-slate-700 tw-uppercase tw-mb-1.5 tw-ml-1">Short Code</label>
+                        <input asp-for="ShortName" id="ShortName" maxlength="10" 
+                               class="tw-w-full tw-px-4 tw-py-2.5 tw-bg-white tw-border tw-border-slate-200 tw-rounded-xl tw-text-xs tw-font-semibold focus:tw-border-[#f5c518] focus:tw-ring-4 focus:tw-ring-[#f5c518]/10 tw-outline-none tw-transition-all" 
+                               placeholder="e.g. PAK" />
+                    </div>
+
+                    <div class="tw-pt-4 tw-space-y-3">
+                        <div class="tw-grid tw-grid-cols-2 tw-gap-3">
+                            <button type="submit" name="action" value="Save" id="btnSave" 
+                                    class="tw-flex tw-items-center tw-justify-center tw-gap-2 tw-py-3 tw-bg-[#f5c518] tw-text-black tw-rounded-xl tw-font-black tw-text-[10px] tw-uppercase tw-shadow-lg tw-shadow-yellow-400/20 hover:tw-translate-y-[-1px] tw-transition-all">
+                                <i class="fas fa-check-circle"></i> Save
+                            </button>
+                            <button type="submit" name="action" value="Update" id="btnUpdate" disabled
+                                    class="tw-flex tw-items-center tw-justify-center tw-gap-2 tw-py-3 tw-bg-black tw-text-white tw-rounded-xl tw-font-black tw-text-[10px] tw-uppercase hover:tw-bg-slate-800 tw-transition-all disabled:tw-opacity-30">
+                                <i class="fas fa-sync-alt"></i> Update
+                            </button>
+                        </div>
+                        
+                        <div class="tw-grid tw-grid-cols-2 tw-gap-3">
+                            <button type="submit" name="action" value="Delete" id="btnDelete" disabled onclick="return confirm('Delete record?');"
+                                    class="tw-flex tw-items-center tw-justify-center tw-gap-2 tw-py-2.5 tw-bg-white tw-text-red-500 tw-border tw-border-red-100 tw-rounded-xl tw-font-bold tw-text-[10px] hover:tw-bg-red-50 tw-transition-all disabled:tw-opacity-30">
+                                <i class="fas fa-trash"></i> Delete
+                            </button>
+                            <button type="submit" name="action" value="Reset" id="btnReset" formnovalidate
+                                    class="tw-flex tw-items-center tw-justify-center tw-gap-2 tw-py-2.5 tw-bg-white tw-text-slate-500 tw-border tw-border-slate-100 tw-rounded-xl tw-font-bold tw-text-[10px] hover:tw-bg-slate-50 tw-transition-all">
+                                <i class="fas fa-undo"></i> Reset
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        $(document).ready(function () {
+            $('#dg1').DataTable({
+                "pageLength": 10,
+                "dom": '<"tw-flex tw-justify-between tw-items-center tw-mb-4"f>rtip',
+                "language": { "search": "", "searchPlaceholder": "Search database..." }
+            });
+
+            $('.country-link').click(function (e) {
+                e.preventDefault();
+                $('#Code, #displayCode').val($(this).data('code'));
+                $('#FullName').val($(this).data('fname'));
+                $('#ShortName').val($(this).data('sname'));
+                $('#btnSave').prop('disabled', true);
+                $('#btnUpdate, #btnDelete').prop('disabled', false);
+                $('#FullName').focus();
+            });
+
+            $('#btnReset').click(function() {
+                $('#btnSave').prop('disabled', false);
+                $('#btnUpdate, #btnDelete').prop('disabled', true);
+            });
+        });
+    </script>
+}
